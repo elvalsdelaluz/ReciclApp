@@ -6,7 +6,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 
 class RegisterActivity : AppCompatActivity() {
-
+   /*
     private lateinit var viewModel: RegisterViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -33,4 +33,5 @@ class RegisterActivity : AppCompatActivity() {
             }
         }
     }
+    */
 }

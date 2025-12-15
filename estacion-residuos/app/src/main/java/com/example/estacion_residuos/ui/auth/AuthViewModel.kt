@@ -3,29 +3,30 @@ package com.example.estacion_residuos.ui.auth
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.example.estacion_residuos.data.remote.model.auth.LoginResponse
 import com.example.estacion_residuos.repository.AuthRepository
+import kotlinx.coroutines.launch
+import androidx.lifecycle.viewModelScope
 
 class AuthViewModel : ViewModel() {
 
     private val repository = AuthRepository()
 
-    private val _loginResult = MutableLiveData<Resource<LoginResponse>>()
-    val loginResult: LiveData<Resource<LoginResponse>> = _loginResult
+    private val _loginState = MutableLiveData<LoginState>()
+    val loginState: LiveData<LoginState> = _loginState
 
     fun login(username: String, password: String) {
-        viewModelScope.launch {
-            _loginResult.value = Resource.Loading()
+        _loginState.value = LoginState.Loading
 
+        viewModelScope.launch {
             try {
                 val response = repository.login(username, password)
-                if (response.isSuccessful) {
-                    _loginResult.value = Resource.Success(response.body()!!)
+                if (response.isSuccessful && response.body() != null) {
+                    _loginState.value = LoginState.Success
                 } else {
-                    _loginResult.value = Resource.Error("Error en login")
+                    _loginState.value = LoginState.Error("Usuario o contraseña incorrectos")
                 }
             } catch (e: Exception) {
-                _loginResult.value = Resource.Error(e.message ?: "Error")
+                _loginState.value = LoginState.Error(e.message ?: "Error desconocido")
             }
         }
     }

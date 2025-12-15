@@ -3,12 +3,18 @@ package com.example.estacion_residuos.ui.auth
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
+import com.example.estacion_residuos.R
+import android.content.Intent
+import com.example.estacion_residuos.MainActivity
+
 
 class LoginActivity : AppCompatActivity() {
 
-    private lateinit var viewModel: LoginViewModel
+    private lateinit var viewModel: AuthViewModel
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -18,7 +24,8 @@ class LoginActivity : AppCompatActivity() {
         val passwordInput = findViewById<EditText>(R.id.etPassword)
         val loginButton = findViewById<Button>(R.id.btnLogin)
 
-        viewModel = ViewModelProvider(this)[LoginViewModel::class.java]
+        viewModel = ViewModelProvider(this)[AuthViewModel::class.java]
+
 
         loginButton.setOnClickListener {
             viewModel.login(
@@ -29,10 +36,30 @@ class LoginActivity : AppCompatActivity() {
 
         viewModel.loginState.observe(this) { state ->
             when (state) {
-                is LoginState.Loading -> showLoading()
-                is LoginState.Success -> navigateToHome()
-                is LoginState.Error -> showError(state.message)
+                is LoginState.Loading -> Toast.makeText(this, "Cargando...", Toast.LENGTH_SHORT).show()
+                is LoginState.Success -> {
+                    // Navegar a MainActivity
+                    val intent = Intent(this, MainActivity::class.java)
+                    startActivity(intent)
+                    finish() // para que no vuelva al login con back
+                }
+                is LoginState.Error -> Toast.makeText(this, "Error: ${state.message}", Toast.LENGTH_SHORT).show()
             }
         }
+
+
     }
+
+    private fun showLoading() {
+        // Por ejemplo, mostrar un ProgressBar
+    }
+
+    private fun navigateToHome() {
+        // Navegar a otra Activity
+    }
+
+    private fun showError(message: String) {
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+    }
+
 }
