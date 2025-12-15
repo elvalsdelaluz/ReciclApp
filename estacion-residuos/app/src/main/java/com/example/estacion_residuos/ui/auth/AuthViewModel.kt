@@ -10,7 +10,6 @@ import androidx.lifecycle.viewModelScope
 class AuthViewModel : ViewModel() {
 
     private val repository = AuthRepository()
-
     private val _loginState = MutableLiveData<LoginState>()
     val loginState: LiveData<LoginState> = _loginState
 
@@ -18,6 +17,7 @@ class AuthViewModel : ViewModel() {
         _loginState.value = LoginState.Loading
 
         viewModelScope.launch {
+            print("ESTOY EN AUTHVIEWMODEL C:")
             try {
                 val response = repository.login(username, password)
                 if (response.isSuccessful && response.body() != null) {

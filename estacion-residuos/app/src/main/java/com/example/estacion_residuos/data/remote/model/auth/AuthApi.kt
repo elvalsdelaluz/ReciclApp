@@ -10,7 +10,7 @@ interface AuthApi {
         @Body request: LoginRequest
     ): Response<LoginResponse>
 
-    @POST("api/signup/")
+    @POST("api/sigup/")
     suspend fun signup(
         @Body request: SigupRequest
     ): Response<Unit>
