@@ -8,7 +8,7 @@ import retrofit2.Response
 
 class AuthRepository {
 
-    private val api = RetrofitClient.api
+    private val api = RetrofitClient.authApi
 
     suspend fun login(username: String, password: String): Response<LoginResponse> {
         return api.login(LoginRequest(username, password))
