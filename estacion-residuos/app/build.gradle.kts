@@ -60,4 +60,5 @@ dependencies {
     implementation(libs.retrofit.core)
     implementation(libs.retrofit.gson)
     implementation(libs.gson)
+    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
 }

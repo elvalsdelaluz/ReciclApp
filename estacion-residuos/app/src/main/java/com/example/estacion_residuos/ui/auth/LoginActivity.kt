@@ -12,9 +12,7 @@ import com.example.estacion_residuos.MainActivity
 
 
 class LoginActivity : AppCompatActivity() {
-
     private lateinit var viewModel: AuthViewModel
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -46,7 +44,6 @@ class LoginActivity : AppCompatActivity() {
                 is LoginState.Error -> Toast.makeText(this, "Error: ${state.message}", Toast.LENGTH_SHORT).show()
             }
         }
-
 
     }
 
