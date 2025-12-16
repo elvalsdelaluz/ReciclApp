@@ -2,20 +2,32 @@ package com.example.estacion_residuos.ui.fragments.ranking
 
 import android.os.Bundle
 import android.view.View
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import com.example.estacion_residuos.R
+import org.w3c.dom.Text
 
 class RankingFragment: Fragment(R.layout.fragment_ranking) {
     private val viewModel: RankingViewModel by viewModels()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?){
         super.onViewCreated(view, savedInstanceState)
-        val tvRanking = view.findViewById<TextView>(R.id.tvRanking)
+        val containerRanking = view.findViewById<LinearLayout>(R.id.containerRanking)
 
-        viewModel.ranking.observe(viewLifecycleOwner) { texto ->
-            tvRanking.text = texto
+        viewModel.ranking.observe(viewLifecycleOwner) { lista ->
+                lista.forEach { usuario ->
+                    val itemView = layoutInflater.inflate(R.layout.item_ranking, containerRanking, false)
+                    val tvNombre = itemView.findViewById<TextView>(R.id.tvUsername)
+                    val tvPuntos = itemView.findViewById<TextView>(R.id.tvPoints)
+                    val tvPosicion = itemView.findViewById<TextView>(R.id.tvPosition)
+                    tvPosicion.text = (lista.indexOf(usuario) + 1).toString()
+                    tvNombre.text = usuario.username
+                    tvPuntos.text = usuario.totalPuntos.toString()
+
+                    containerRanking.addView(itemView)
+                }
         }
         viewModel.cargarRanking()
     }

@@ -11,8 +11,8 @@ import com.example.estacion_residuos.repository.RankingRepository
 
 class RankingViewModel : ViewModel() {
     private val repository = RankingRepository()
-    private val _ranking = MutableLiveData<String>()
-    val ranking: LiveData<String> = _ranking
+    private val _ranking = MutableLiveData<List<UserRanking>>()
+    val ranking: LiveData<List<UserRanking>> = _ranking
     private val _error = MutableLiveData<String>()
     val error: LiveData<String> = _error
 
@@ -28,15 +28,9 @@ class RankingViewModel : ViewModel() {
                     )
                 )
 
-                // Normalmente usarías el primer elemento
                 val top = apiResponse.first()
 
-                // Convertimos a texto para la UI
-                val texto = top.joinToString(separator = "\n") { user ->
-                    "${user.username}: ${user.totalPuntos} pts"
-                }
-
-                _ranking.value = texto
+                _ranking.value = top
             } catch (e: Exception) {
                 _error.value = e.message
             }
