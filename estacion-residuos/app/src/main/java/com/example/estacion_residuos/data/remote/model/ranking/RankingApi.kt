@@ -4,6 +4,8 @@ import com.example.estacion_residuos.data.models.TipoResiduo
 import retrofit2.http.GET
 import retrofit2.Response
 import retrofit2.http.Path
+import retrofit2.http.Query
+
 
 interface RankingApi {
 
@@ -12,7 +14,9 @@ interface RankingApi {
      */
 
     @GET("/api/ranking/")
-    suspend fun getRankingGeneral(): Ranking
+    suspend fun getRankingGeneral(
+        @Query("tipo_residuo") tipoResiduo: TipoResiduo? = null
+    ): Ranking
 
 
 }
