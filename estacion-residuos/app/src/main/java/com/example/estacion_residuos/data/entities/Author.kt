@@ -1,4 +1,4 @@
-package com.example.prueba.data.entities
+package com.example.estacion_residuos.data.entities
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
