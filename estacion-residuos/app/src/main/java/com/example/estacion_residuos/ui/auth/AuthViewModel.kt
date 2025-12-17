@@ -8,10 +8,11 @@ import kotlinx.coroutines.launch
 import androidx.lifecycle.viewModelScope
 
 class AuthViewModel : ViewModel() {
-
     private val repository = AuthRepository()
     private val _loginState = MutableLiveData<LoginState>()
     val loginState: LiveData<LoginState> = _loginState
+    private val _signupState = MutableLiveData<LoginState>()
+    val signupState: LiveData<LoginState> = _signupState
 
     fun login(username: String, password: String) {
         _loginState.value = LoginState.Loading
@@ -28,6 +29,26 @@ class AuthViewModel : ViewModel() {
                 }
             } catch (e: Exception) {
                 _loginState.value = LoginState.Error(e.message ?: "Error desconocido")
+            }
+        }
+    }
+
+    fun signup(username: String, password: String) {
+        _signupState.value = LoginState.Loading
+
+        viewModelScope.launch {
+            try {
+                val response = repository.signup(username, password)
+                if (response.isSuccessful && response.body() != null) {
+                    _signupState.value =
+                        LoginState.Success(response.body()!!.access)
+                } else {
+                    _signupState.value =
+                        LoginState.Error("Datos de usuario inválidos")
+                }
+            } catch (e: Exception) {
+                _signupState.value =
+                    LoginState.Error(e.message ?: "Error desconocido")
             }
         }
     }
