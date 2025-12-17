@@ -1,5 +1,6 @@
 package com.example.estacion_residuos.data.remote.model.auth
 
+import com.example.estacion_residuos.data.remote.model.signup.SignupRequest
 import retrofit2.Response
 import retrofit2.http.*
 
@@ -10,8 +11,8 @@ interface AuthApi {
         @Body request: LoginRequest
     ): Response<LoginResponse>
 
-    @POST("api/sigup/")
+    @POST("api/signup/")
     suspend fun signup(
-        @Body request: SigupRequest
+        @Body request: SignupRequest
     ): Response<Unit>
 }
