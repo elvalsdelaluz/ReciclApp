@@ -2,12 +2,13 @@ package com.example.estacion_residuos.ui.fragments.ranking
 
 import android.os.Bundle
 import android.view.View
+import android.widget.ArrayAdapter
 import android.widget.LinearLayout
+import android.widget.Spinner
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import com.example.estacion_residuos.R
-import org.w3c.dom.Text
 
 class RankingFragment: Fragment(R.layout.fragment_ranking) {
     private val viewModel: RankingViewModel by viewModels()
@@ -15,6 +16,24 @@ class RankingFragment: Fragment(R.layout.fragment_ranking) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?){
         super.onViewCreated(view, savedInstanceState)
         val containerRanking = view.findViewById<LinearLayout>(R.id.containerRanking)
+
+        val spinner = view.findViewById<Spinner>(R.id.spinnerMaterial)
+
+        viewModel.materiales.observe(viewLifecycleOwner){
+            material ->
+            val listaSegura = material?.filterNotNull() ?: emptyList()
+
+            if (listaSegura.isNotEmpty()) {
+                val adapter = ArrayAdapter(
+                    requireContext(),
+                    android.R.layout.simple_spinner_item,
+                    listaSegura // Usamos la lista limpia
+                )
+                adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                spinner.adapter = adapter
+            }
+
+        }
 
         viewModel.ranking.observe(viewLifecycleOwner) { lista ->
                 lista.forEach { usuario ->
@@ -30,5 +49,6 @@ class RankingFragment: Fragment(R.layout.fragment_ranking) {
                 }
         }
         viewModel.cargarRanking()
+        viewModel.cargarMateriales()
     }
 }

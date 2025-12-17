@@ -5,6 +5,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.launch
 import androidx.lifecycle.viewModelScope
+import com.example.estacion_residuos.data.models.TipoResiduo
 import com.example.estacion_residuos.data.remote.model.ranking.Ranking
 import com.example.estacion_residuos.data.remote.model.ranking.UserRanking
 import com.example.estacion_residuos.repository.RankingRepository
@@ -12,9 +13,21 @@ import com.example.estacion_residuos.repository.RankingRepository
 class RankingViewModel : ViewModel() {
     private val repository = RankingRepository()
     private val _ranking = MutableLiveData<List<UserRanking>>()
+    private val _materiales = MutableLiveData<List<String>>()
+    val materiales: LiveData<List<String>> = _materiales
     val ranking: LiveData<List<UserRanking>> = _ranking
     private val _error = MutableLiveData<String>()
     val error: LiveData<String> = _error
+
+    fun cargarMateriales(){
+        viewModelScope.launch {
+            try{
+                _materiales.value = TipoResiduo.entries.map { tipoResiduo -> tipoResiduo.toString()}
+            } catch (e: Exception) {
+                _error.value = e.message
+            }
+        }
+    }
 
     fun cargarRanking() {
         viewModelScope.launch {
