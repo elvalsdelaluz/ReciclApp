@@ -1,5 +1,7 @@
 package com.example.estacion_residuos.data.models;
 
+import androidx.annotation.NonNull;
+
 public enum TipoResiduo {
     METAL("metal"),
     CARTON("carton"),
@@ -12,6 +14,9 @@ public enum TipoResiduo {
     TipoResiduo(String nombre) {
     }
 
-    public String getTipo(){return nombre;}
+    @Override
+    public String toString(){
+        return this.nombre;
+    }
 
 }

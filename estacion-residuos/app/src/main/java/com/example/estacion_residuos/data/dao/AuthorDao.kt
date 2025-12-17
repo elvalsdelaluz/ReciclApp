@@ -5,7 +5,7 @@ import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
-import com.example.prueba.data.entities.Author
+import com.example.estacion_residuos.data.entities.Author
 import kotlinx.coroutines.flow.Flow
 
 @Dao
