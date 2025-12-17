@@ -77,4 +77,5 @@ dependencies {
     // Kotlin
     implementation("androidx.fragment:fragment-ktx:$fragment_version")
 
+    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
 }

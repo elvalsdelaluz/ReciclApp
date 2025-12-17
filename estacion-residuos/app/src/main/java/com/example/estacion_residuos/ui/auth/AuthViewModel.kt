@@ -21,7 +21,8 @@ class AuthViewModel : ViewModel() {
             try {
                 val response = repository.login(username, password)
                 if (response.isSuccessful && response.body() != null) {
-                    _loginState.value = LoginState.Success
+                    val accessToken = response.body()!!.access
+                    _loginState.value = LoginState.Success(accessToken)
                 } else {
                     _loginState.value = LoginState.Error("Usuario o contraseña incorrectos")
                 }

@@ -9,10 +9,10 @@ import androidx.lifecycle.ViewModelProvider
 import com.example.estacion_residuos.R
 import android.content.Intent
 import com.example.estacion_residuos.MainActivity
+import com.example.estacion_residuos.data.session.SessionManager
 
 
 class LoginActivity : AppCompatActivity() {
-
     private lateinit var viewModel: AuthViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -37,16 +37,15 @@ class LoginActivity : AppCompatActivity() {
             when (state) {
                 is LoginState.Loading -> Toast.makeText(this, "Cargando...", Toast.LENGTH_SHORT).show()
                 is LoginState.Success -> {
-                    // Navegar a MainActivity
-                    val intent = Intent(this, MainActivity::class.java)
-                    startActivity(intent)
-                    finish() // para que no vuelva al login con back
+                    //Me guardo el token
+                    SessionManager.saveToken(this, state.accessToken)
+                    //Cambio de pantalla
+                    startActivity(Intent(this, MainActivity::class.java))
+                    finish()
                 }
                 is LoginState.Error -> Toast.makeText(this, "Error: ${state.message}", Toast.LENGTH_SHORT).show()
             }
         }
-
-
     }
     /* Permite skippear loggin y testear resto de funcionalidades
     override fun onCreate(savedInstanceState: Bundle?) {
