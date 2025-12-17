@@ -11,12 +11,7 @@ class ScannerViewModel : ViewModel() {
 
     private val _hasPermission = MutableLiveData(false)
     val hasPermission: LiveData<Boolean> = _hasPermission
-    val cameraExecutor: ExecutorService = Executors.newSingleThreadExecutor()
 
-    override fun onCleared() {
-        super.onCleared()
-        cameraExecutor.shutdown()
-    }
     fun onPermissionGranted() {
         _hasPermission.value = true
     }
