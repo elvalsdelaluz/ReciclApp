@@ -62,9 +62,6 @@ class LoginActivity : AppCompatActivity() {
         setContentView(R.layout.activity_login)
     }
     */
-    private fun showLoading() {
-        // Por ejemplo, mostrar un ProgressBar
-    }
 
     private fun navigateToHome() {
         // Navegar a otra Activity
