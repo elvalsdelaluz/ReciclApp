@@ -14,7 +14,7 @@ class AuthRepository {
         return api.login(LoginRequest(username, password))
     }
 
-    suspend fun signup(username: String, password: String): Response<Unit> {
+    suspend fun signup(username: String, password: String): Response<LoginResponse> {
         return api.signup(SignupRequest(username, password))
     }
 }

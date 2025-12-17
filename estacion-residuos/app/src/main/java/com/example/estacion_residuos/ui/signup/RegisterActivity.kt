@@ -4,15 +4,20 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import android.widget.*
+import androidx.lifecycle.ViewModelProvider
+import com.example.estacion_residuos.MainActivity
 import com.example.estacion_residuos.R
+import com.example.estacion_residuos.data.session.SessionManager
+import com.example.estacion_residuos.ui.auth.AuthViewModel
 import com.example.estacion_residuos.ui.auth.LoginActivity
+import com.example.estacion_residuos.ui.auth.LoginState
 
 class RegisterActivity : AppCompatActivity() {
 
     //ACÁ DEBERÍA CHEQUEAR QUE EL USUARIO NO EXISTA, PERO NO HAY UN ENPOINT
     //TAL VEZ ESO LO DEBERÍAMOS GUARDAR EN LA BD LOCAL, SÓLO DIOS LO SABE
 
-    private lateinit var viewModel: RegisterViewModel
+    private lateinit var viewModel: AuthViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -22,9 +27,7 @@ class RegisterActivity : AppCompatActivity() {
         val password = findViewById<EditText>(R.id.etPassword)
         val registerBtn = findViewById<Button>(R.id.btnRegister)
         val loginText = findViewById<TextView>(R.id.linklogin)
-
-        /*
-        viewModel = ViewModelProvider(this)[RegisterViewModel::class.java]
+        viewModel = ViewModelProvider(this)[AuthViewModel::class.java]
 
         registerBtn.setOnClickListener {
             viewModel.signup(
@@ -32,20 +35,28 @@ class RegisterActivity : AppCompatActivity() {
                 password.text.toString()
             )
         }
-         */
+
+        viewModel.signupState.observe(this) { state ->
+            when (state) {
+                is LoginState.Loading ->
+                    Toast.makeText(this, "Creando usuario...", Toast.LENGTH_SHORT).show()
+
+                is LoginState.Success -> {
+                    SessionManager.saveToken(this, state.accessToken)
+                    startActivity(Intent(this, MainActivity::class.java))
+                    finish()
+                }
+                
+                is LoginState.Error ->
+                    Toast.makeText(this, "Error: ${state.message}", Toast.LENGTH_SHORT).show()
+
+            }
+        }
 
         loginText.setOnClickListener {
             finish()
         }
 
-        /*
-        viewModel.registerState.observe(this) { state ->
-            when (state) {
-                is RegisterState.Success -> finish()
-                is RegisterState.Error -> showError(state.message)
-            }
-        }
-        */
     }
 
 }
