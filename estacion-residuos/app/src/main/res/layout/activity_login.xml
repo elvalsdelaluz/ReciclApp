@@ -6,6 +6,7 @@
     android:padding="16dp"
     android:gravity="center">
 
+
     <EditText
         android:id="@+id/etUsername"
         android:layout_width="match_parent"
@@ -27,4 +28,16 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Iniciar sesión"/>
+
+    <TextView
+        android:id="@+id/linksignup"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="¿No tenés cuenta? Registrarte"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackground"
+        android:layout_marginTop="16dp"
+        android:textColor="@color/black" />
+
 </LinearLayout>

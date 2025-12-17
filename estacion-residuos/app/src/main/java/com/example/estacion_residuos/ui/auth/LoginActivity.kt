@@ -8,8 +8,10 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import com.example.estacion_residuos.R
 import android.content.Intent
+import android.widget.TextView
 import com.example.estacion_residuos.MainActivity
 import com.example.estacion_residuos.data.session.SessionManager
+import com.example.estacion_residuos.ui.signup.RegisterActivity
 
 
 class LoginActivity : AppCompatActivity() {
@@ -22,6 +24,7 @@ class LoginActivity : AppCompatActivity() {
         val usernameInput = findViewById<EditText>(R.id.etUsername)
         val passwordInput = findViewById<EditText>(R.id.etPassword)
         val loginButton = findViewById<Button>(R.id.btnLogin)
+        val registerText = findViewById<TextView>(R.id.linksignup)
 
         viewModel = ViewModelProvider(this)[AuthViewModel::class.java]
 
@@ -32,6 +35,11 @@ class LoginActivity : AppCompatActivity() {
                 passwordInput.text.toString()
             )
         }
+
+        registerText.setOnClickListener {
+            startActivity(Intent(this, RegisterActivity::class.java))
+        }
+
 
         viewModel.loginState.observe(this) { state ->
             when (state) {

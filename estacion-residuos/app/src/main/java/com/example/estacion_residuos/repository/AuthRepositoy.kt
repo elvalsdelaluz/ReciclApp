@@ -3,7 +3,7 @@ package com.example.estacion_residuos.repository
 import com.example.estacion_residuos.data.remote.RetrofitClient
 import com.example.estacion_residuos.data.remote.model.auth.LoginRequest
 import com.example.estacion_residuos.data.remote.model.auth.LoginResponse
-import com.example.estacion_residuos.data.remote.model.auth.SigupRequest
+import com.example.estacion_residuos.data.remote.model.signup.SignupRequest
 import retrofit2.Response
 
 class AuthRepository {
@@ -15,6 +15,6 @@ class AuthRepository {
     }
 
     suspend fun signup(username: String, password: String): Response<Unit> {
-        return api.signup(SigupRequest(username, password))
+        return api.signup(SignupRequest(username, password))
     }
 }
