@@ -15,8 +15,8 @@ interface RankingApi {
 
     @GET("/api/ranking/")
     suspend fun getRankingGeneral(
-        @Query("tipo_residuo") tipoResiduo: TipoResiduo? = null
-    ): Ranking
+        @Query("tipo_residuo") tipoResiduo: String? = null
+    ): List<UserRanking>
 
 
 }

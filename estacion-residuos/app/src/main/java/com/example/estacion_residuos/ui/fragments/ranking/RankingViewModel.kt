@@ -34,17 +34,18 @@ class RankingViewModel : ViewModel() {
         viewModelScope.launch {
             print("ESTOY EN Ranking VIEWMODEL C:")
             try {
-                // SIMULACIÓN de la API
+                /* SIMULACIÓN de la API
                 val apiResponse = listOf(
                     listOf(
                         UserRanking("reciclador_pro", 1500),
                         UserRanking("eco_amigo", 1200)
                     )
                 )
+                //val top = apiResponse.first()
+                 */
+                val apiResponse = repository.obtenerTop10General()
 
-                val top = apiResponse.first()
-
-                _ranking.value = top
+                _ranking.value = apiResponse
             } catch (e: Exception) {
                 _error.value = e.message
             }

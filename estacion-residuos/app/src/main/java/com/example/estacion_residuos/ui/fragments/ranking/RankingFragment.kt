@@ -1,6 +1,7 @@
 package com.example.estacion_residuos.ui.fragments.ranking
 
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.LinearLayout
@@ -35,6 +36,8 @@ class RankingFragment: Fragment(R.layout.fragment_ranking) {
         }
 
         viewModel.ranking.observe(viewLifecycleOwner) { lista ->
+                containerRanking.removeAllViews()
+                Log.d("RANKING", "ENTRÓ AL OBSERVE")
                 lista.forEach { usuario ->
                     val itemView = layoutInflater.inflate(R.layout.item_ranking, containerRanking, false)
                     val tvNombre = itemView.findViewById<TextView>(R.id.tvUsername)
@@ -42,7 +45,7 @@ class RankingFragment: Fragment(R.layout.fragment_ranking) {
                     val tvPosicion = itemView.findViewById<TextView>(R.id.tvPosition)
                     tvPosicion.text = (lista.indexOf(usuario) + 1).toString()
                     tvNombre.text = usuario.username
-                    tvPuntos.text = usuario.totalPuntos.toString()
+                    tvPuntos.text = usuario.total_puntos.toString()
 
                     containerRanking.addView(itemView)
                 }
