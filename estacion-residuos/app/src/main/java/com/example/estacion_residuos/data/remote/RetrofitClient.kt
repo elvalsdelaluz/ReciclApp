@@ -1,6 +1,8 @@
 package com.example.estacion_residuos.data.remote
 
+import android.content.Context
 import com.example.estacion_residuos.data.remote.model.auth.AuthApi
+import com.example.estacion_residuos.data.remote.model.auth.AuthInterceptor
 import com.example.estacion_residuos.data.remote.model.ranking.RankingApi
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
@@ -13,28 +15,32 @@ object RetrofitClient {
 
     private const val BASE_URL="https://verbose-engine-v579pjqgq57fw56g-8000.app.github.dev/"
 
+    lateinit var retrofit: Retrofit
+    lateinit var authApi: AuthApi
+    lateinit var rankingApi: RankingApi
+
     private val logging = HttpLoggingInterceptor().apply {
         level = HttpLoggingInterceptor.Level.BODY
     }
+    private lateinit var client: OkHttpClient
 
-    private val client = OkHttpClient.Builder()
-        .addInterceptor(logging)
-        .build()
-
-    val retrofit: Retrofit by lazy {
-        Retrofit.Builder()
-            .baseUrl(BASE_URL)
-            .client(client)
-            .addConverterFactory(GsonConverterFactory.create())
+    fun init (context: Context){
+        client = OkHttpClient.Builder()
+            .addInterceptor(logging)
+            .addInterceptor(AuthInterceptor(context))
             .build()
+
+        retrofit = Retrofit.Builder()
+                .baseUrl(BASE_URL)
+                .client(client)
+                .addConverterFactory(GsonConverterFactory.create())
+                .build()
+
+        authApi = retrofit.create(AuthApi::class.java)
+
+        rankingApi = retrofit.create(RankingApi::class.java)
+
     }
 
-    val authApi: AuthApi by lazy {
-        retrofit.create(AuthApi::class.java)
-    }
-
-    val rankingApi: RankingApi by lazy {
-        retrofit.create(RankingApi::class.java)
-    }
 
 }
