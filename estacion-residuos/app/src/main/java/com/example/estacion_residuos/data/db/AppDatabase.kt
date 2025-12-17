@@ -5,7 +5,7 @@ import androidx.room.RoomDatabase
 import com.example.estacion_residuos.data.dao.AuthorBookDao
 import com.example.prueba.data.dao.AuthorDao
 import com.example.prueba.data.dao.BookDao
-import com.example.prueba.data.entities.Author
+import com.example.estacion_residuos.data.entities.Author
 import com.example.prueba.data.entities.Book
 
 @Database(entities = [Author::class, Book::class], version = 1, exportSchema = false)

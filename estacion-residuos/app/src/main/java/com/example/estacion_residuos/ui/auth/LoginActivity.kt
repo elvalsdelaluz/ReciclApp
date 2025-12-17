@@ -46,7 +46,21 @@ class LoginActivity : AppCompatActivity() {
         }
 
     }
+    /* Permite skippear loggin y testear resto de funcionalidades
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
 
+        val SKIP_LOGIN = true // solo para desarrollo
+
+        if (SKIP_LOGIN) {
+            startActivity(Intent(this, MainActivity::class.java))
+            finish()
+            return
+        }
+
+        setContentView(R.layout.activity_login)
+    }
+    */
     private fun showLoading() {
         // Por ejemplo, mostrar un ProgressBar
     }
