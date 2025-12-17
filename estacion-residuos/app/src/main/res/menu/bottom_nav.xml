@@ -9,11 +9,11 @@
         android:id="@+id/scan_code"
         android:icon="@drawable/qr_scann" />
     <item
-        android:title="Profile"
-        android:id="@+id/profile"
-        android:icon="@drawable/profile" />
-    <item
         android:title="Escaneos"
         android:id="@+id/title_scans"
         android:icon="@drawable/qr_scanned" />
+    <item
+        android:title="Logout"
+        android:id="@+id/logout"
+        android:icon="@drawable/logout" />
 </menu>
