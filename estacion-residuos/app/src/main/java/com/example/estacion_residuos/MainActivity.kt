@@ -9,6 +9,7 @@ import com.example.estacion_residuos.ui.auth.LoginActivity
 import com.example.estacion_residuos.ui.fragments.HomeFragment
 import android.content.Intent
 import com.example.estacion_residuos.data.session.SessionManager
+import com.example.estacion_residuos.ui.fragments.ranking.RankingFragment
 
 class MainActivity : AppCompatActivity() {
 
@@ -39,6 +40,10 @@ class MainActivity : AppCompatActivity() {
                     val intent = Intent(this, LoginActivity::class.java)
                     intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                     startActivity(intent)
+                    true
+                }
+                R.id.title_scans -> {
+                    replaceFragment(RankingFragment())
                     true
                 }
                 else -> false
