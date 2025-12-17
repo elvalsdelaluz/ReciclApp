@@ -17,13 +17,16 @@ import androidx.fragment.app.viewModels
 import com.example.estacion_residuos.databinding.FragmentScannerBinding
 import com.google.mlkit.vision.barcode.BarcodeScanning
 import com.google.mlkit.vision.common.InputImage
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.Executors
+
 class ScannerFragment : Fragment(R.layout.fragment_scanner) {
 
     private var _binding: FragmentScannerBinding? = null
     private val binding get() = _binding!!
-
     private val viewModel: ScannerViewModel by viewModels()
-    val barcodeScanner = BarcodeScanning.getClient()
+    // Executor vive SOLO mientras el Fragment está activo
+    private lateinit var cameraExecutor: ExecutorService
 
     private val requestCameraPermission =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -43,6 +46,8 @@ class ScannerFragment : Fragment(R.layout.fragment_scanner) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentScannerBinding.bind(view)
+
+        cameraExecutor  = Executors.newSingleThreadExecutor()
 
         observeViewModel()
 
@@ -84,18 +89,10 @@ class ScannerFragment : Fragment(R.layout.fragment_scanner) {
                 .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
                 .build()
                 .also {
-                    /*
-                    it.setAnalyzer(
-                        ContextCompat.getMainExecutor(requireContext())
-                    ) { imageProxy ->
-                        processImage(imageProxy)
-                    }*/
-                    it.setAnalyzer(viewModel.cameraExecutor) { imageProxy ->
+                    it.setAnalyzer(cameraExecutor) { imageProxy ->
                         processImage(imageProxy)
                     }
-
                 }
-
             cameraProvider.unbindAll()
             cameraProvider.bindToLifecycle(
                 viewLifecycleOwner,
@@ -144,6 +141,7 @@ class ScannerFragment : Fragment(R.layout.fragment_scanner) {
     }
     override fun onDestroyView() {
         super.onDestroyView()
+        cameraExecutor.shutdown()
         _binding = null
     }
 }
