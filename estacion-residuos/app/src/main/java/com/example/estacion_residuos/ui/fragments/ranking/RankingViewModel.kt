@@ -22,7 +22,8 @@ class RankingViewModel : ViewModel() {
     fun cargarMateriales(){
         viewModelScope.launch {
             try{
-                _materiales.value = TipoResiduo.entries.map { tipoResiduo -> tipoResiduo.toString()}
+                var tipo_residuos = TipoResiduo.entries.map { tipoResiduo -> tipoResiduo.toString()}
+                _materiales.value = tipo_residuos + "TODO"
             } catch (e: Exception) {
                 _error.value = e.message
             }

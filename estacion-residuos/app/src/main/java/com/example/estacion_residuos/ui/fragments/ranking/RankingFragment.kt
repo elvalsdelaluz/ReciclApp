@@ -21,13 +21,12 @@ class RankingFragment: Fragment(R.layout.fragment_ranking) {
 
         viewModel.materiales.observe(viewLifecycleOwner){
             material ->
-            val listaSegura = material?.filterNotNull() ?: emptyList()
 
-            if (listaSegura.isNotEmpty()) {
+            if (material.isNotEmpty()) {
                 val adapter = ArrayAdapter(
                     requireContext(),
                     android.R.layout.simple_spinner_item,
-                    listaSegura // Usamos la lista limpia
+                    material
                 )
                 adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
                 spinner.adapter = adapter
