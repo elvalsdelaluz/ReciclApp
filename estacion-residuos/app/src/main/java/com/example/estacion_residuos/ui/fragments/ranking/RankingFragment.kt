@@ -3,6 +3,7 @@ package com.example.estacion_residuos.ui.fragments.ranking
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.LinearLayout
 import android.widget.Spinner
@@ -13,6 +14,7 @@ import com.example.estacion_residuos.R
 
 class RankingFragment: Fragment(R.layout.fragment_ranking) {
     private val viewModel: RankingViewModel by viewModels()
+    private var fistSelection = true
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?){
         super.onViewCreated(view, savedInstanceState)
@@ -49,6 +51,20 @@ class RankingFragment: Fragment(R.layout.fragment_ranking) {
 
                     containerRanking.addView(itemView)
                 }
+        }
+
+        spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener{
+            override fun onItemSelected(
+                parent: AdapterView<*>?,
+                view: View?,
+                position: Int,
+                id: Long
+            ) {
+                val materialSeleccionado = parent?.getItemAtPosition(position).toString()
+                viewModel.cargarRankingSegunMaterial(materialSeleccionado)
+            }
+
+            override fun onNothingSelected(parent: AdapterView<*>?) {}
         }
         viewModel.cargarRanking()
         viewModel.cargarMateriales()

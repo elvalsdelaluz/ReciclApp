@@ -1,5 +1,6 @@
 package com.example.estacion_residuos.ui.fragments.ranking
 
+import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -32,23 +33,25 @@ class RankingViewModel : ViewModel() {
 
     fun cargarRanking() {
         viewModelScope.launch {
-            print("ESTOY EN Ranking VIEWMODEL C:")
             try {
-                /* SIMULACIÓN de la API
-                val apiResponse = listOf(
-                    listOf(
-                        UserRanking("reciclador_pro", 1500),
-                        UserRanking("eco_amigo", 1200)
-                    )
-                )
-                //val top = apiResponse.first()
-                 */
                 val apiResponse = repository.obtenerTop10General()
-
                 _ranking.value = apiResponse
             } catch (e: Exception) {
                 _error.value = e.message
             }
+        }
+    }
+
+    fun cargarRankingSegunMaterial(material: String){
+        viewModelScope.launch {
+            try {
+                Log.d("RANKINGVM: ", "Request con material $material")
+                val response = repository.obtenerTop10SegunMaterial(material)
+                _ranking.value = response
+            } catch (e: Exception){
+                _error.value = e.message
+            }
+
         }
     }
 }
