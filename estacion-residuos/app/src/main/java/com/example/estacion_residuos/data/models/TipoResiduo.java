@@ -20,4 +20,12 @@ public enum TipoResiduo {
         return this.nombre;
     }
 
+    public static boolean aValidType(String value){
+        for (TipoResiduo tipo: TipoResiduo.values()){
+            if (tipo.name().equals(value) || tipo.nombre.equals(value)){
+                return true;
+            }
+        }
+        return false;
+    }
 }
