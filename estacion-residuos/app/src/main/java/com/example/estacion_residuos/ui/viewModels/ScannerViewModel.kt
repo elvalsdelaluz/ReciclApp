@@ -6,17 +6,22 @@ import java.util.concurrent.Executors
 
 class ScannerViewModel : ViewModel() {
 
-    private val _qrResult = MutableLiveData<String>()
-    val qrResult: LiveData<String> = _qrResult
+    private val _qrResult = MutableLiveData<String?>()
+    val qrResult: LiveData<String?> = _qrResult
 
     private val _hasPermission = MutableLiveData(false)
     val hasPermission: LiveData<Boolean> = _hasPermission
 
-    fun onPermissionGranted() {
-        _hasPermission.value = true
-    }
+    private var scanned = false
 
     fun onQrDetected(result: String) {
-        _qrResult.value = result
+        if (!scanned) {
+            scanned = true
+            _qrResult.value = result
+        }
+    }
+
+    fun onPermissionGranted() {
+        _hasPermission.value = true
     }
 }
