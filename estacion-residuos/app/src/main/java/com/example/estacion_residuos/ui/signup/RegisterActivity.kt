@@ -2,9 +2,11 @@ package com.example.estacion_residuos.ui.signup
 
 import android.content.Intent
 import android.os.Bundle
+import android.text.InputType
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import android.widget.*
+import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.ViewModelProvider
 import com.example.estacion_residuos.MainActivity
 import com.example.estacion_residuos.R
@@ -21,6 +23,13 @@ class RegisterActivity : AppCompatActivity() {
     private lateinit var password: EditText
     private lateinit var btnRegister: Button
     private lateinit var linkLogin: TextView
+    //Variables de la UI para ocultar/mostrar la contraseña
+    private lateinit var ivTogglePassword: ImageView
+    private var isPasswordVisible = false
+    //Variables para las validaciones
+    private lateinit var tvUsernameError: TextView
+    private lateinit var tvPasswordError: TextView
+    private lateinit var tvRegisterError: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,6 +46,10 @@ class RegisterActivity : AppCompatActivity() {
         password = findViewById<EditText>(R.id.etPassword)
         btnRegister = findViewById<Button>(R.id.btnRegister)
         linkLogin = findViewById<TextView>(R.id.linklogin)
+        ivTogglePassword = findViewById(R.id.ivTogglePassword)
+        tvUsernameError = findViewById(R.id.tvUsernameError)
+        tvPasswordError = findViewById(R.id.tvPasswordError)
+        tvRegisterError = findViewById<TextView>(R.id.tvRegisterError)
     }
 
     private fun initViewModel() {
@@ -44,15 +57,70 @@ class RegisterActivity : AppCompatActivity() {
     }
 
     private fun initListeners() {
+        username.doAfterTextChanged {
+            clearInputError(username,tvUsernameError)
+            hideError(tvRegisterError)
+        }
+
+        password.doAfterTextChanged {
+            clearInputError(password,tvPasswordError)
+            hideError(tvRegisterError)
+        }
+
         btnRegister.setOnClickListener {
+            clearFieldErrors()
+
+            if (isFormValid()) {
             viewModel.signup(
                 username.text.toString(),
                 password.text.toString()
             )
+                }
         }
+
         linkLogin.setOnClickListener {
             finish()
         }
+
+        ivTogglePassword.setOnClickListener {
+            isPasswordVisible = !isPasswordVisible
+
+            if (isPasswordVisible) {
+                password.inputType =
+                    InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+                ivTogglePassword.setImageResource(R.drawable.ic_eye_open)
+            } else {
+                password.inputType =
+                    InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+                ivTogglePassword.setImageResource(R.drawable.ic_eye_closed)
+            }
+
+            password.setSelection(password.text.length)
+        }
+    }
+
+    private fun isFormValid(): Boolean {
+        var isValid = true
+
+        if (username.text.isBlank()) {
+            showInputError(
+                username,
+                tvUsernameError,
+                "El usuario no puede estar vacío"
+            )
+            isValid = false
+        }
+
+        if (password.text.isBlank()) {
+            showInputError(
+                password,
+                tvPasswordError,
+                "La contraseña no puede estar vacía"
+            )
+            isValid = false
+        }
+
+        return isValid
     }
 
     private fun observeViewModel() {
@@ -60,7 +128,7 @@ class RegisterActivity : AppCompatActivity() {
             when (state) {
                 is LoginState.Loading -> showLoading()
                 is LoginState.Success -> handleLoginSuccess(state)
-                is LoginState.Error -> showFieldError(state.message)
+                is LoginState.Error -> showFieldError(tvRegisterError, state.message)
             }
         }
     }
@@ -78,13 +146,36 @@ class RegisterActivity : AppCompatActivity() {
         finish()
     }
 
-    private fun showFieldError(message: String) {
-        Toast.makeText(this, "Error: ${message}", Toast.LENGTH_SHORT).show()
+    private fun showFieldError(errorView: TextView, message: String) {
+        errorView.text = message
+        errorView.visibility = View.VISIBLE
     }
 
+    private fun hideError(errorView: TextView) {
+        errorView.visibility = View.GONE
+    }
 
+    private fun clearFieldErrors() {
+        hideError(tvUsernameError)
+        hideError(tvPasswordError)
+    }
 
+    private fun showInputError(
+        editText: EditText,
+        errorView: TextView,
+        message: String
+    ) {
+        editText.setBackgroundResource(R.drawable.bg_input_error)
+        errorView.text = message
+        errorView.visibility = View.VISIBLE
+    }
 
-
+    private fun clearInputError(
+        editText: EditText,
+        errorView: TextView
+    ) {
+        editText.setBackgroundResource(R.drawable.bg_input_normal)
+        errorView.visibility = View.GONE
+    }
 
 }
