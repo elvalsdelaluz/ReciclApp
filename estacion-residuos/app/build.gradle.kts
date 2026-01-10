@@ -78,4 +78,9 @@ dependencies {
     implementation("androidx.fragment:fragment-ktx:$fragment_version")
 
     implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
+    //Card
+    implementation("androidx.cardview:cardview:1.0.0")
+    //Material
+    implementation("com.google.android.material:material:1.13.0")
+
 }
