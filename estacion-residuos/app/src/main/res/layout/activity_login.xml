@@ -30,13 +30,12 @@
                 android:text="@string/text_input_user"
                 android:textSize="18sp"
                 android:textStyle="bold"
-                android:layout_marginBottom="14dp"/>
+                android:layout_marginBottom="8dp"/>
 
             <EditText
                 android:id="@+id/etUsername"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
                 android:background="@drawable/bg_input_normal"
                 android:hint="@string/text_example_input_user"
                 android:inputType="text" />
@@ -50,7 +49,8 @@
                 android:textSize="12sp"
                 android:visibility="gone"
                 android:text="Este campo no puede estar vacio"
-                android:layout_marginBottom="12dp" />
+                android:layout_marginBottom="2dp"
+                android:layout_marginTop="8dp"/>
 
             <!-- Contraseña con icono de visibilidad -->
             <TextView
@@ -59,12 +59,12 @@
                 android:text="@string/text_input_password"
                 android:textSize="18sp"
                 android:textStyle="bold"
-                android:layout_marginBottom="14dp"/>
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="8dp"/>
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp">
+                android:layout_height="wrap_content">
 
                 <EditText
                     android:id="@+id/etPassword"
@@ -104,7 +104,8 @@
                 android:textSize="12sp"
                 android:visibility="gone"
                 android:text="La contraseña no puede estar vacia"
-                android:layout_marginBottom="12dp" />
+                android:layout_marginBottom="2dp"
+                android:layout_marginTop="8dp"/>
 
             <TextView
                 android:id="@+id/tvLoginError"
@@ -114,7 +115,8 @@
                 android:textSize="12sp"
                 android:visibility="gone"
                 android:text="El usuario o la contraseña no existen"
-                android:layout_marginBottom="12dp" />
+                android:layout_marginBottom="2dp"
+                android:layout_marginTop="8dp"/>
 
 
             <!-- Botón -->
@@ -125,7 +127,8 @@
                 android:text="@string/acceder"
                 android:textAllCaps="false"
                 android:backgroundTint="#2C2C2C"
-                android:textColor="@android:color/white"/>
+                android:textColor="@android:color/white"
+                android:layout_marginTop="12dp"/>
 
             <!-- Enlace -->
             <TextView
@@ -137,8 +140,9 @@
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackground"
                 android:layout_gravity="center"
+                android:layout_marginBottom="2dp"
                 android:layout_marginTop="14dp"
-                android:textColor="#000000"/>
+                android:textColor="@color/black"/>
 
         </LinearLayout>
 
