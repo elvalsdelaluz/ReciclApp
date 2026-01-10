@@ -13,70 +13,74 @@ import com.example.estacion_residuos.MainActivity
 import com.example.estacion_residuos.data.session.SessionManager
 import com.example.estacion_residuos.ui.signup.RegisterActivity
 
-
 class LoginActivity : AppCompatActivity() {
+    //Variable para mantener los datos de UI
     private lateinit var viewModel: AuthViewModel
+    //Variables de mi UI
+    private lateinit var username: EditText
+    private lateinit var password: EditText
+    private lateinit var btnLogin: Button
+    private lateinit var linkRegister: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
+        initComponents()
+        initViewModel()
+        initListeners()
+        observeViewModel()
+    }
 
-        val usernameInput = findViewById<EditText>(R.id.etUsername)
-        val passwordInput = findViewById<EditText>(R.id.etPassword)
-        val loginButton = findViewById<Button>(R.id.btnLogin)
-        val registerText = findViewById<TextView>(R.id.linksignup)
 
+    private fun initComponents() {
+        username = findViewById<EditText>(R.id.etUsername)
+        password = findViewById<EditText>(R.id.etPassword)
+        btnLogin = findViewById<Button>(R.id.btnLogin)
+        linkRegister = findViewById<TextView>(R.id.linksignup)
+    }
+
+    private fun initViewModel() {
         viewModel = ViewModelProvider(this)[AuthViewModel::class.java]
+    }
 
-
-        loginButton.setOnClickListener {
+    private fun initListeners() {
+        btnLogin.setOnClickListener {
             viewModel.login(
-                usernameInput.text.toString(),
-                passwordInput.text.toString()
+                username.text.toString(),
+                password.text.toString()
             )
         }
-
-        registerText.setOnClickListener {
+        linkRegister.setOnClickListener {
             startActivity(Intent(this, RegisterActivity::class.java))
         }
-
-
+    }
+    private fun observeViewModel() {
         viewModel.loginState.observe(this) { state ->
             when (state) {
-                is LoginState.Loading -> Toast.makeText(this, "Cargando...", Toast.LENGTH_SHORT).show()
-                is LoginState.Success -> {
-                    //Me guardo el token
-                    SessionManager.saveToken(this, state.accessToken)
-                    //Cambio de pantalla
-                    startActivity(Intent(this, MainActivity::class.java))
-                    finish()
-                }
-                is LoginState.Error -> Toast.makeText(this, "Error: ${state.message}", Toast.LENGTH_SHORT).show()
+                is LoginState.Loading -> showLoading()
+                is LoginState.Success -> handleLoginSuccess(state)
+                is LoginState.Error -> showError(state.message)
             }
         }
     }
-    /* Permite skippear loggin y testear resto de funcionalidades
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
 
-        val SKIP_LOGIN = true // solo para desarrollo
-
-        if (SKIP_LOGIN) {
-            startActivity(Intent(this, MainActivity::class.java))
-            finish()
-            return
-        }
-
-        setContentView(R.layout.activity_login)
+    private fun handleLoginSuccess(state: LoginState.Success) {
+        SessionManager.saveToken(this, state.accessToken)
+        navigateToHome()
     }
-    */
 
     private fun navigateToHome() {
-        // Navegar a otra Activity
+        startActivity(Intent(this, MainActivity::class.java))
+        finish()
+    }
+
+    private fun showLoading() {
+        Toast.makeText(this, "Cargando...", Toast.LENGTH_SHORT).show()
     }
 
     private fun showError(message: String) {
         Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
     }
+
 
 }
