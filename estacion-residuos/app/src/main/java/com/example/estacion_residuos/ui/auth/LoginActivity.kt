@@ -26,11 +26,10 @@ class LoginActivity : AppCompatActivity() {
     private lateinit var password: EditText
     private lateinit var btnLogin: Button
     private lateinit var linkRegister: TextView
-
+    //Variables de la UI para ocultar/mostrar la contraseña
     private lateinit var ivTogglePassword: ImageView
-
     private var isPasswordVisible = false
-
+    //Variables para hacer las validaciones
     private lateinit var tvUsernameError: TextView
     private lateinit var tvPasswordError: TextView
     private lateinit var tvLoginError: TextView
@@ -73,7 +72,6 @@ class LoginActivity : AppCompatActivity() {
             hideError(tvLoginError)
         }
 
-
         btnLogin.setOnClickListener {
             clearFieldErrors()
 
@@ -84,9 +82,11 @@ class LoginActivity : AppCompatActivity() {
                 )
             }
         }
+
         linkRegister.setOnClickListener {
             startActivity(Intent(this, RegisterActivity::class.java))
         }
+
         ivTogglePassword.setOnClickListener {
             isPasswordVisible = !isPasswordVisible
 
@@ -128,9 +128,6 @@ class LoginActivity : AppCompatActivity() {
         return isValid
     }
 
-
-
-
     private fun observeViewModel() {
         viewModel.loginState.observe(this) { state ->
             when (state) {
@@ -140,7 +137,9 @@ class LoginActivity : AppCompatActivity() {
             }
         }
     }
-
+    private fun showLoading() {
+        Toast.makeText(this, "Cargando...", Toast.LENGTH_SHORT).show()
+    }
     private fun handleLoginSuccess(state: LoginState.Success) {
         SessionManager.saveToken(this, state.accessToken)
         navigateToHome()
@@ -151,15 +150,10 @@ class LoginActivity : AppCompatActivity() {
         finish()
     }
 
-    private fun showLoading() {
-        Toast.makeText(this, "Cargando...", Toast.LENGTH_SHORT).show()
-    }
-
     private fun showFieldError(errorView: TextView, message: String) {
         errorView.text = message
         errorView.visibility = View.VISIBLE
     }
-
     private fun hideError(errorView: TextView) {
         errorView.visibility = View.GONE
     }
