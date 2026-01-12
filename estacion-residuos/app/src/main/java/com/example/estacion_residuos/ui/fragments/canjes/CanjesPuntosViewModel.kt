@@ -1,6 +1,5 @@
 package com.example.estacion_residuos.ui.fragments.canjes
 
-import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -21,6 +20,17 @@ class CanjesPuntosViewModel : ViewModel() {
             try{
                 //Acá llamamos a lo del repository
                 _canjes.value = repository.getCanjesHistorico()
+            } catch (e: Exception){
+                _error.value = e.message
+            }
+        }
+    }
+
+    fun cargarCanjesPorPeriodo(periodo: String){
+        viewModelScope.launch {
+            try {
+                val filtrados = repository.getCanjesPorPeriodo(periodo)
+                _canjes.value = filtrados
             } catch (e: Exception){
                 _error.value = e.message
             }

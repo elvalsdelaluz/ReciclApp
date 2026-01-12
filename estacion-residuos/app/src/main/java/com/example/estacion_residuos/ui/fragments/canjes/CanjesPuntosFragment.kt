@@ -16,9 +16,21 @@ class CanjesPuntosFragment: Fragment(R.layout.fragment_canjes) {
         super.onViewCreated(view, savedInstanceState)
         val containerCanjes = view.findViewById<LinearLayout>(R.id.containerCanjes)
 
+        val vistaFiltro = view.findViewById<View>(R.id.filtroPeriodo)
+        val chipGroup = view.findViewById<com.google.android.material.chip.ChipGroup>(R.id.chipGroupPeriodo)
+
+        chipGroup.setOnCheckedStateChangeListener { _, checkedIds ->
+            val id = checkedIds.firstOrNull()
+            when(id){
+                R.id.chipHoy -> viewModel.cargarCanjesPorPeriodo("hoy")
+                R.id.chipSemana -> viewModel.cargarCanjesPorPeriodo("semana")
+                R.id.chipMes -> viewModel.cargarCanjesPorPeriodo("mes")
+                R.id.chipHistorico -> viewModel.cargarCanjes()
+            }
+        }
+
         viewModel.canjes.observe(viewLifecycleOwner){ canjes ->
-            containerCanjes.removeAllViews() // Esto sirve para eliminar los hijos del elemento
-            Log.d("CANJESSSSSSSSSSS", "ENTRÓ AL OBSERVE")
+            containerCanjes.removeAllViews()
             canjes.forEach { canje ->
                 val itemView = layoutInflater.inflate(R.layout.item_canje, containerCanjes, false)
                 val tvDescripcionCanje = itemView.findViewById<TextView>(R.id.tvDescriptionCanje)
