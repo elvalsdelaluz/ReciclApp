@@ -16,13 +16,13 @@ public enum TipoResiduo {
     }
 
     @Override
-    public String toString(){
+    public String toString() {
         return this.nombre;
     }
 
-    public static boolean aValidType(String value){
-        for (TipoResiduo tipo: TipoResiduo.values()){
-            if (tipo.name().equals(value) || tipo.nombre.equals(value)){
+    public static boolean aValidType(String value) {
+        for (TipoResiduo tipo : TipoResiduo.values()) {
+            if (tipo.name().equals(value) || tipo.nombre.equals(value)) {
                 return true;
             }
         }

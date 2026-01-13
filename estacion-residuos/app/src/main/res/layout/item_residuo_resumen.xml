@@ -1,0 +1,60 @@
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="12dp">
+
+    <!-- ÍCONO DEL TIPO -->
+    <ImageView
+        android:id="@+id/imgTipo"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:contentDescription="Tipo residuo"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"/>
+
+    <!-- TEXTO TIPO -->
+    <TextView
+        android:id="@+id/tvTipo"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Plástico"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toEndOf="@id/imgTipo"
+        app:layout_constraintEnd_toStartOf="@id/layoutCantidad"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_marginStart="12dp"/>
+
+    <!-- ⭐ CONTENEDOR ESTRELLA + NÚMERO -->
+    <FrameLayout
+        android:id="@+id/layoutCantidad"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <!-- ESTRELLA -->
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/ic_number"
+            android:contentDescription="Cantidad"/>
+
+        <!-- NÚMERO -->
+        <TextView
+            android:id="@+id/tvCantidad"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="5"
+            android:textColor="@android:color/black"
+            android:textStyle="bold"
+            android:textSize="14sp"/>
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

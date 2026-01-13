@@ -4,6 +4,7 @@ import android.content.Context
 import com.example.estacion_residuos.data.remote.model.auth.AuthApi
 import com.example.estacion_residuos.data.remote.model.auth.AuthInterceptor
 import com.example.estacion_residuos.data.remote.model.ranking.RankingApi
+import com.example.estacion_residuos.data.remote.model.residuos.ResiduosApi
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
@@ -13,11 +14,11 @@ object RetrofitClient {
 
     //private const val BASE_URL = "https://verbose-engine-v579pjqgq57fw56g-8000.app.github.dev/"
 
-    private const val BASE_URL="https://verbose-engine-v579pjqgq57fw56g-8000.app.github.dev/"
-
+        private const val BASE_URL="https://symmetrical-guide-6p54pxj9p94hrqqq-8000.app.github.dev"
     lateinit var retrofit: Retrofit
     lateinit var authApi: AuthApi
     lateinit var rankingApi: RankingApi
+    lateinit var residuosApi: ResiduosApi
 
     private val logging = HttpLoggingInterceptor().apply {
         level = HttpLoggingInterceptor.Level.BODY
@@ -40,6 +41,7 @@ object RetrofitClient {
 
         rankingApi = retrofit.create(RankingApi::class.java)
 
+        residuosApi = retrofit.create(ResiduosApi::class.java)
     }
 
 

@@ -1,15 +1,20 @@
 package com.example.estacion_residuos.ui.scanner
 
-import ScannerViewModel
+import com.example.estacion_residuos.ui.viewModels.ScannerViewModel
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.util.Log
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.annotation.OptIn
+import android.widget.TextView
+import android.widget.ScrollView
 import androidx.appcompat.app.AlertDialog.*
+import androidx.appcompat.app.AlertDialog
+
 import androidx.appcompat.app.AppCompatActivity
 import androidx.camera.core.*
 import androidx.camera.lifecycle.ProcessCameraProvider
@@ -18,9 +23,9 @@ import com.example.estacion_residuos.data.models.TipoResiduo
 import com.example.estacion_residuos.databinding.ActivityScannerBinding
 import com.google.mlkit.vision.barcode.BarcodeScanning
 import com.google.mlkit.vision.common.InputImage
+import org.json.JSONObject
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
-
 
 class ScannerActivity : AppCompatActivity() {
 
@@ -79,42 +84,63 @@ class ScannerActivity : AppCompatActivity() {
     // VIEWMODEL
     // -------------------------
     private fun observeViewModel() {
+        // Permiso cámara
         viewModel.hasPermission.observe(this) { granted ->
-            if (granted) {
-                startCamera()
-            }
-        }
+            if (granted) startCamera() }
 
-            viewModel.qrResult.observe(this) { result ->
-                result ?: return@observe
+        // Resultado del QR
+        viewModel.qrResult.observe(this) { qrRaw ->
+            qrRaw ?: return@observe
 
-                val tipoDetectado = extractTipoResiduo(result)
+            try {
+                // Parseo directo del JSON (sin helpers)
+                val json = JSONObject(qrRaw)
 
-                if (tipoDetectado == null) {
-                    Toast.makeText(this, "QR inválido", Toast.LENGTH_SHORT).show()
-                    finish() // vuelve al Home
-                    return@observe
-                }
+                val idResiduo = json.getString("ID Residuo")
+                val tipoResiduo = json.getString("Tipo Residuo")
 
                 Builder(this)
                     .setTitle("Confirmar material")
-                    .setMessage("Se detectó: $tipoDetectado\n¿Es correcto?")
+                    .setMessage("Se detectó: $tipoResiduo\n¿Es correcto?")
                     .setCancelable(false)
                     .setPositiveButton("Sí") { _, _ ->
-                        // QR válido → volver al Home
-                        finish()
+                        viewModel.reclamarResiduo(idResiduo)
                     }
                     .setNegativeButton("No") { _, _ ->
-                        // Abrir carga manual
-                        val intent = Intent(this, ManualResiduoActivity::class.java)
-                        intent.putExtra("QR_RAW", result)
-                        startActivity(intent)
-                        finish()
+                        finish() // vuelve al Home o flujo anterior
                     }
                     .show()
+
+            } catch (e: Exception) {
+                Toast.makeText(
+                    this,
+                    "QR inválido",
+                    Toast.LENGTH_SHORT
+                ).show()
+                finish()
+            }
         }
 
+        // Resultado del POST
+        viewModel.reclamoExitoso.observe(this) { ok ->
+            Toast.makeText(
+                this,
+                if (ok) "Residuo registrado correctamente"
+                else "Error al registrar el residuo",
+                Toast.LENGTH_SHORT
+            ).show()
+            finish()
+        }
 
+        viewModel.error.observe(this) { msg ->
+            msg ?: return@observe
+            Log.d("error", msg)
+            Toast.makeText(
+                this,
+                "ERROR: $msg",
+                Toast.LENGTH_LONG
+            ).show()
+        }
     }
 
     // -------------------------
@@ -177,12 +203,4 @@ class ScannerActivity : AppCompatActivity() {
     private fun showPermissionMessage(message: String) {
         Toast.makeText(this, message, Toast.LENGTH_LONG).show()
     }
-
-    private fun extractTipoResiduo(qrValue: String): TipoResiduo? {
-        return TipoResiduo.entries.firstOrNull { tipo ->
-            qrValue.contains(tipo.name, ignoreCase = true) ||
-                    qrValue.contains(tipo.toString(), ignoreCase = true)
-        }
-    }
-
 }

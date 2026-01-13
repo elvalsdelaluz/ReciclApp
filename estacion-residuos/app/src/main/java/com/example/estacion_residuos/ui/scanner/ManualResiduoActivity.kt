@@ -17,8 +17,6 @@ class ManualResiduoActivity : AppCompatActivity() {
 
     private lateinit var imageUri: Uri
 
-
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_manual_residuo)

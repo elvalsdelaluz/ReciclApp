@@ -29,7 +29,6 @@
             android:layout_gravity="center"
             android:layout_marginBottom="150dp"
             android:background="@drawable/ic_frame" />
-
     </FrameLayout>
 
     <!-- Botón volver -->
