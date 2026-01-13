@@ -6,5 +6,5 @@ import retrofit2.http.Query
 
 interface ResiduoStatApi {
     @GET("/api/residuos/")
-    suspend fun getTiposResiduos(): List<ResiduoStat>
+    suspend fun getTiposResiduosTotales(): List<ResiduoStat>
 }
