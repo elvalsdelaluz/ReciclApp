@@ -4,10 +4,8 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
-import com.example.estacion_residuos.data.session.SessionManager
 import com.example.estacion_residuos.databinding.ActivityMainBinding
-import com.example.estacion_residuos.ui.auth.LoginActivity
-import com.example.estacion_residuos.ui.fragments.HomeFragment
+import com.example.estacion_residuos.ui.fragments.home.HomeFragment
 import com.example.estacion_residuos.ui.fragments.ProfileFragment
 import com.example.estacion_residuos.ui.fragments.SettingsFragment
 import com.example.estacion_residuos.ui.fragments.ranking.RankingFragment
