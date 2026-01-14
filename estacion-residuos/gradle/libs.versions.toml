@@ -4,7 +4,7 @@ fragmentKtx = "1.8.9"
 kotlin = "2.0.21"
 coreKtx = "1.17.0"
 junit = "4.13.2"
-junitVersion = "1.3.0"
+junitVersion = "1.1.5"
 espressoCore = "3.7.0"
 appcompat = "1.7.1"
 material = "1.13.0"
@@ -18,6 +18,7 @@ lifecycle = "2.6.2"
 camerax = "1.3.4"
 playServicesMlkitBarcodeScanning = "18.3.1"
 legacySupportV4 = "1.0.0"
+media3TestUtils = "1.9.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -44,6 +45,7 @@ androidx-camera-lifecycle = { group = "androidx.camera", name = "camera-lifecycl
 androidx-camera-view = { group = "androidx.camera", name = "camera-view", version.ref = "camerax" }
 play-services-mlkit-barcode-scanning = { group = "com.google.android.gms", name = "play-services-mlkit-barcode-scanning", version.ref = "playServicesMlkitBarcodeScanning" }
 androidx-legacy-support-v4 = { group = "androidx.legacy", name = "legacy-support-v4", version.ref = "legacySupportV4" }
+androidx-media3-test-utils = { group = "androidx.media3", name = "media3-test-utils", version.ref = "media3TestUtils" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
