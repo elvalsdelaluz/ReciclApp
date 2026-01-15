@@ -2,16 +2,12 @@ package com.example.estacion_residuos.data.local.db
 
 import androidx.room.Database
 import androidx.room.RoomDatabase
-import com.example.estacion_residuos.data.local.dao.UserDao
-import com.example.estacion_residuos.data.local.entities.User
+import com.example.estacion_residuos.data.local.dao.CanjeDao
+import com.example.estacion_residuos.data.local.entities.Canje
 
-@Database(entities = [User::class], version = 1, exportSchema = false)
+@Database(entities = [
+                        Canje::class
+                     ], version = 1, exportSchema = false)
 abstract class AppDatabase  : RoomDatabase() {
-    /*
-    abstract fun authorDao(): AuthorDao
-    abstract fun bookDao(): BookDao
-    abstract fun authorBookDao(): AuthorBookDao
-
-     */
-    abstract fun userDao(): UserDao
+    abstract fun canjeDao(): CanjeDao
 }
