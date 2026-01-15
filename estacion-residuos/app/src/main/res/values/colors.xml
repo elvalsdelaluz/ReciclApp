@@ -14,5 +14,5 @@
     <color name="white">#FFFFFFFF</color>
     <color name="purple_500">#7C4DFF</color>
     <color name="gray_400">#9E9E9E</color>
-    <color name ="transparent">#00000000</color>
+    <color name ="background_transparent">#89FFFFFF</color>
 </resources>
