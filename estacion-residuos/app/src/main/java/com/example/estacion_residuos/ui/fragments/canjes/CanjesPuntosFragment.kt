@@ -1,16 +1,25 @@
 package com.example.estacion_residuos.ui.fragments.canjes
 
+import android.content.Context
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import com.example.estacion_residuos.R
+import com.example.estacion_residuos.data.local.db.DatabaseProvider
+import com.example.estacion_residuos.repository.CanjeRepository
 
 class CanjesPuntosFragment: Fragment(R.layout.fragment_canjes) {
-    private val viewModel: CanjesPuntosViewModel by viewModels()
+    private val repository: CanjeRepository by lazy {
+        val db = DatabaseProvider.getDatabase(requireContext())
+        CanjeRepository(db.canjeDao())
+    }
+
+    private val viewModel: CanjesPuntosViewModel by viewModels {
+        CanjesPuntosViewModelFactory(repository)
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -36,7 +45,7 @@ class CanjesPuntosFragment: Fragment(R.layout.fragment_canjes) {
                 val tvDescripcionCanje = itemView.findViewById<TextView>(R.id.tvDescriptionCanje)
                 val tvPuntosCanje = itemView.findViewById<TextView>(R.id.tvPuntosCanje)
                 tvDescripcionCanje.text = canje.descripcion
-                tvPuntosCanje.text = canje.puntos_gastados.toString()
+                tvPuntosCanje.text = canje.puntosUsados.toString()
                 containerCanjes.addView(itemView)
             }
 

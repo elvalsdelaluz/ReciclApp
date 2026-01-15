@@ -3,13 +3,15 @@ package com.example.estacion_residuos.ui.fragments.canjes
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
 import kotlinx.coroutines.launch
 import androidx.lifecycle.viewModelScope
-import com.example.estacion_residuos.data.remote.model.canje.Canje
+import com.example.estacion_residuos.data.local.entities.Canje
 import com.example.estacion_residuos.repository.CanjeRepository
+import kotlinx.coroutines.delay
 
-class CanjesPuntosViewModel : ViewModel() {
-    private val repository = CanjeRepository()
+class CanjesPuntosViewModel (private val repository: CanjeRepository) : ViewModel() {
+
     private val _canjes = MutableLiveData<List<Canje>>()
     val canjes: LiveData<List<Canje>> = _canjes
     private val _error = MutableLiveData<String>()
@@ -35,5 +37,15 @@ class CanjesPuntosViewModel : ViewModel() {
                 _error.value = e.message
             }
         }
+    }
+}
+
+class CanjesPuntosViewModelFactory(private val repository: CanjeRepository) : ViewModelProvider.Factory{
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
+        if (modelClass.isAssignableFrom(CanjesPuntosViewModel::class.java)) {
+            @Suppress("UNCHECKED_CAST")
+            return CanjesPuntosViewModel(repository) as T
+        }
+        throw IllegalArgumentException("Unknown viewmodel class")
     }
 }
