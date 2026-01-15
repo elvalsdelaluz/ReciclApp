@@ -4,10 +4,12 @@ import android.content.Context
 import com.example.estacion_residuos.data.remote.model.auth.AuthApi
 import com.example.estacion_residuos.data.remote.model.auth.AuthInterceptor
 import com.example.estacion_residuos.data.remote.model.ranking.RankingApi
+import com.example.estacion_residuos.data.remote.model.residuoStat.ResiduoStatApi
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
+import retrofit2.create
 
 object RetrofitClient {
 
@@ -19,6 +21,7 @@ object RetrofitClient {
     lateinit var authApi: AuthApi
     lateinit var rankingApi: RankingApi
 
+    lateinit var residuoStatApi: ResiduoStatApi
     private val logging = HttpLoggingInterceptor().apply {
         level = HttpLoggingInterceptor.Level.BODY
     }
@@ -40,6 +43,7 @@ object RetrofitClient {
 
         rankingApi = retrofit.create(RankingApi::class.java)
 
+        residuoStatApi = retrofit.create(ResiduoStatApi::class.java)
     }
 
 

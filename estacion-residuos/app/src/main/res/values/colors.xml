@@ -14,5 +14,15 @@
     <color name="white">#FFFFFFFF</color>
     <color name="purple_500">#7C4DFF</color>
     <color name="gray_400">#9E9E9E</color>
+    <!--
+    Defino los colores para las estadísticas del tipo de Residuo
+    -->
+    <color name="papel_amarillo">#F2C647</color>
+    <color name="plastico_naranja">#F29255</color>
+    <color name="vidrio_celeste">#5DA5B7</color>
+    <color name="metal_lila">#A26E80</color>
+    <color name="carton_marron">#8A5F4B</color>
+    <color name="basura_verde">#95A952</color>
+
     <color name ="background_transparent">#89FFFFFF</color>
 </resources>
