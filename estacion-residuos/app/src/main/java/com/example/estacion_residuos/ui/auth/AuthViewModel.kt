@@ -15,12 +15,12 @@ class AuthViewModel : ViewModel() {
     val signupState: LiveData<LoginState> = _signupState
 
     fun login(username: String, password: String) {
-        _loginState.value = LoginState.Loading
 
         viewModelScope.launch {
-            print("ESTOY EN AUTHVIEWMODEL C:")
+            _loginState.value = LoginState.Loading
             try {
                 val response = repository.login(username, password)
+
                 if (response.isSuccessful && response.body() != null) {
                     val accessToken = response.body()!!.access
                     _loginState.value = LoginState.Success(accessToken)

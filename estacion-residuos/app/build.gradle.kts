@@ -50,6 +50,7 @@ dependencies {
     implementation(libs.play.services.mlkit.barcode.scanning)
     implementation(libs.androidx.legacy.support.v4)
     implementation(libs.androidx.fragment.ktx)
+    implementation(libs.androidx.media3.test.utils)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -60,6 +61,8 @@ dependencies {
     implementation(libs.androidx.room.runtime)
     ksp(libs.androidx.room.compiler)
     implementation(libs.androidx.room.ktx)
+    implementation("androidx.sqlite:sqlite:2.4.0")
+    implementation("androidx.sqlite:sqlite-framework:2.4.0")
     //Coroutines
     implementation(libs.kotlinx.coroutines.android)
     //ViewModel con soporte KTX
@@ -78,4 +81,10 @@ dependencies {
     implementation("androidx.fragment:fragment-ktx:$fragment_version")
 
     implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
+    //Card
+    implementation("androidx.cardview:cardview:1.0.0")
+    //Material
+    implementation("com.google.android.material:material:1.13.0")
+
+    implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")
 }

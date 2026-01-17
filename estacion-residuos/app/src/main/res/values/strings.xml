@@ -1,6 +1,14 @@
 <resources>
     <string name="app_name">estacion-residuos</string>
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="login">Iniciar sesión</string>
+    <string name="title_login">Inicia sesión</string>
+    <string name="text_input_user">Nombre de usuario</string>
+    <string name="text_example_input_user">clauOx</string>
+    <string name="text_input_password">Contraseña</string>
+    <string name="text_example_input_password">pass123</string>
+    <string name="acceder">Acceder</string>
+    <string name="text_link_register">¿No tenés cuenta? Registrarte</string>
     <string name="volver_inicio">Volver al inicio</string>
     <string name="escanear_nuevamente">Escanear nuevamente</string>
     <string name="qr_invalido">QR Inválido</string>
