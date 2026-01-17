@@ -4,19 +4,24 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.asLiveData
 import kotlinx.coroutines.launch
 import androidx.lifecycle.viewModelScope
 import com.example.estacion_residuos.data.local.entities.Canje
 import com.example.estacion_residuos.repository.CanjeRepository
-import kotlinx.coroutines.delay
 
 class CanjesPuntosViewModel (private val repository: CanjeRepository) : ViewModel() {
 
+    /*
     private val _canjes = MutableLiveData<List<Canje>>()
     val canjes: LiveData<List<Canje>> = _canjes
+
+     */
+    val canjes: LiveData<List<Canje>> = repository.getCanjesHistorico().asLiveData()
     private val _error = MutableLiveData<String>()
     val error: LiveData<String> = _error
 
+    /*
     fun cargarCanjes(){
         viewModelScope.launch {
             try{
@@ -27,12 +32,16 @@ class CanjesPuntosViewModel (private val repository: CanjeRepository) : ViewMode
             }
         }
     }
+     */
 
     fun cargarCanjesPorPeriodo(periodo: String){
         viewModelScope.launch {
             try {
                 val filtrados = repository.getCanjesPorPeriodo(periodo)
+                /*
                 _canjes.value = filtrados
+
+                 */
             } catch (e: Exception){
                 _error.value = e.message
             }
