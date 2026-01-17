@@ -1,4 +1,9 @@
 <resources>
     <string name="app_name">estacion-residuos</string>
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="volver_inicio">Volver al inicio</string>
+    <string name="escanear_nuevamente">Escanear nuevamente</string>
+    <string name="qr_invalido">QR Inválido</string>
+    <string name="qr_invalido_mensaje">El código es de una URI. Escaneá un código QR generado por la estación de reciclaje.</string>
+    <string name="qr_example_image">"QR ilustrativo de estación de residuos "</string>
 </resources>

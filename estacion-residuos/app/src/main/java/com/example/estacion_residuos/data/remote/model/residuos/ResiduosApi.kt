@@ -6,17 +6,14 @@ import retrofit2.http.POST
 import retrofit2.http.Path
 import retrofit2.Response
 interface ResiduosApi {
-
-    @POST("api/residuos/reclamar/")
+    @POST("api/residuo/reclamar/")
     suspend fun reclamarResiduo(
         @Body body: ReclamarResiduoRequest
     ): Response<ReclamarResiduoResponse>
 
-    // GLOBAL
     @GET("api/residuos/")
     suspend fun getResumenGlobal(): List<ResiduoCantidad>
 
-    // POR USUARIO
     @GET("api/residuos/{id_usuario}")
     suspend fun getResumenUsuario(
         @Path("id_usuario") idUsuario: Long

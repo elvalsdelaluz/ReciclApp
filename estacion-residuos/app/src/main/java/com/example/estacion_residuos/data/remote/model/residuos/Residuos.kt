@@ -2,8 +2,8 @@ package com.example.estacion_residuos.data.remote.model.residuos
 
 import com.google.gson.annotations.SerializedName
 
-
 data class ReclamarResiduoRequest(
+    @SerializedName("id_residuo")
     val idResiduo: String
 )
 data class ReclamarResiduoResponse(
