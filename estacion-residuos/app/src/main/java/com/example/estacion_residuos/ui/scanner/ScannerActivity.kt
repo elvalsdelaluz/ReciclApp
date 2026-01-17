@@ -24,6 +24,7 @@ import org.json.JSONObject
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import androidx.core.graphics.drawable.toDrawable
+import com.example.estacion_residuos.data.models.TipoResiduo
 import com.example.estacion_residuos.databinding.DialogQrInvalidoBinding
 
     class ScannerActivity : AppCompatActivity() {
@@ -195,8 +196,12 @@ import com.example.estacion_residuos.databinding.DialogQrInvalidoBinding
         dialog.window?.setBackgroundDrawable(Color.TRANSPARENT.toDrawable())
         dialog.setCancelable(false)
 
-        dialogBinding.tvTitle.text = "Reciclaste ${tipoResiduo.uppercase()}"
+        val tipo = TipoResiduo.from(tipoResiduo)
+
+        dialogBinding.tvTitle.text = "Reciclaste ${tipo.toString().uppercase()}"
         dialogBinding.tvSubtitle.text = "Sumaste ${puntos} puntos"
+
+        dialogBinding.ivResiduo.setImageResource(tipo.iconRes)
 
         dialogBinding.btnAceptar.setOnClickListener {
             dialog.dismiss()
@@ -230,4 +235,4 @@ import com.example.estacion_residuos.databinding.DialogQrInvalidoBinding
             }
             dialog.show()
         }
-}
+    }
