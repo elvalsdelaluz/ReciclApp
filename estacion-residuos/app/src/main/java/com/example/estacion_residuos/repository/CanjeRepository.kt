@@ -1,8 +1,8 @@
 package com.example.estacion_residuos.repository
 
 import com.example.estacion_residuos.data.local.dao.CanjeDao
-import com.example.estacion_residuos.data.local.db.DatabaseProvider
 import com.example.estacion_residuos.data.local.entities.Canje
+import kotlinx.coroutines.flow.Flow
 
 class CanjeRepository (private val canjeDao: CanjeDao){
 
@@ -161,10 +161,7 @@ class CanjeRepository (private val canjeDao: CanjeDao){
         )
         canjeDao.insertAll(*listaDeCanjesMockup)
     }
-    suspend fun getCanjesHistorico(): List<Canje> {
-        llenarBD()
-        return canjeDao.getAll()
-    }
+    fun getCanjesHistorico(): Flow<List<Canje>> = canjeDao.getAll()
 
     suspend fun getCanjesPorPeriodo(periodo: String): List<Canje>{
         return listOf(
