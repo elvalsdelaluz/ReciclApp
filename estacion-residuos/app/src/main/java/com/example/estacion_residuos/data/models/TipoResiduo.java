@@ -1,8 +1,6 @@
 package com.example.estacion_residuos.data.models;
 
 import androidx.annotation.DrawableRes;
-import androidx.annotation.NonNull;
-
 import com.example.estacion_residuos.R;
 
 public enum TipoResiduo {
