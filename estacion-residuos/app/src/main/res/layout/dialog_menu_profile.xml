@@ -35,7 +35,7 @@
             android:padding="12dp"/>
 
         <TextView
-            android:id="@+id/tvCerrarSesion"
+            android:id="@+id/tvLogout"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
