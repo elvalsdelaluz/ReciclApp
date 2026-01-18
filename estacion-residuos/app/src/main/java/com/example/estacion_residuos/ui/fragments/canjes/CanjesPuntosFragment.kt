@@ -42,7 +42,7 @@ class CanjesPuntosFragment: Fragment(R.layout.fragment_canjes) {
                 val tvTituloCanje = itemView.findViewById<TextView>(R.id.tvTitleCanje)
                 tvTituloCanje.text = canje.titulo
                 tvDescripcionCanje.text = canje.descripcion
-                tvPuntosCanje.text = canje.puntosUsados.toString()
+                tvPuntosCanje.text = canje.puntosNecesarios.toString()
                 containerCanjes.addView(itemView)
             }
 

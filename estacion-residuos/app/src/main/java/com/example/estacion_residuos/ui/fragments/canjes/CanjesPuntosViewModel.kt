@@ -7,7 +7,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.asLiveData
 import kotlinx.coroutines.launch
 import androidx.lifecycle.viewModelScope
-import com.example.estacion_residuos.data.local.entities.Canje
+import com.example.estacion_residuos.data.local.dto.CanjeConBeneficio
 import com.example.estacion_residuos.repository.CanjeRepository
 
 class CanjesPuntosViewModel (private val repository: CanjeRepository) : ViewModel() {
@@ -17,7 +17,7 @@ class CanjesPuntosViewModel (private val repository: CanjeRepository) : ViewMode
     val canjes: LiveData<List<Canje>> = _canjes
 
      */
-    val canjes: LiveData<List<Canje>> = repository.getCanjesHistorico().asLiveData()
+    val canjes: LiveData<List<CanjeConBeneficio>> = repository.getCanjesHistorico(1).asLiveData()
     private val _error = MutableLiveData<String>()
     val error: LiveData<String> = _error
 
