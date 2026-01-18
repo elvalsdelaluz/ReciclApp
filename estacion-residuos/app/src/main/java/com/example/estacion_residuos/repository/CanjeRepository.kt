@@ -1,42 +1,188 @@
 package com.example.estacion_residuos.repository
 
-import com.example.estacion_residuos.data.remote.model.canje.Canje
+import com.example.estacion_residuos.data.local.dao.CanjeDao
+import com.example.estacion_residuos.data.local.entities.Canje
+import kotlinx.coroutines.flow.Flow
 
-class CanjeRepository {
+class CanjeRepository (private val canjeDao: CanjeDao){
 
-    val listaDeCanjesMockup = listOf(
-        Canje("2025-01-03T10:15:00", "Cafetería 30% OFF", 1, "Descuento válido en cafeterías adheridas"),
-        Canje("2025-01-10T12:30:00", "2x1 en bebidas", 3, "Aplica en bebidas frías y calientes"),
-        Canje("2025-01-18T09:45:00", "Desayuno gratis", 5, "Incluye café y medialuna"),
-        Canje("2025-01-25T16:20:00", "Café gratis", 2, null),
-        Canje("2025-02-02T11:00:00", "20% OFF panadería", 4, "Solo panificados artesanales"),
-        Canje("2025-02-08T14:10:00", "Cupón supermercado $500", 6, "No acumulable con otras promos"),
-        Canje("2025-02-13T18:40:00", "10% OFF librería", 12, "Libros y útiles escolares"),
-        Canje("2025-02-20T20:00:00", "Cine 2x1", 8, "Funciones de lunes a jueves"),
-        Canje("2025-02-27T13:25:00", "Hamburguesa gratis", 10, "Incluye opción vegetariana"),
-        Canje("2025-03-03T10:50:00", "Descuento en verdulería", 7, "Productos de estación"),
-        Canje("2025-03-10T19:15:00", "Promo pizza mediana", 9, "Sabores clásicos"),
-        Canje("2025-03-15T15:30:00", "30% OFF indumentaria", 11, "Ropa urbana seleccionada"),
-        Canje("2025-03-20T08:45:00", "Voucher transporte", 14, "Uso en transporte público"),
-        Canje("2025-03-25T17:00:00", "Entrada museo", 13, "Museos municipales"),
-        Canje("2025-03-30T21:10:00", "Kit reutilizable", 15, "Bolsa + sorbete reutilizable"),
-
-        Canje("2025-04-02T09:00:00", "Bolsa reutilizable", 5, "Material reciclado"),
-        Canje("2025-04-06T11:40:00", "Botella térmica", 8, "Mantiene temperatura 12 hs"),
-        Canje("2025-04-10T16:55:00", "Descuento ferretería", 6, "Herramientas manuales"),
-        Canje("2025-04-15T18:20:00", "Planta aromática", 10, "Albahaca o menta"),
-        Canje("2025-04-20T14:30:00", "Entradas teatro", 12, "Funciones comunitarias"),
-        Canje("2025-04-25T10:10:00", "Productos eco", 9, "Línea sustentable"),
-        Canje("2025-05-01T12:00:00", "Recarga SUBE", 7, "Crédito $300"),
-        Canje("2025-05-06T17:45:00", "Kit compostaje", 11, "Uso doméstico"),
-        Canje("2025-05-12T09:35:00", "Mochila ecológica", 14, "Tela reciclada"),
-        Canje("2025-05-18T20:50:00", "Curso sustentabilidad", 16, "Modalidad online")
-    )
-    suspend fun getCanjesHistorico(): List<Canje> {
-        return listaDeCanjesMockup
+    fun llenarBD(){
+        val listaDeCanjesMockup = arrayOf(
+            Canje(
+                timestamp = "2025-01-01T08:00",
+                titulo = "Café gratis",
+                puntosUsados = 50,
+                descripcion = "Café chico en cafetería"
+            ),
+            Canje(
+                timestamp = "2025-01-02T09:30",
+                titulo = "Descuento supermercado",
+                puntosUsados = 120,
+                descripcion = "10% en compras"
+            ),
+            Canje(
+                timestamp = "2025-01-03T10:15",
+                titulo = "Entrada cine",
+                puntosUsados = 200,
+                descripcion = "Entrada 2D"
+            ),
+            Canje(
+                timestamp = "2025-01-04T11:00",
+                titulo = "Hamburguesa",
+                puntosUsados = 180,
+                descripcion = "Hamburguesa simple"
+            ),
+            Canje(
+                timestamp = "2025-01-05T12:20",
+                titulo = "Postre gratis",
+                puntosUsados = 70,
+                descripcion = "Postre a elección"
+            ),
+            Canje(
+                timestamp = "2025-01-06T13:45",
+                titulo = "Bebida gratis",
+                puntosUsados = 40,
+                descripcion = "Bebida sin alcohol"
+            ),
+            Canje(
+                timestamp = "2025-01-07T14:10",
+                titulo = "Combo cine",
+                puntosUsados = 350,
+                descripcion = "Entrada + pochoclos"
+            ),
+            Canje(
+                timestamp = "2025-01-08T15:30",
+                titulo = "Pasaje urbano",
+                puntosUsados = 90,
+                descripcion = "Viaje en colectivo"
+            ),
+            Canje(
+                timestamp = "2025-01-09T16:00",
+                titulo = "Lavado de auto",
+                puntosUsados = 400,
+                descripcion = "Lavado exterior"
+            ),
+            Canje(
+                timestamp = "2025-01-10T17:25",
+                titulo = "Pizza",
+                puntosUsados = 300,
+                descripcion = "Pizza muzzarella"
+            ),
+            Canje(
+                timestamp = "2025-01-11T18:40",
+                titulo = "Helado",
+                puntosUsados = 110,
+                descripcion = "Helado 2 bochas"
+            ),
+            Canje(
+                timestamp = "2025-01-12T09:00",
+                titulo = "Entrada teatro",
+                puntosUsados = 250,
+                descripcion = "Función local"
+            ),
+            Canje(
+                timestamp = "2025-01-13T10:50",
+                titulo = "Libro usado",
+                puntosUsados = 220,
+                descripcion = "Libro a elección"
+            ),
+            Canje(
+                timestamp = "2025-01-14T11:35",
+                titulo = "Auriculares",
+                puntosUsados = 600,
+                descripcion = "Auriculares básicos"
+            ),
+            Canje(
+                timestamp = "2025-01-15T12:15",
+                titulo = "Merienda",
+                puntosUsados = 95,
+                descripcion = "Café + medialuna"
+            ),
+            Canje(
+                timestamp = "2025-01-16T13:00",
+                titulo = "Gift card",
+                puntosUsados = 500,
+                descripcion = "Gift card $1000"
+            ),
+            Canje(
+                timestamp = "2025-01-17T14:45",
+                titulo = "Remera",
+                puntosUsados = 450,
+                descripcion = "Remera estampada"
+            ),
+            Canje(
+                timestamp = "2025-01-18T15:20",
+                titulo = "Descuento farmacia",
+                puntosUsados = 130,
+                descripcion = "15% de descuento"
+            ),
+            Canje(
+                timestamp = "2025-01-19T16:10",
+                titulo = "Carga SUBE",
+                puntosUsados = 160,
+                descripcion = "Carga transporte"
+            ),
+            Canje(
+                timestamp = "2025-01-20T17:55",
+                titulo = "Cuaderno",
+                puntosUsados = 80,
+                descripcion = "Cuaderno A4"
+            ),
+            Canje(
+                timestamp = "2025-01-21T18:30",
+                titulo = "Bolsa ecológica",
+                puntosUsados = 60,
+                descripcion = "Bolsa reutilizable"
+            ),
+            Canje(
+                timestamp = "2025-01-22T09:40",
+                titulo = "Entrada museo",
+                puntosUsados = 100,
+                descripcion = "Museo municipal"
+            ),
+            Canje(
+                timestamp = "2025-01-23T10:25",
+                titulo = "Planta",
+                puntosUsados = 140,
+                descripcion = "Planta ornamental"
+            ),
+            Canje(
+                timestamp = "2025-01-24T11:10",
+                titulo = "Taza",
+                puntosUsados = 90,
+                descripcion = "Taza cerámica"
+            ),
+            Canje(
+                timestamp = "2025-01-25T12:00",
+                titulo = "Entrada recital",
+                puntosUsados = 700,
+                descripcion = "Recital local"
+            )
+        )
+        canjeDao.insertAll(*listaDeCanjesMockup)
     }
+    fun getCanjesHistorico(): Flow<List<Canje>> = canjeDao.getAll()
 
     suspend fun getCanjesPorPeriodo(periodo: String): List<Canje>{
-        return listaDeCanjesMockup.subList(3, 10)
+        return listOf(
+            Canje(
+                timestamp = "2025-01-23T10:25",
+                titulo = "Planta",
+                puntosUsados = 140,
+                descripcion = "Planta ornamental"
+            ),
+            Canje(
+                timestamp = "2025-01-24T11:10",
+                titulo = "Taza",
+                puntosUsados = 90,
+                descripcion = "Taza cerámica"
+            ),
+            Canje(
+                timestamp = "2025-01-25T12:00",
+                titulo = "Entrada recital",
+                puntosUsados = 700,
+                descripcion = "Recital local"
+            )
+        )
     }
 }

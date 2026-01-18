@@ -61,6 +61,8 @@ dependencies {
     implementation(libs.androidx.room.runtime)
     ksp(libs.androidx.room.compiler)
     implementation(libs.androidx.room.ktx)
+    implementation("androidx.sqlite:sqlite:2.4.0")
+    implementation("androidx.sqlite:sqlite-framework:2.4.0")
     //Coroutines
     implementation(libs.kotlinx.coroutines.android)
     //ViewModel con soporte KTX

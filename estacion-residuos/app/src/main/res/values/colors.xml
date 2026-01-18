@@ -27,4 +27,5 @@
     <color name="basura_verde">#95A952</color>
 
     <color name ="background_transparent">#89FFFFFF</color>
+    <color name="card_background">#CFF7D3</color>
 </resources>
