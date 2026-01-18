@@ -5,6 +5,7 @@ import com.example.estacion_residuos.data.remote.model.auth.AuthApi
 import com.example.estacion_residuos.data.remote.model.auth.AuthInterceptor
 import com.example.estacion_residuos.data.remote.model.ranking.RankingApi
 import com.example.estacion_residuos.data.remote.model.residuoStat.ResiduoStatApi
+import com.example.estacion_residuos.data.remote.model.userData.UserDataApi
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
@@ -19,6 +20,7 @@ object RetrofitClient {
 
     lateinit var retrofit: Retrofit
     lateinit var authApi: AuthApi
+    lateinit var userDataApi: UserDataApi
     lateinit var rankingApi: RankingApi
 
     lateinit var residuoStatApi: ResiduoStatApi
@@ -40,6 +42,8 @@ object RetrofitClient {
                 .build()
 
         authApi = retrofit.create(AuthApi::class.java)
+
+        userDataApi = retrofit.create(UserDataApi::class.java)
 
         rankingApi = retrofit.create(RankingApi::class.java)
 

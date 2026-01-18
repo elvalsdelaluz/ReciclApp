@@ -14,7 +14,7 @@
             android:id="@+id/btnLogout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Cerrar sesión"/>
+            android:text="Estadistica"/>
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
