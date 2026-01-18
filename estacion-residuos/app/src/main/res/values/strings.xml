@@ -9,6 +9,9 @@
     <string name="text_example_input_password">pass123</string>
     <string name="acceder">Acceder</string>
     <string name="text_link_register">¿No tenés cuenta? Registrarte</string>
+    <string name="puntos_de_reciclaje">Puntos de reciclaje</string>
+    <string name="ranking">Ranking</string>
+    <string name="estadisticas">Estadisticas</string>
     <string name="volver_inicio">Volver al inicio</string>
     <string name="escanear_nuevamente">Escanear nuevamente</string>
     <string name="qr_invalido">QR Inválido</string>

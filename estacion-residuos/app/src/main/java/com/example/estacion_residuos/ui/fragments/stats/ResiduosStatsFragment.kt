@@ -3,6 +3,7 @@ package com.example.estacion_residuos.ui.fragments.stats
 import android.graphics.Color
 import android.os.Bundle
 import android.view.View
+import android.widget.ImageView
 import androidx.core.content.ContextCompat
 import com.example.estacion_residuos.R
 import androidx.fragment.app.Fragment
@@ -27,6 +28,11 @@ class ResiduosStatsFragment : Fragment(R.layout.fragment_stat){
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         val barChart = view.findViewById<BarChart>(R.id.barChart)
+        val ivBack = view.findViewById<ImageView>(R.id.ivBack)
+
+        ivBack.setOnClickListener {
+            parentFragmentManager.popBackStack()
+        }
 
         viewModel.totalesTipoResiduo.observe(viewLifecycleOwner){
             listaStats ->

@@ -16,7 +16,7 @@
         android:title="Beneficios"/>
 
     <item
-        android:id="@+id/settings"
+        android:id="@+id/moreOptions"
         android:icon="@drawable/ic_stats"
         android:title="Más"/>
 

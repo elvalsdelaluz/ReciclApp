@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="horizontal"
+    android:paddingVertical="8dp"
+    android:paddingHorizontal="8dp"
+    android:gravity="center_vertical">
+
+    <!-- Perfil -->
+    <ImageView
+        android:id="@+id/ivProfile"
+        android:layout_width="35dp"
+        android:layout_height="35dp"
+        android:src="@drawable/ic_user"
+        android:contentDescription="Perfil"
+        android:clickable="true"
+        android:focusable="true"
+        app:tint="@color/black"/>
+
+    <!-- Información de usuario -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvUsername"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ClauOx 🌸"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:textColor="@color/title"/>
+
+        <TextView
+            android:id="@+id/tvPoints"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="★ 10"
+            android:textSize="14sp"
+            android:textColor="@color/title"/>
+    </LinearLayout>
+
+    <!-- Notificaciones (lo dejo por las dudas) -->
+    <ImageView
+        android:id="@+id/ivNotifications"
+        android:layout_width="30dp"
+        android:layout_height="35dp"
+        android:src="@drawable/ic_notification"
+        android:contentDescription="Notificaciones"
+        app:tint="@color/black"/>
+
+</LinearLayout>
