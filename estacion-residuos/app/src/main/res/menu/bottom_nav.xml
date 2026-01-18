@@ -11,7 +11,7 @@
         android:title="Listado"/>
 
     <item
-        android:id="@+id/profile"
+        android:id="@+id/benefit"
         android:icon="@drawable/ic_rewards"
         android:title="Beneficios"/>
 

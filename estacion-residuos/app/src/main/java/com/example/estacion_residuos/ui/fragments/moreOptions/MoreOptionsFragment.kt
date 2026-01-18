@@ -1,4 +1,4 @@
-package com.example.estacion_residuos.ui.fragments
+package com.example.estacion_residuos.ui.fragments.moreOptions
 
 import android.os.Bundle
 import android.view.View

@@ -49,6 +49,7 @@ dependencies {
     implementation(libs.androidx.constraintlayout)
     implementation(libs.play.services.mlkit.barcode.scanning)
     implementation(libs.androidx.legacy.support.v4)
+    //Fragment
     implementation(libs.androidx.fragment.ktx)
     implementation(libs.androidx.media3.test.utils)
     testImplementation(libs.junit)
@@ -56,7 +57,6 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
     //Camera
     implementation(libs.bundles.camerax)
-
     //Room
     implementation(libs.androidx.room.runtime)
     ksp(libs.androidx.room.compiler)
@@ -72,14 +72,7 @@ dependencies {
     implementation(libs.retrofit.core)
     implementation(libs.retrofit.gson)
     implementation(libs.gson)
-
-    //fragments - sacado de la documentación
-    val fragment_version = "1.8.9"
-    // Java language implementation
-    implementation("androidx.fragment:fragment:$fragment_version")
-    // Kotlin
-    implementation("androidx.fragment:fragment-ktx:$fragment_version")
-
+    //Interceptor
     implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
     //Card
     implementation("androidx.cardview:cardview:1.0.0")
@@ -87,4 +80,10 @@ dependencies {
     implementation("com.google.android.material:material:1.13.0")
 
     implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")
+    //Navegacion
+    val navVersion = "2.7.1"
+    implementation ("androidx.navigation:navigation-fragment-ktx:$navVersion")
+    implementation ("androidx.navigation:navigation-ui-ktx:$navVersion")
+    // Fix conflicto ML Kit
+    implementation("com.google.android.datatransport:transport-runtime:2.2.6")
 }
