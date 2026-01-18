@@ -21,4 +21,7 @@ interface UsuarioDao {
 
     @Query("SELECT username FROM usuarios WHERE userId = :userId")
     fun getUsernameById(userId: Int): String?
+
+    @Insert
+    fun insertAll(vararg usuarios: Usuario)
 }
