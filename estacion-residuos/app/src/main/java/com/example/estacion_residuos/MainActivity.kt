@@ -8,7 +8,7 @@ import com.example.estacion_residuos.databinding.ActivityMainBinding
 import com.example.estacion_residuos.ui.fragments.home.HomeFragment
 import com.example.estacion_residuos.ui.fragments.benefit.BenefitFragment
 import com.example.estacion_residuos.ui.fragments.moreOptions.MoreOptionsFragment
-import com.example.estacion_residuos.ui.fragments.ranking.RankingFragment
+import com.example.estacion_residuos.ui.fragments.listScans.ListScansFragment
 import com.example.estacion_residuos.ui.scanner.ScannerActivity
 
 
@@ -28,7 +28,7 @@ class MainActivity : AppCompatActivity() {
             binding.bottomNavigationView.setOnItemSelectedListener { item ->
                 val fragment = when (item.itemId) {
                     R.id.home -> HomeFragment()
-                    R.id.list -> RankingFragment()
+                    R.id.list -> ListScansFragment()
                     R.id.benefit -> BenefitFragment()
                     R.id.moreOptions -> MoreOptionsFragment()
                     else -> null
