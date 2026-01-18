@@ -17,24 +17,24 @@ import com.example.estacion_residuos.data.local.entities.Usuario
         ForeignKey(
             entity = Usuario::class,
             parentColumns = ["userId"],
-            childColumns = ["idUsuario"],
+            childColumns = ["userId"],
             onDelete = ForeignKey.CASCADE
         ),
         ForeignKey(
             entity = Beneficio::class,
             parentColumns = ["beneficioId"],
-            childColumns = ["idBeneficio"],
+            childColumns = ["beneficioId"],
             onDelete = ForeignKey.CASCADE
         )
     ],
     indices = [
-        Index("idUsuario"),
-        Index("idBeneficio")
+        Index("userId"),
+        Index("beneficioId")
     ]
 )
 data class Canje(
-    @PrimaryKey(autoGenerate = true) val idCanje: Int = 0,
-    val idUsuario: Int,
-    val idBeneficio: Int,
+    @PrimaryKey(autoGenerate = true) val canjeId: Int = 0,
+    val userId: Int,
+    val beneficioId: Int,
     val timestamp: String
 )

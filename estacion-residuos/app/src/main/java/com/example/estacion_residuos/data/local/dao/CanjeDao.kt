@@ -19,8 +19,8 @@ interface CanjeDao {
             b.titulo,
             c.timestamp
         FROM canjes c
-        JOIN beneficios b ON b.beneficioId = c.idBeneficio
-        WHERE c.idUsuario = :userId
+        JOIN beneficios b ON b.beneficioId = c.beneficioId
+        WHERE c.userId = :userId
         ORDER BY c.timestamp DESC
     """)
     fun getHistorialCanjes(userId: Int): Flow<List<CanjeConBeneficio>>

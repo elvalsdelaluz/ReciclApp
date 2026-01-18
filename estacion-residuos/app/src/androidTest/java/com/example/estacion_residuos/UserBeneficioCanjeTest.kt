@@ -100,8 +100,8 @@ class UserBeneficioCanjeTest {
 
         // Canje
         val canje = Canje(
-            idUsuario = 1,
-            idBeneficio = 1,
+            userId = 1,
+            beneficioId = 1,
             timestamp = "2025-01-10"
         )
         canjeDao.insert(canje)
@@ -122,10 +122,10 @@ class UserBeneficioCanjeTest {
         beneficioDao.insertAll(beneficio)
 
         canjeDao.insert(
-            Canje(idUsuario = 1, idBeneficio = 1, timestamp = "2025-01-01")
+            Canje(userId = 1, beneficioId = 1, timestamp = "2025-01-01")
         )
         canjeDao.insert(
-            Canje(idUsuario = 1, idBeneficio = 1, timestamp = "2025-01-02")
+            Canje(userId = 1, beneficioId = 1, timestamp = "2025-01-02")
         )
 
         val historial = canjeDao.getHistorialCanjes(1).first()
