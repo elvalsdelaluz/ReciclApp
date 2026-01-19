@@ -9,6 +9,10 @@ import kotlinx.coroutines.launch
 import androidx.lifecycle.viewModelScope
 import com.example.estacion_residuos.data.local.dto.CanjeConBeneficio
 import com.example.estacion_residuos.repository.CanjeRepository
+import com.example.estacion_residuos.ui.utils.DateTimeHelper
+import com.example.estacion_residuos.ui.utils.Periodo
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flatMapLatest
 
 class CanjesPuntosViewModel (private val repository: CanjeRepository) : ViewModel() {
 
@@ -17,7 +21,21 @@ class CanjesPuntosViewModel (private val repository: CanjeRepository) : ViewMode
     val canjes: LiveData<List<Canje>> = _canjes
 
      */
-    val canjes: LiveData<List<CanjeConBeneficio>> = repository.getCanjesHistorico(1).asLiveData()
+    private val dTHelper = DateTimeHelper()
+    private val filtroPeriodo = MutableStateFlow<Periodo>(Periodo.HISTORICO)
+    //val canjes: LiveData<List<CanjeConBeneficio>> = repository.getCanjesHistorico(1).asLiveData()
+    val canjes: LiveData<List<CanjeConBeneficio>> = filtroPeriodo.flatMapLatest { periodo ->
+        when (periodo){
+            Periodo.HOY -> repository.getCanjesPorPeriodo(1, dTHelper.inicioHoy(), dTHelper.ahora())
+            Periodo.SEMANA -> repository.getCanjesPorPeriodo(1, dTHelper.inicioSemana(), dTHelper.ahora())
+            Periodo.MES -> repository.getCanjesPorPeriodo(1, dTHelper.inicioMes(), dTHelper.ahora())
+            Periodo.HISTORICO -> repository.getCanjesHistorico(1)
+        }
+    }.asLiveData()
+
+    fun cargarCanjesPorPeriodo(periodo: Periodo){
+        filtroPeriodo.value = periodo
+    }
     private val _error = MutableLiveData<String>()
     val error: LiveData<String> = _error
 
@@ -34,6 +52,7 @@ class CanjesPuntosViewModel (private val repository: CanjeRepository) : ViewMode
     }
      */
 
+    /*
     fun cargarCanjesPorPeriodo(periodo: String){
         viewModelScope.launch {
             try {
@@ -47,6 +66,8 @@ class CanjesPuntosViewModel (private val repository: CanjeRepository) : ViewMode
             }
         }
     }
+
+     */
 }
 
 class CanjesPuntosViewModelFactory(private val repository: CanjeRepository) : ViewModelProvider.Factory{

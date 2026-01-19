@@ -10,6 +10,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import com.example.estacion_residuos.EstacionReciclajeApplication
 import com.example.estacion_residuos.R
+import com.example.estacion_residuos.ui.utils.Periodo
 
 class CanjesPuntosFragment: Fragment(R.layout.fragment_canjes) {
     private val viewModel: CanjesPuntosViewModel by viewModels {
@@ -26,10 +27,10 @@ class CanjesPuntosFragment: Fragment(R.layout.fragment_canjes) {
         chipGroup.setOnCheckedStateChangeListener { _, checkedIds ->
             val id = checkedIds.firstOrNull()
             when(id){
-                R.id.chipHoy -> viewModel.cargarCanjesPorPeriodo("hoy")
-                R.id.chipSemana -> viewModel.cargarCanjesPorPeriodo("semana")
-                R.id.chipMes -> viewModel.cargarCanjesPorPeriodo("mes")
-                //R.id.chipHistorico -> viewModel.cargarCanjes()
+                R.id.chipHoy -> viewModel.cargarCanjesPorPeriodo(Periodo.HOY)
+                R.id.chipSemana -> viewModel.cargarCanjesPorPeriodo(Periodo.SEMANA)
+                R.id.chipMes -> viewModel.cargarCanjesPorPeriodo(Periodo.MES)
+                R.id.chipHistorico -> viewModel.cargarCanjesPorPeriodo(Periodo.HISTORICO)
             }
         }
 
@@ -47,7 +48,7 @@ class CanjesPuntosFragment: Fragment(R.layout.fragment_canjes) {
             }
 
         }
-        //viewModel.cargarCanjes()
+
     }
 
 }
