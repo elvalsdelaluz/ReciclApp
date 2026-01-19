@@ -16,11 +16,6 @@ import kotlinx.coroutines.flow.flatMapLatest
 
 class CanjesPuntosViewModel (private val repository: CanjeRepository) : ViewModel() {
 
-    /*
-    private val _canjes = MutableLiveData<List<Canje>>()
-    val canjes: LiveData<List<Canje>> = _canjes
-
-     */
     private val dTHelper = DateTimeHelper()
     private val filtroPeriodo = MutableStateFlow<Periodo>(Periodo.HISTORICO)
     //val canjes: LiveData<List<CanjeConBeneficio>> = repository.getCanjesHistorico(1).asLiveData()
@@ -39,35 +34,6 @@ class CanjesPuntosViewModel (private val repository: CanjeRepository) : ViewMode
     private val _error = MutableLiveData<String>()
     val error: LiveData<String> = _error
 
-    /*
-    fun cargarCanjes(){
-        viewModelScope.launch {
-            try{
-                //Acá llamamos a lo del repository
-                _canjes.value = repository.getCanjesHistorico()
-            } catch (e: Exception){
-                _error.value = e.message
-            }
-        }
-    }
-     */
-
-    /*
-    fun cargarCanjesPorPeriodo(periodo: String){
-        viewModelScope.launch {
-            try {
-                val filtrados = repository.getCanjesPorPeriodo(periodo)
-                /*
-                _canjes.value = filtrados
-
-                 */
-            } catch (e: Exception){
-                _error.value = e.message
-            }
-        }
-    }
-
-     */
 }
 
 class CanjesPuntosViewModelFactory(private val repository: CanjeRepository) : ViewModelProvider.Factory{
