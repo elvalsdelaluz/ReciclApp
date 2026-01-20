@@ -1,4 +1,4 @@
-package com.example.estacion_residuos.ui.viewModels
+package com.example.estacion_residuos.ui.fragments.listScans
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
@@ -8,7 +8,7 @@ import com.example.estacion_residuos.data.remote.model.residuos.ResiduoCantidad
 import com.example.estacion_residuos.repository.ResiduosRepository
 import kotlinx.coroutines.launch
 
-class HomeViewModel(
+class ListScansViewModel(
     private val repo: ResiduosRepository = ResiduosRepository()
 ) : ViewModel() {
 
