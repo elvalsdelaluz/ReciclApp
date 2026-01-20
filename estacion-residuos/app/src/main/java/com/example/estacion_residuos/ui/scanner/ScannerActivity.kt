@@ -1,6 +1,6 @@
 package com.example.estacion_residuos.ui.scanner
 
-import com.example.estacion_residuos.ui.viewModels.ScannerViewModel
+import com.example.estacion_residuos.ui.scanner.ScannerViewModel
 import android.Manifest
 import android.app.Dialog
 import android.content.Intent
