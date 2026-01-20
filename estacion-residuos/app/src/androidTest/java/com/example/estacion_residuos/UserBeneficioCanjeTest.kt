@@ -19,6 +19,10 @@ import org.junit.Before
 import org.junit.Assert.*
 import org.junit.Test
 import java.io.IOException
+import java.time.LocalDateTime
+import java.util.Date
+import java.util.Locale
+
 
 class UserBeneficioCanjeTest {
     private lateinit var canjeDao: CanjeDao
@@ -102,7 +106,7 @@ class UserBeneficioCanjeTest {
         val canje = Canje(
             userId = 1,
             beneficioId = 1,
-            timestamp = "2025-01-10"
+            timestamp = Date(2025, 0, 10)
         )
         canjeDao.insert(canje)
 
@@ -110,7 +114,7 @@ class UserBeneficioCanjeTest {
 
         assertEquals(1, historial.size)
         assertEquals("Café gratis", historial[0].titulo)
-        assertEquals("2025-01-10", historial[0].timestamp)
+        assertEquals(Date(2025, 0, 10), historial[0].timestamp)
     }
 
     @Test
@@ -122,10 +126,11 @@ class UserBeneficioCanjeTest {
         beneficioDao.insertAll(beneficio)
 
         canjeDao.insert(
-            Canje(userId = 1, beneficioId = 1, timestamp = "2025-01-01")
+            Canje(userId = 1, beneficioId = 1, timestamp = Date())
         )
+
         canjeDao.insert(
-            Canje(userId = 1, beneficioId = 1, timestamp = "2025-01-02")
+            Canje(userId = 1, beneficioId = 1, timestamp = Date(2025, 0, 10))
         )
 
         val historial = canjeDao.getHistorialCanjes(1).first()
