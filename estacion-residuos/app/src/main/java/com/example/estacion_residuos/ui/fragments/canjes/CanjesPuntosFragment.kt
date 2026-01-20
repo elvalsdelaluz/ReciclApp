@@ -11,6 +11,8 @@ import androidx.fragment.app.viewModels
 import com.example.estacion_residuos.EstacionReciclajeApplication
 import com.example.estacion_residuos.R
 import com.example.estacion_residuos.ui.utils.Periodo
+import com.example.estacion_residuos.ui.utils.formatDate
+import com.example.estacion_residuos.ui.utils.showGreenOkayDialog
 
 class CanjesPuntosFragment: Fragment(R.layout.fragment_canjes) {
     private val viewModel: CanjesPuntosViewModel by viewModels {
@@ -40,32 +42,21 @@ class CanjesPuntosFragment: Fragment(R.layout.fragment_canjes) {
                 val tvDescripcionCanje = itemView.findViewById<TextView>(R.id.tvDescriptionCanje)
                 val tvPuntosCanje = itemView.findViewById<TextView>(R.id.tvPuntosCanje)
                 val tvTituloCanje = itemView.findViewById<TextView>(R.id.tvTitleCanje)
+                val tvTimestamp = itemView.findViewById<TextView>(R.id.tvTimestamp)
+
                 tvTituloCanje.text = canje.titulo
                 tvDescripcionCanje.text = canje.descripcion
                 tvPuntosCanje.text = canje.puntosNecesarios.toString()
+                tvTimestamp.text = formatDate(canje.timestamp)
+
                 itemView.setOnClickListener {
-                    val dialog = cargarDialogo()
-                    val tvTitle = dialog.findViewById<TextView>(R.id.tvPopupTitle)
-                    val tvDesc = dialog.findViewById<TextView>(R.id.tvPopupDescription)
-                    tvTitle.text = canje.titulo
-                    tvDesc.text = canje.descripcion
+                    showGreenOkayDialog(requireContext(), canje.titulo, canje.descripcion)
                 }
                 containerCanjes.addView(itemView)
             }
 
         }
 
-    }
-
-    fun cargarDialogo(): Dialog {
-        val dialog = Dialog(requireContext())
-        dialog.setContentView(R.layout.dialog_detalle_alert)
-        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
-        val btnCerrar = dialog.findViewById<Button>(R.id.btnCerrarPopup)
-        btnCerrar.setOnClickListener { dialog.dismiss() }
-        dialog.show()
-
-        return dialog
     }
 
 }
