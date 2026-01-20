@@ -20,7 +20,7 @@ import com.github.mikephil.charting.data.BarEntry
 import com.github.mikephil.charting.data.BarData
 import com.github.mikephil.charting.data.BarDataSet
 import com.github.mikephil.charting.formatter.IndexAxisValueFormatter
-
+import androidx.navigation.fragment.findNavController
 
 class ResiduosStatsFragment : Fragment(R.layout.fragment_stat){
     private val viewModel: ResiduosStatsViewModel by viewModels()
@@ -31,7 +31,7 @@ class ResiduosStatsFragment : Fragment(R.layout.fragment_stat){
         val ivBack = view.findViewById<ImageView>(R.id.ivBack)
 
         ivBack.setOnClickListener {
-            parentFragmentManager.popBackStack()
+            findNavController().popBackStack()
         }
 
         viewModel.totalesTipoResiduo.observe(viewLifecycleOwner){

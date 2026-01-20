@@ -10,11 +10,10 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.estacion_residuos.R
 import com.example.estacion_residuos.ui.scanner.ResumenResiduosAdapter
-import com.example.estacion_residuos.ui.viewModels.HomeViewModel
 
 class ListScansFragment : Fragment() {
 
-    private val viewModel: HomeViewModel by viewModels()
+    private val viewModel: ListScansViewModel by viewModels()
     private lateinit var adapter: ResumenResiduosAdapter
 
     override fun onCreateView(
