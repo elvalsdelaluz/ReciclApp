@@ -1,6 +1,4 @@
 package com.example.estacion_residuos.ui.scanner
-
-import com.example.estacion_residuos.ui.scanner.ScannerViewModel
 import android.Manifest
 import android.app.Dialog
 import android.content.Intent
@@ -28,18 +26,13 @@ import com.example.estacion_residuos.data.models.TipoResiduo
 import com.example.estacion_residuos.databinding.DialogQrInvalidoBinding
 
     class ScannerActivity : AppCompatActivity() {
-
         private lateinit var binding: ActivityScannerBinding
         private val viewModel: ScannerViewModel by viewModels()
         private lateinit var cameraExecutor: ExecutorService
         private val barcodeScanner by lazy { BarcodeScanning.getClient() }
         private var analyzing = true    // Detección de análisis
 
-
-        // -------------------------
         // PERMISOS
-        // -------------------------
-
         private val requestCameraPermission =
             registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
                 if (granted) {
@@ -57,9 +50,7 @@ import com.example.estacion_residuos.databinding.DialogQrInvalidoBinding
             Manifest.permission.CAMERA
         ) == PackageManager.PERMISSION_GRANTED
 
-    // -------------------------
     // LIFECYCLE
-    // -------------------------
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -84,9 +75,7 @@ import com.example.estacion_residuos.databinding.DialogQrInvalidoBinding
         cameraExecutor.shutdown()
     }
 
-    // -------------------------
     // Process QR
-    // -------------------------
     private fun observeViewModel() {
         viewModel.qrResult.observe(this) { qrRaw ->
             qrRaw ?: return@observe
@@ -100,7 +89,11 @@ import com.example.estacion_residuos.databinding.DialogQrInvalidoBinding
                     tipoResiduo = tipoResiduo,
                     puntos = puntos,
                     onAceptar = {
-                        viewModel.reclamarResiduo(idResiduo)
+                        viewModel.reclamarResiduo(
+                            idResiduo = idResiduo,
+                            tipo = tipoResiduo,
+                            puntos = puntos.toIntOrNull() ?: 0
+                        )
                     },
                     onReportar = {
                         val intent = Intent(this, ManualResiduoActivity::class.java)
@@ -126,9 +119,7 @@ import com.example.estacion_residuos.databinding.DialogQrInvalidoBinding
         }
     }
 
-    // -------------------------
     // CAMERA
-    // -------------------------
     private fun startCamera() {
         val cameraProviderFuture = ProcessCameraProvider.getInstance(this)
 
@@ -180,9 +171,7 @@ import com.example.estacion_residuos.databinding.DialogQrInvalidoBinding
         }
     }
 
-    // -------------------------
     // UI HELPERS
-    // -------------------------
     private fun showConfirmDialog(
         tipoResiduo: String,
         puntos: String,
@@ -231,7 +220,7 @@ import com.example.estacion_residuos.databinding.DialogQrInvalidoBinding
 
             binding.btnHome.setOnClickListener {
                 dialog.dismiss()
-                finish() // vuelve al Home (Activity anterior / Fragment Home)
+                finish() // Retorna a la última sección navegada
             }
             dialog.show()
         }

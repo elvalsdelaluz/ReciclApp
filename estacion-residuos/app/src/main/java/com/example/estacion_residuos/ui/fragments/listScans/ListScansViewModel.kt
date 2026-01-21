@@ -1,29 +1,27 @@
 package com.example.estacion_residuos.ui.fragments.listScans
-
 import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
-import com.example.estacion_residuos.data.remote.model.residuos.ResiduoCantidad
-import com.example.estacion_residuos.repository.ResiduosRepository
-import kotlinx.coroutines.launch
-
+import androidx.lifecycle.asLiveData
+import androidx.lifecycle.liveData
+import com.example.estacion_residuos.data.remote.model.residuos.ResiduoEscaneadoUi
+import com.example.estacion_residuos.repository.ResiduoEscaneadoRepository
+import com.example.estacion_residuos.repository.UserDataRepository
+import com.example.estacion_residuos.ui.utils.toUi
+import kotlinx.coroutines.flow.map
 class ListScansViewModel(
-    private val repo: ResiduosRepository = ResiduosRepository()
+    private val repository: ResiduoEscaneadoRepository,
+    private val userRepo: UserDataRepository
 ) : ViewModel() {
-
-    private val _resumen = MutableLiveData<List<ResiduoCantidad>>()
-    val resumen: LiveData<List<ResiduoCantidad>> = _resumen
-
-    fun cargarResumenGlobal() {
-        viewModelScope.launch {
-            _resumen.value = repo.obtenerResumenGlobal()
-        }
+    val escaneos: LiveData<List<ResiduoEscaneadoUi>> = liveData {
+        val user = userRepo.userData()
+        repository.obtenerEscaneosUsuario(user.id)
+            .map { it.map { it.toUi() } }
+            .asLiveData()
+            .also { emitSource(it) }
     }
 
-    fun cargarResumenUsuario(idUsuario: Long) {
-        viewModelScope.launch {
-            _resumen.value = repo.obtenerResumenUsuario(idUsuario)
-        }
-    }
+    fun getEscaneosUsuario(userId: Int): LiveData<List<ResiduoEscaneadoUi>> =
+        repository.obtenerEscaneosUsuario(userId)
+            .map { list -> list.map { it.toUi() } }
+            .asLiveData()
 }

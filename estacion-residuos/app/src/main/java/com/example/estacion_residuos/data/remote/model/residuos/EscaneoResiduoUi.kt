@@ -1,9 +1,9 @@
 package com.example.estacion_residuos.data.remote.model.residuos
 
-
-data class EscaneoResiduo(
-    val id_residuo: String,
-    val tipo_residuo: String,
+// ui/scanner/model/ResiduoEscaneadoUi.kt no debe usarse en room
+data class ResiduoEscaneadoUi(
+    val id: Long,
+    val tipo: String,
     val puntos: Int,
-    val fecha: String
+    val fecha: Long
 )
