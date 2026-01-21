@@ -46,6 +46,7 @@ class ScannerActivity : AppCompatActivity() {
             registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
                 if (granted) {
                     viewModel.onPermissionGranted()
+                    startCamera()
                 } else {
                     Toast.makeText(this,
                         "Debes aceptar el permiso para continuar",
@@ -67,11 +68,14 @@ class ScannerActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         cameraExecutor = Executors.newSingleThreadExecutor()
-
         observeViewModel()
+        // Observa permisos y arranca la cámara automáticamente
+        viewModel.hasPermission.observe(this) { granted ->
+            if (granted) startCamera()
+        }
 
         if (hasCameraPermission()) {
-            startCamera()
+            viewModel.onPermissionGranted()
         } else {
             requestCameraPermission.launch(Manifest.permission.CAMERA)
         }

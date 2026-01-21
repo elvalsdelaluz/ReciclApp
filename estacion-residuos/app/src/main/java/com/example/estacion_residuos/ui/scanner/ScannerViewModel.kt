@@ -21,6 +21,7 @@ class ScannerViewModel(
     val qrResult: LiveData<String?> = _qrResult
 
     private val _hasPermission = MutableLiveData(false)
+    val hasPermission: LiveData<Boolean> = _hasPermission
 
     private val _reclamoExitoso = MutableLiveData<Boolean>()
     val reclamoExitoso: LiveData<Boolean> = _reclamoExitoso
