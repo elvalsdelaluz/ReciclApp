@@ -1,4 +1,4 @@
-package com.example.estacion_residuos.ui.viewModels
+package com.example.estacion_residuos.ui.scanner
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData

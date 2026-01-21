@@ -2,9 +2,12 @@
 <resources>
     <!-- Aca definimos los colores que vamos a usar en la app-->
     <color name="background_app">#FFFFFF</color>
-    <color name="background_component">#FFFFFF</color>  <!-- Aca definimos los colores que vamos a usar en la app-->
-    <color name="background_component_selected">#DADADA</color>   <!-- Aca definimos los colores que vamos a usar en la app-->
+    <color name="estacion_residuos_background">#FFFFFF</color>
+    <color name="background_component">#FFFFFF</color>
+    <color name="background_component_selected">#DADADA</color>
     <color name="background_button_login">#2C2C2C</color>
+    <color name="background_button">#D9D9D9</color>
+    <color name="button_text">#000000</color>
     <color name="title">#000000</color>
     <color name="black">#000000</color>
     <color name="red">#C00F0C</color>
@@ -12,6 +15,7 @@
     <color name="white">#FFFFFFFF</color>
     <color name="purple_500">#7C4DFF</color>
     <color name="gray_400">#9E9E9E</color>
+    <color name="button_text_more_option">#2C2C2C</color>
     <!--
     Defino los colores para las estadísticas del tipo de Residuo
     -->
@@ -22,5 +26,6 @@
     <color name="carton_marron">#8A5F4B</color>
     <color name="basura_verde">#95A952</color>
 
+    <color name ="background_transparent">#89FFFFFF</color>
     <color name="card_background">#CFF7D3</color>
 </resources>

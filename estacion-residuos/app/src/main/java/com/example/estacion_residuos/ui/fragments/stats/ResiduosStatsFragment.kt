@@ -3,6 +3,7 @@ package com.example.estacion_residuos.ui.fragments.stats
 import android.graphics.Color
 import android.os.Bundle
 import android.view.View
+import android.widget.ImageView
 import androidx.core.content.ContextCompat
 import com.example.estacion_residuos.R
 import androidx.fragment.app.Fragment
@@ -19,7 +20,7 @@ import com.github.mikephil.charting.data.BarEntry
 import com.github.mikephil.charting.data.BarData
 import com.github.mikephil.charting.data.BarDataSet
 import com.github.mikephil.charting.formatter.IndexAxisValueFormatter
-
+import androidx.navigation.fragment.findNavController
 
 class ResiduosStatsFragment : Fragment(R.layout.fragment_stat){
     private val viewModel: ResiduosStatsViewModel by viewModels()
@@ -27,6 +28,11 @@ class ResiduosStatsFragment : Fragment(R.layout.fragment_stat){
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         val barChart = view.findViewById<BarChart>(R.id.barChart)
+        val ivBack = view.findViewById<ImageView>(R.id.ivBack)
+
+        ivBack.setOnClickListener {
+            findNavController().popBackStack()
+        }
 
         viewModel.totalesTipoResiduo.observe(viewLifecycleOwner){
             listaStats ->

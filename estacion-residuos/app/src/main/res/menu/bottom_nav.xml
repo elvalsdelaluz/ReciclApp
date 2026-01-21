@@ -1,23 +1,30 @@
-<menu xmlns:android="http://schemas.android.com/apk/res/android">
-
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
-        android:id="@+id/home"
+        android:id="@+id/homeFragment"
         android:icon="@drawable/ic_home"
-        android:title="Inicio"/>
-
+        android:title="Inicio"
+        app:showAsAction="ifRoom"/>
     <item
-        android:id="@+id/list"
+        android:id="@+id/listScansFragment"
         android:icon="@drawable/ic_list"
-        android:title="Listado"/>
-
+        android:title="Listado"
+        app:showAsAction="ifRoom"/>
+    <!-- Este ítem invisible ocupa el lugar del FAB para mantener la distribución -->
     <item
-        android:id="@+id/profile"
+        android:id="@+id/placeholder"
+        android:title=""
+        android:enabled="false"
+        app:showAsAction="always"/>
+    <item
+        android:id="@+id/benefitFragment"
         android:icon="@drawable/ic_rewards"
-        android:title="Beneficios"/>
-
+        android:title="Beneficios"
+        app:showAsAction="ifRoom"/>
     <item
-        android:id="@+id/settings"
+        android:id="@+id/moreOptionsFragment"
         android:icon="@drawable/ic_stats"
-        android:title="Más"/>
-
+        android:title="Más"
+        app:showAsAction="ifRoom"/>
 </menu>

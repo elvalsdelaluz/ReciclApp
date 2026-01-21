@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:padding="24dp"
+    android:background="@android:color/white">
+    <LinearLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Botón para el ranking -->
+        <Button
+            android:id="@+id/btnRanking"
+            style="@style/ButtonMoreOption"
+            android:text="@string/ranking"/>
+
+        <!-- Botón para las estadisticas -->
+        <Button
+            android:id="@+id/btnEstadisticas"
+            style="@style/ButtonMoreOption"
+            android:text="@string/estadisticas"/>
+
+        <!-- Botón para los puntos de reciclaje -->
+        <Button
+            android:id="@+id/btnPuntosDeReciclaje"
+            style="@style/ButtonMoreOption"
+            android:text="@string/puntos_de_reciclaje"/>
+
+
+
+    </LinearLayout>
+
+
+</LinearLayout>

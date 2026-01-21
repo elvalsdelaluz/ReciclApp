@@ -1,20 +1,19 @@
-package com.example.estacion_residuos.ui.fragments
+package com.example.estacion_residuos.ui.fragments.listScans
 
-import androidx.fragment.app.viewModels
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.estacion_residuos.R
 import com.example.estacion_residuos.ui.scanner.ResumenResiduosAdapter
-import com.example.estacion_residuos.ui.viewModels.HomeViewModel
 
-class HomeFragment : Fragment() {
+class ListScansFragment : Fragment() {
 
-    private val viewModel: HomeViewModel by viewModels()
+    private val viewModel: ListScansViewModel by viewModels()
     private lateinit var adapter: ResumenResiduosAdapter
 
     override fun onCreateView(
@@ -22,7 +21,7 @@ class HomeFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        return inflater.inflate(R.layout.fragment_home, container, false)
+        return inflater.inflate(R.layout.fragment_list_scans, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
