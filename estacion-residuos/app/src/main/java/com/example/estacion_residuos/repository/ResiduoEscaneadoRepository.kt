@@ -2,6 +2,7 @@ package com.example.estacion_residuos.repository
 
 import com.example.estacion_residuos.data.local.dao.ResiduoEscaneadoDao
 import com.example.estacion_residuos.data.local.entities.ResiduoEscaneado
+import com.example.estacion_residuos.data.models.TipoResiduo
 import kotlinx.coroutines.flow.Flow
 class ResiduoEscaneadoRepository(
     private val residuoEscaneadoDao: ResiduoEscaneadoDao
@@ -10,10 +11,10 @@ class ResiduoEscaneadoRepository(
     fun obtenerEscaneosUsuario(userId: Int): Flow<List<ResiduoEscaneado>> =
         residuoEscaneadoDao.getEscaneosUsuario(userId)
 
-    suspend fun guardarEscaneo(
+    fun guardarEscaneo(
         userId: Int,
         residuoApiId: String,
-        tipo: String,
+        tipo: TipoResiduo,
         puntos: Int
     ) {
         residuoEscaneadoDao.insert(

@@ -15,18 +15,16 @@ class ResumenResiduosAdapter :
     ListAdapter<ResiduoEscaneadoUi, ResumenResiduosAdapter.ViewHolder>(
         DiffCallback()
     ) {
-    // =========================
     // VIEW HOLDER
-    // =========================
-    inner class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+    class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         private val imgTipo: ImageView = view.findViewById(R.id.imgTipo)
         private val tvTipo: TextView = view.findViewById(R.id.tvTipo)
         private val tvFecha: TextView = view.findViewById(R.id.tvFecha)
 
         fun bind(item: ResiduoEscaneadoUi) {
-            tvTipo.text = item.tipo.uppercase()
+            tvTipo.text = item.tipo.name
             tvFecha.text = formatoFecha(item.fecha)
-            imgTipo.setImageResource(icono(item.tipo))
+            imgTipo.setImageResource(item.tipo.iconRes)
         }
         private fun formatoFecha(timestamp: Long): String {
             val sdf = java.text.SimpleDateFormat("dd-MM-yyyy", java.util.Locale.getDefault())
@@ -48,24 +46,7 @@ class ResumenResiduosAdapter :
         holder.bind(getItem(position))
     }
 
-    // =========================
-    // ICONO SEGÚN TIPO
-    // =========================
-    private fun icono(tipo: String?): Int {
-        return when (tipo?.lowercase()) {
-            "papel" -> R.drawable.icon_papel
-            "plastico" -> R.drawable.icon_plastic
-            "vidrio" -> R.drawable.icon_glass
-            "metal" -> R.drawable.icon_metal
-            "carton" -> R.drawable.icon_carton
-            else -> R.drawable.icon_trash
-        }
-    }
-
-    // =========================
     // DIFF CALLBACK
-
-    // =========================
     class DiffCallback : DiffUtil.ItemCallback<ResiduoEscaneadoUi>() {
 
         override fun areItemsTheSame(

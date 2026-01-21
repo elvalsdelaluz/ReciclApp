@@ -3,6 +3,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.estacion_residuos.data.models.TipoResiduo
 import com.example.estacion_residuos.repository.ResiduoEscaneadoRepository
 import com.example.estacion_residuos.repository.ResiduosRepository
 import com.example.estacion_residuos.repository.UserDataRepository
@@ -44,7 +45,7 @@ class ScannerViewModel(
 
     fun reclamarResiduo(
         idResiduo: String,
-        tipo: String,
+        tipo: TipoResiduo,
         puntos: Int
     ) {
         viewModelScope.launch {
