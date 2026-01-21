@@ -10,20 +10,7 @@ class ResiduoEscaneadoRepository(
     fun obtenerEscaneosUsuario(userId: Int): Flow<List<ResiduoEscaneado>> =
         residuoEscaneadoDao.getEscaneosUsuario(userId)
 
-    suspend fun guardarEscaneo(
-        userId: Int,
-        residuoApiId: String,
-        tipo: String,
-        puntos: Int
-    ) {
-        residuoEscaneadoDao.insert(
-            ResiduoEscaneado(
-                userId = userId,
-                residuoApiId = residuoApiId,
-                tipo = tipo,
-                puntos = puntos,
-                fecha = System.currentTimeMillis()
-            )
-        )
+    suspend fun guardarEscaneo(residuoEscaneado: ResiduoEscaneado) {
+        residuoEscaneadoDao.insert(residuoEscaneado)
     }
 }

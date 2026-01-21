@@ -3,12 +3,14 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.estacion_residuos.data.local.entities.ResiduoEscaneado
 import com.example.estacion_residuos.repository.ResiduoEscaneadoRepository
 import com.example.estacion_residuos.repository.ResiduosRepository
 import com.example.estacion_residuos.repository.UserDataRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.util.Date
 
 class ScannerViewModel(
     private val residuosRepo: ResiduosRepository,
@@ -51,13 +53,9 @@ class ScannerViewModel(
             val user = userRepo.userData()
             try {
                 residuosRepo.reclamarResiduo(idResiduo)
+                val residuoEscaneado = ResiduoEscaneado(userId = user.id, residuoApiId = idResiduo, tipo = tipo, puntos = puntos, fecha = System.currentTimeMillis())
                 withContext(Dispatchers.IO) {
-                    escaneosRepo.guardarEscaneo(
-                        userId = user.id,
-                        residuoApiId = idResiduo,
-                        tipo = tipo,
-                        puntos = puntos
-                    )
+                    escaneosRepo.guardarEscaneo(residuoEscaneado)
                 }
                 _reclamoExitoso.postValue(true)
             } catch (e: Exception) {
