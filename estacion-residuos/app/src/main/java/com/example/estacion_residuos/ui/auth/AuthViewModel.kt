@@ -6,9 +6,11 @@ import androidx.lifecycle.ViewModel
 import com.example.estacion_residuos.repository.AuthRepository
 import kotlinx.coroutines.launch
 import androidx.lifecycle.viewModelScope
+import com.example.estacion_residuos.data.exception.AuthException
+import com.example.estacion_residuos.data.exception.SignupException
 
 class AuthViewModel : ViewModel() {
-    private val repository = AuthRepository()
+    private val authRepository = AuthRepository()
     private val _loginState = MutableLiveData<LoginState>()
     val loginState: LiveData<LoginState> = _loginState
     private val _signupState = MutableLiveData<LoginState>()
@@ -19,37 +21,51 @@ class AuthViewModel : ViewModel() {
         viewModelScope.launch {
             _loginState.value = LoginState.Loading
             try {
-                val response = repository.login(username, password)
-
-                if (response.isSuccessful && response.body() != null) {
-                    val accessToken = response.body()!!.access
-                    _loginState.value = LoginState.Success(accessToken)
-                } else {
-                    _loginState.value = LoginState.Error("Usuario o contraseña incorrectos")
+                val tokens = authRepository.login(username, password)
+                _loginState.value = LoginState.Success(
+                    tokens.access,
+                    tokens.refresh
+                )
+            } catch (e: AuthException) {
+                val message = when (e) {
+                    AuthException.InvalidCredentials ->
+                        "Usuario o contraseña incorrectos"
+                    AuthException.NetworkError ->
+                        "No se pudo conectar con el servidor"
+                    AuthException.ServerError ->
+                        "Error del servidor. Intente más tarde"
                 }
-            } catch (e: Exception) {
-                _loginState.value = LoginState.Error(e.message ?: "Error desconocido")
+                _loginState.value = LoginState.Error(message)
             }
         }
     }
 
     fun signup(username: String, password: String) {
-        _signupState.value = LoginState.Loading
-
         viewModelScope.launch {
+            _signupState.value = LoginState.Loading
+
             try {
-                val response = repository.signup(username, password)
-                if (response.isSuccessful && response.body() != null) {
-                    _signupState.value =
-                        LoginState.Success(response.body()!!.access)
-                } else {
-                    _signupState.value =
-                        LoginState.Error("Datos de usuario inválidos")
+                val tokens = authRepository.signup(username, password)
+
+                _signupState.value = LoginState.Success(
+                    tokens.access,
+                    tokens.refresh
+                )
+
+            } catch (e: SignupException) {
+                _signupState.value = when (e) {
+                    SignupException.UserAlreadyExists ->
+                        LoginState.Error("El usuario ya existe")
+
+                    SignupException.NetworkError ->
+                        LoginState.Error("No se pudo conectar con el servidor")
+
+                    else ->
+                        LoginState.Error("Error al registrarse")
                 }
-            } catch (e: Exception) {
-                _signupState.value =
-                    LoginState.Error(e.message ?: "Error desconocido")
             }
         }
     }
+
+
 }

@@ -137,7 +137,7 @@ class RegisterActivity : AppCompatActivity() {
         Toast.makeText(this, "Creando usuario...", Toast.LENGTH_SHORT).show()
     }
     private fun handleLoginSuccess(state: LoginState.Success) {
-        SessionManager.saveToken(this, state.accessToken)
+        SessionManager.saveToken(this, state.accessToken, state.refreshToken)
         navigateToHome()
     }
 
