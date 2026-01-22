@@ -20,7 +20,7 @@ class ListScansViewModel(
 
     init {
         viewModelScope.launch {
-            val userId = userRepo.getUser().id
+            val userId = userRepo.userData().id
             repository.obtenerEscaneosUsuario(userId)
                 .map { list -> list.map { it.toUi() } }
                 .collect { _escaneos.value = it }
