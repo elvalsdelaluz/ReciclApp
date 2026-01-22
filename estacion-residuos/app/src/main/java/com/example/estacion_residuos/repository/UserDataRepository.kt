@@ -6,7 +6,7 @@ import com.example.estacion_residuos.data.remote.model.userData.UserDataResponse
 import java.io.IOException
 
 class UserDataRepository{
-    private val api = RetrofitClient.userDataApi
+    private val api = RetrofitClient.userDataApi   //Esto en realidad deberia inyectarse
 
     suspend fun userData(): UserDataResponse {
         try {

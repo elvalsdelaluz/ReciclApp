@@ -5,12 +5,12 @@ import com.example.estacion_residuos.R;
 
 public enum TipoResiduo {
 
-    METAL("Metal", R.drawable.iron),
-    CARTON("Carton", R.drawable.cardbox),
-    PLASTICO("Plastico", R.drawable.plastic),
-    PAPEL("Papel", R.drawable.ic_paper),
-    VIDRIO("Vidrio", R.drawable.glass),
-    BASURA("Basura", R.drawable.trash);
+    METAL("Metal", R.drawable.icon_metal),
+    CARTON("Carton", R.drawable.icon_carton),
+    PLASTICO("Plastico", R.drawable.icon_plastic),
+    PAPEL("Papel", R.drawable.icon_papel),
+    VIDRIO("Vidrio", R.drawable.icon_glass),
+    BASURA("Basura", R.drawable.icon_trash);
 
     private String nombre;
 

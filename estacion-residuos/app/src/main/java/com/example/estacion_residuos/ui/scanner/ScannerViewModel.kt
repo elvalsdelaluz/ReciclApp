@@ -1,14 +1,20 @@
 package com.example.estacion_residuos.ui.scanner
-
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.estacion_residuos.data.models.TipoResiduo
+import com.example.estacion_residuos.repository.ResiduoEscaneadoRepository
 import com.example.estacion_residuos.repository.ResiduosRepository
+import com.example.estacion_residuos.repository.UserDataRepository
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class ScannerViewModel(
-    private val residuosRepository: ResiduosRepository = ResiduosRepository()
+    private val residuosRepo: ResiduosRepository,
+    private val escaneosRepo: ResiduoEscaneadoRepository,
+    private val userRepo: UserDataRepository
 ) : ViewModel() {
 
     private val _qrResult = MutableLiveData<String?>()
@@ -38,10 +44,23 @@ class ScannerViewModel(
         _hasPermission.value = true
     }
 
-    fun reclamarResiduo(idResiduo: String) {
+    fun reclamarResiduo(
+        idResiduo: String,
+        tipo: TipoResiduo,
+        puntos: Int
+    ) {
         viewModelScope.launch {
+            val user = userRepo.userData()
             try {
-                residuosRepository.reclamarResiduo(idResiduo)
+                residuosRepo.reclamarResiduo(idResiduo)
+                withContext(Dispatchers.IO) {
+                    escaneosRepo.guardarEscaneo(
+                        userId = user.id,
+                        residuoApiId = idResiduo,
+                        tipo = tipo,
+                        puntos = puntos
+                    )
+                }
                 _reclamoExitoso.postValue(true)
             } catch (e: Exception) {
                 _reclamoExitoso.postValue(false)
