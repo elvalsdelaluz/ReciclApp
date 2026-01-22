@@ -14,5 +14,5 @@ interface AuthApi {
     @POST("api/signup/")
     suspend fun signup(
         @Body request: SignupRequest
-    ): Response<LoginResponse>  //Consultar si esta bien esto o deberia usar el SignupResponse
+    ): Response<LoginResponse>
 }
