@@ -6,6 +6,7 @@ import com.example.estacion_residuos.data.remote.RetrofitClient
 import com.example.estacion_residuos.data.remote.model.auth.LoginRequest
 import com.example.estacion_residuos.data.remote.model.auth.LoginResponse
 import com.example.estacion_residuos.data.remote.model.signup.SignupRequest
+import com.example.estacion_residuos.data.remote.model.signup.SignupResponse
 import java.io.IOException
 
 class AuthRepository {
@@ -31,7 +32,7 @@ class AuthRepository {
         }
     }
 
-    suspend fun signup(username: String, password: String): LoginResponse {
+    suspend fun signup(username: String, password: String): SignupResponse {
         try {
             val response = api.signup(SignupRequest(username, password))
 
@@ -39,7 +40,7 @@ class AuthRepository {
                 return response.body()!!
             } else {
                 when (response.code()) {
-                    400, 409 -> throw SignupException.UserAlreadyExists
+                    400 -> throw SignupException.UserAlreadyExists
                     else -> throw SignupException.ServerError
                 }
             }

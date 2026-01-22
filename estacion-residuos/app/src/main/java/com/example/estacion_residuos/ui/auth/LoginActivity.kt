@@ -14,7 +14,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import com.example.estacion_residuos.MainActivity
 import com.example.estacion_residuos.data.session.SessionManager
-import com.example.estacion_residuos.ui.signup.RegisterActivity
+import com.example.estacion_residuos.ui.signup.SignupActivity
 import androidx.core.widget.doAfterTextChanged
 
 
@@ -88,7 +88,7 @@ class LoginActivity : AppCompatActivity() {
         }
 
         linkRegister.setOnClickListener {
-            startActivity(Intent(this, RegisterActivity::class.java))
+            startActivity(Intent(this, SignupActivity::class.java))
         }
 
         ivTogglePassword.setOnClickListener {
