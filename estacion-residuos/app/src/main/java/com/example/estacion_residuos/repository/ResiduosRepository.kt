@@ -6,13 +6,8 @@ import com.example.estacion_residuos.data.remote.model.residuos.ResiduoCantidad
 import com.example.estacion_residuos.data.remote.model.residuos.ResiduosApi
 
 class ResiduosRepository(private val api: ResiduosApi = RetrofitClient.residuosApi) {
-
     suspend fun reclamarResiduo(idResiduo: String) {
         val r = api.reclamarResiduo(ReclamarResiduoRequest(idResiduo))
         if (!r.isSuccessful) throw Exception(r.message())
     }
-
-    suspend fun obtenerResumenGlobal(): List<ResiduoCantidad> = api.getResumenGlobal()
-
-    suspend fun obtenerResumenUsuario(idUsuario: Long): List<ResiduoCantidad> = api.getResumenUsuario(idUsuario)
 }
