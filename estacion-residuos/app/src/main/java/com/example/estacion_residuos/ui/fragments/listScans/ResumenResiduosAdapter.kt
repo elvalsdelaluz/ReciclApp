@@ -21,9 +21,9 @@ class ResumenResiduosAdapter :
         private val tvPuntos: TextView = view.findViewById(R.id.tvPuntos)
         private val tvFecha: TextView = view.findViewById(R.id.tvFecha) // opcional
         fun bind(item: ResiduoEscaneadoUi) {
-            tvTipo.text = item.tipo.uppercase()
+            tvTipo.text = item.tipo.name
             tvPuntos.text = item.puntos.toString()
-            imgResiduo.setImageResource(TipoResiduo.from(item.tipo).iconRes)
+            imgResiduo.setImageResource(TipoResiduo.from(item.tipo.name).iconRes)
             tvFecha.text = item.fecha.toString() // si querés mostrar la fecha
         }
     }

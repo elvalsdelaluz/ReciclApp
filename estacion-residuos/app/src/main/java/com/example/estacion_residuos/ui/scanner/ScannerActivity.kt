@@ -22,12 +22,21 @@ import org.json.JSONObject
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import androidx.core.graphics.drawable.toDrawable
+import com.example.estacion_residuos.EstacionReciclajeApplication
+import com.example.estacion_residuos.data.local.db.DatabaseProvider
 import com.example.estacion_residuos.data.models.TipoResiduo
 import com.example.estacion_residuos.databinding.DialogQrInvalidoBinding
 
-    class ScannerActivity : AppCompatActivity() {
+class ScannerActivity : AppCompatActivity() {
         private lateinit var binding: ActivityScannerBinding
-        private val viewModel: ScannerViewModel by viewModels()
+        private val viewModel: ScannerViewModel by viewModels {
+            val app = application as EstacionReciclajeApplication
+            ScannerViewModelFactory(
+                app.residuosRepository,
+                app.escaneosRepository,
+                app.userDataRepository
+            )
+        }
         private lateinit var cameraExecutor: ExecutorService
         private val barcodeScanner by lazy { BarcodeScanning.getClient() }
         private var analyzing = true    // Detección de análisis
@@ -37,6 +46,7 @@ import com.example.estacion_residuos.databinding.DialogQrInvalidoBinding
             registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
                 if (granted) {
                     viewModel.onPermissionGranted()
+                    startCamera()
                 } else {
                     Toast.makeText(this,
                         "Debes aceptar el permiso para continuar",
@@ -58,11 +68,14 @@ import com.example.estacion_residuos.databinding.DialogQrInvalidoBinding
         setContentView(binding.root)
 
         cameraExecutor = Executors.newSingleThreadExecutor()
-
         observeViewModel()
+        // Observa permisos y arranca la cámara automáticamente
+        viewModel.hasPermission.observe(this) { granted ->
+            if (granted) startCamera()
+        }
 
         if (hasCameraPermission()) {
-            startCamera()
+            viewModel.onPermissionGranted()
         } else {
             requestCameraPermission.launch(Manifest.permission.CAMERA)
         }
@@ -81,9 +94,11 @@ import com.example.estacion_residuos.databinding.DialogQrInvalidoBinding
             qrRaw ?: return@observe
             try {
                 val json = JSONObject(qrRaw)
+
                 val idResiduo = json.getString("ID Residuo")
-                val tipoResiduo = json.getString("Tipo Residuo")
+                val tipoResiduoRaw = json.getString("Tipo Residuo")
                 val puntos = json.getString("Puntos")
+                val tipoResiduo = TipoResiduo.from(tipoResiduoRaw)
 
                 showConfirmDialog(
                     tipoResiduo = tipoResiduo,
@@ -173,7 +188,7 @@ import com.example.estacion_residuos.databinding.DialogQrInvalidoBinding
 
     // UI HELPERS
     private fun showConfirmDialog(
-        tipoResiduo: String,
+        tipoResiduo: TipoResiduo,
         puntos: String,
         onAceptar: () -> Unit,
         onReportar: () -> Unit
@@ -185,12 +200,10 @@ import com.example.estacion_residuos.databinding.DialogQrInvalidoBinding
         dialog.window?.setBackgroundDrawable(Color.TRANSPARENT.toDrawable())
         dialog.setCancelable(false)
 
-        val tipo = TipoResiduo.from(tipoResiduo)
+        dialogBinding.tvTitle.text = "Reciclaste $tipoResiduo"
+        dialogBinding.tvSubtitle.text = "Sumaste $puntos puntos"
 
-        dialogBinding.tvTitle.text = "Reciclaste ${tipo.toString().uppercase()}"
-        dialogBinding.tvSubtitle.text = "Sumaste ${puntos} puntos"
-
-        dialogBinding.ivResiduo.setImageResource(tipo.iconRes)
+        dialogBinding.ivResiduo.setImageResource(tipoResiduo.iconRes)
 
         dialogBinding.btnAceptar.setOnClickListener {
             dialog.dismiss()
