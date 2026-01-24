@@ -1,25 +1,35 @@
 package com.example.estacion_residuos.repository
 
+import com.example.estacion_residuos.data.exception.UserDataException
 import com.example.estacion_residuos.data.remote.RetrofitClient
 import com.example.estacion_residuos.data.remote.model.userData.UserDataResponse
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
+import java.io.IOException
 
 class UserDataRepository{
     private val api = RetrofitClient.userDataApi   //Esto en realidad deberia inyectarse
-    private var cachedUser: UserDataResponse? = null
 
-    suspend fun userData (): UserDataResponse {
-        return api.getUserData()
-    }
-    private val _usuario = MutableStateFlow<UserDataResponse?>(null)
-    val usuario: StateFlow<UserDataResponse?> = _usuario
+    suspend fun userData(): UserDataResponse {
+        try {
+            val response = api.getUserData()
 
-    suspend fun getUser(): UserDataResponse {
-        if (cachedUser == null) {
-            cachedUser = api.getUserData()
+            return when {
+                response.isSuccessful && response.body() != null ->
+                    response.body()!!
+
+                response.code() == 401 ->
+                    throw UserDataException.Unauthorized
+
+                response.code() in 500..599 ->
+                    throw UserDataException.ServerError
+
+                else ->
+                    throw UserDataException.Unknown
+            }
+
+        } catch (e: IOException) {
+            throw UserDataException.NetworkError
         }
-        return cachedUser!!
     }
+
 }
 

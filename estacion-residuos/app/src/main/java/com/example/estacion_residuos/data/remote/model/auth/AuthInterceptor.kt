@@ -13,7 +13,7 @@ class AuthInterceptor(
 
     override fun intercept(chain: Interceptor.Chain): Response {
 
-        val token = SessionManager.getToken(appContext)
+        val token = SessionManager.getTokenAccess(appContext)
 
         val requestBuilder = chain.request().newBuilder()
 

@@ -44,9 +44,7 @@ object RetrofitClient {
                 .build()
 
         authApi = retrofit.create(AuthApi::class.java)
-
         userDataApi = retrofit.create(UserDataApi::class.java)
-
         rankingApi = retrofit.create(RankingApi::class.java)
         residuosApi = retrofit.create(ResiduosApi::class.java)
         residuoStatApi = retrofit.create(ResiduoStatApi::class.java)

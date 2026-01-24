@@ -4,37 +4,53 @@ import android.content.Context
 import androidx.core.content.edit
 
 object SessionManager {
-
     private const val PREF_NAME = "user_session"
-    private const val KEY_ACCESS_TOKEN = "access_token"
+    private const val KEY_ACCESS_TOKEN = "access"
+    private const val KEY_REFRESH_TOKEN = "refresh"
+    private const val KEY_ID = "id"
+    private const val KEY_USERNAME = "username"
 
-    fun saveToken(context: Context, token: String) {
-        val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
-        prefs.edit { putString(KEY_ACCESS_TOKEN, token) }
+    private fun prefs(context: Context) =
+        context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
+
+    fun saveToken(
+        context: Context,
+        token: String,
+        refresh: String,
+    ) {
+        prefs(context).edit {
+            putString(KEY_ACCESS_TOKEN, token)
+            putString(KEY_REFRESH_TOKEN, refresh)
+        }
     }
 
-    fun getToken(context: Context): String? {
-        val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
-        return prefs.getString(KEY_ACCESS_TOKEN, null)
+    fun saveDataUser(
+        context: Context,
+        id: Int,
+        username: String
+    ) {
+        prefs(context).edit {
+            putInt(KEY_ID, id)
+            putString(KEY_USERNAME, username)
+        }
     }
+    fun getTokenAccess(context: Context): String? =
+        prefs(context).getString(KEY_ACCESS_TOKEN, null)
+    fun getTokenRefresh(context: Context): String? =
+        prefs(context).getString(KEY_REFRESH_TOKEN, null)
 
-    fun isLoggedIn(context: Context): Boolean {
-        return getToken(context) != null
-    }
+    fun getUserId(context: Context): Int? =
+        if (prefs(context).contains(KEY_ID))
+            prefs(context).getInt(KEY_ID, -1)
+        else null
+
+    fun getUsername(context: Context): String? =
+        prefs(context).getString(KEY_USERNAME, null)
+
+    fun isLoggedIn(context: Context): Boolean =
+        getTokenAccess(context) != null
 
     fun clearSession(context: Context) {
-        val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
-        prefs.edit { clear() }
-    }
-    private const val KEY_USER_ID = "user_id"
-
-    fun saveUserId(context: Context, id: Long) {
-        val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
-        prefs.edit { putLong(KEY_USER_ID, id) }
-    }
-
-    fun getUserId(context: Context): Long? {
-        val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
-        return if (prefs.contains(KEY_USER_ID)) prefs.getLong(KEY_USER_ID, -1) else null
+        prefs(context).edit { clear() }
     }
 }

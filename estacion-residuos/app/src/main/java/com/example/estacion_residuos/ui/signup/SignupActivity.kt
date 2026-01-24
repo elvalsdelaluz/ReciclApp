@@ -12,12 +12,15 @@ import com.example.estacion_residuos.MainActivity
 import com.example.estacion_residuos.R
 import com.example.estacion_residuos.data.session.SessionManager
 import com.example.estacion_residuos.ui.auth.AuthViewModel
-import com.example.estacion_residuos.ui.auth.LoginActivity
 import com.example.estacion_residuos.ui.auth.LoginState
+import com.example.estacion_residuos.ui.auth.UserDataState
+import com.example.estacion_residuos.ui.auth.UserDataViewModel
 
-class RegisterActivity : AppCompatActivity() {
+class SignupActivity : AppCompatActivity() {
     //Variable para mantener los datos de UI
-    private lateinit var viewModel: AuthViewModel
+    private lateinit var signupViewModel: SignupViewModel
+    //Necesito saber el id que se le asigno al usuario una vez creado
+    private lateinit var userViewModel: UserDataViewModel
     //Variables de mi UI
     private lateinit var username: EditText
     private lateinit var password: EditText
@@ -37,8 +40,8 @@ class RegisterActivity : AppCompatActivity() {
         initComponents()
         initViewModel()
         initListeners()
-        observeViewModel()
-
+        observeSignupViewModel()
+        observeUserViewModel()
     }
 
     private fun initComponents() {
@@ -53,7 +56,8 @@ class RegisterActivity : AppCompatActivity() {
     }
 
     private fun initViewModel() {
-        viewModel = ViewModelProvider(this)[AuthViewModel::class.java]
+        signupViewModel = ViewModelProvider(this)[SignupViewModel::class.java]
+        userViewModel = ViewModelProvider(this)[UserDataViewModel::class.java]
     }
 
     private fun initListeners() {
@@ -71,7 +75,7 @@ class RegisterActivity : AppCompatActivity() {
             clearFieldErrors()
 
             if (isFormValid()) {
-            viewModel.signup(
+            signupViewModel.signup(
                 username.text.toString(),
                 password.text.toString()
             )
@@ -123,30 +127,26 @@ class RegisterActivity : AppCompatActivity() {
         return isValid
     }
 
-    private fun observeViewModel() {
-        viewModel.signupState.observe(this) { state ->
+    private fun observeSignupViewModel() {
+        signupViewModel.signupState.observe(this) { state ->
             when (state) {
-                is LoginState.Loading -> showLoading()
-                is LoginState.Success -> handleLoginSuccess(state)
-                is LoginState.Error -> showFieldError(tvRegisterError, state.message)
+                is SignupState.Loading -> showSignupLoading()
+                is SignupState.Success -> handleSignupSuccess(state)
+                is SignupState.Error -> showSignupFieldError(tvRegisterError, state.message)
             }
         }
     }
 
-    private fun showLoading() {
+    private fun showSignupLoading() {
         Toast.makeText(this, "Creando usuario...", Toast.LENGTH_SHORT).show()
     }
-    private fun handleLoginSuccess(state: LoginState.Success) {
-        SessionManager.saveToken(this, state.accessToken)
-        navigateToHome()
+    private fun handleSignupSuccess(state: SignupState.Success) {
+        //1. Guardo los tokens
+        SessionManager.saveToken(this, state.accessToken, state.refreshToken)
+        //2. Pido los datos del usuario
+        userViewModel.userData()
     }
-
-    private fun navigateToHome() {
-        startActivity(Intent(this, MainActivity::class.java))
-        finish()
-    }
-
-    private fun showFieldError(errorView: TextView, message: String) {
+    private fun showSignupFieldError(errorView: TextView, message: String) {
         errorView.text = message
         errorView.visibility = View.VISIBLE
     }
@@ -177,5 +177,29 @@ class RegisterActivity : AppCompatActivity() {
         editText.setBackgroundResource(R.drawable.bg_input_normal)
         errorView.visibility = View.GONE
     }
-
+    private fun observeUserViewModel(){
+        userViewModel.userDataState.observe(this){state ->
+            when (state){
+                is UserDataState.Loading -> showUserLoading()  //Uso el de login
+                is UserDataState.Success -> handleUserDataSuccess(state)
+                is UserDataState.Error -> showUserDataError()
+            }
+        }
+    }
+    private fun showUserLoading() {
+        Toast.makeText(this, "Cargando...", Toast.LENGTH_SHORT).show()
+    }
+    private fun handleUserDataSuccess(state: UserDataState.Success) {
+        //3. Guardo los datos del usuario
+        SessionManager.saveDataUser(this, state.id, state.username)
+        //4. Me voy al home
+        navigateToHome()
+    }
+    private fun navigateToHome() {
+        startActivity(Intent(this, MainActivity::class.java))
+        finish()
+    }
+    private fun showUserDataError() {
+        TODO("Not yet implemented")
+    }
 }
