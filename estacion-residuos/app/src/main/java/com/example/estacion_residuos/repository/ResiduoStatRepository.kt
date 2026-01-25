@@ -14,7 +14,9 @@ class ResiduoStatRepository (
     suspend fun getTiposResiduosTotales(): List<ResiduoStat>{
         return residuoStatApi.getTiposResiduosTotales()
     }
-
+    suspend fun getTiposResiduosPorUsuario(userId: Int): List<ResiduoStat> {
+        return residuoStatApi.getTiposResiduosPorUsuario(userId)
+    }
     suspend fun obtenerEstadisticaResiduosMensuales(
         userId: Int,
         fechaInicio: Long,

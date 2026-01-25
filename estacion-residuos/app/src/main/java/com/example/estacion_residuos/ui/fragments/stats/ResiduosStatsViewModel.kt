@@ -1,5 +1,7 @@
 package com.example.estacion_residuos.ui.fragments.stats
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -32,6 +34,18 @@ class ResiduosStatsViewModel (private val repository: ResiduoStatRepository): Vi
         }
     }
 
+    fun cargarTiposResiduosPorUsuario(userId: Int) {
+        viewModelScope.launch {
+            try {
+                _totalesTipoResiduo.value =
+                    repository.getTiposResiduosPorUsuario(userId)
+            } catch (e: Exception) {
+                _error.value = e.message
+            }
+        }
+    }
+
+    @RequiresApi(Build.VERSION_CODES.O)
     fun cargarEstadisticasMensual(
         year: Int,
         month: Int
@@ -48,6 +62,7 @@ class ResiduosStatsViewModel (private val repository: ResiduoStatRepository): Vi
 
     /* -------- UTILS -------- */
 
+    @RequiresApi(Build.VERSION_CODES.O)
     private fun calcularRangoMes(year: Int, month: Int): Pair<Long, Long> {
         val zone = ZoneId.systemDefault()
 

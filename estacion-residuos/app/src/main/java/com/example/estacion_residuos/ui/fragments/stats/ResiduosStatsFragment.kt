@@ -3,10 +3,12 @@ package com.example.estacion_residuos.ui.fragments.stats
 import android.app.DatePickerDialog
 import android.content.res.Resources
 import android.graphics.Color
+import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
 import com.example.estacion_residuos.R
 import androidx.fragment.app.Fragment
@@ -26,6 +28,7 @@ import com.github.mikephil.charting.formatter.IndexAxisValueFormatter
 import androidx.navigation.fragment.findNavController
 import com.example.estacion_residuos.EstacionReciclajeApplication
 import com.example.estacion_residuos.data.local.dto.EstadisticaResiduo
+import com.example.estacion_residuos.data.session.SessionManager
 import com.github.mikephil.charting.formatter.PercentFormatter
 import java.time.LocalDate
 import java.time.Month
@@ -40,6 +43,7 @@ class ResiduosStatsFragment : Fragment(R.layout.fragment_stat) {
     private var selectedYear: Int = 0
     private var selectedMonth: Int = 0
 
+    @RequiresApi(Build.VERSION_CODES.O)
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         val barChart = view.findViewById<BarChart>(R.id.barChart)
@@ -70,12 +74,15 @@ class ResiduosStatsFragment : Fragment(R.layout.fragment_stat) {
         }
 
         viewModel.cargarTiposResiduosStat()
+        SessionManager.getUserId(requireContext())  // Debe consumirse?
+            ?.let(viewModel::cargarTiposResiduosPorUsuario)
         viewModel.cargarEstadisticasMensual(
             year = LocalDate.now().year,
             month = LocalDate.now().monthValue
         )
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     private fun actualizarTextoPeriodo(
         tvPeriodo: TextView,
         year: Int,
@@ -88,6 +95,7 @@ class ResiduosStatsFragment : Fragment(R.layout.fragment_stat) {
         tvPeriodo.text = "$nombreMes $year"
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     private fun mostrarSelectorMes(tvPeriodo: TextView, userId: Int) {
         val dialog = DatePickerDialog(
             requireContext(),

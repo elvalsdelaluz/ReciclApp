@@ -18,14 +18,6 @@ interface ResiduosApi {
         @Body body: ReclamarResiduoRequest
     ): Response<ReclamarResiduoResponse>
 
-    @GET("api/residuos/")
-    suspend fun getResumenGlobal(): List<ResiduoCantidad>
-
-    @GET("api/residuos/{id_usuario}")
-    suspend fun getResumenUsuario(
-        @Path("id_usuario") idUsuario: Long
-    ): List<ResiduoCantidad>
-
     @Multipart
     @POST("reportes/clasificacion/")
     suspend fun enviarReporte(
