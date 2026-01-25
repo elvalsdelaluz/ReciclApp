@@ -5,6 +5,7 @@ import com.example.estacion_residuos.data.local.db.DatabaseProvider
 import com.example.estacion_residuos.data.remote.model.residuos.ResiduosApi
 import com.example.estacion_residuos.repository.CanjeRepository
 import com.example.estacion_residuos.repository.ResiduoEscaneadoRepository
+import com.example.estacion_residuos.repository.ResiduoStatRepository
 import com.example.estacion_residuos.repository.ResiduosRepository
 import com.example.estacion_residuos.repository.UserDataRepository
 import com.example.estacion_residuos.repository.UsuarioRepository
@@ -17,4 +18,5 @@ class EstacionReciclajeApplication : Application() {
 
     val residuosRepository by lazy { ResiduosRepository() }
     val userDataRepository by lazy { UserDataRepository() }
+    val residuoStatRepository by lazy { ResiduoStatRepository(database.residuoEscaneadoDao()) }
 }

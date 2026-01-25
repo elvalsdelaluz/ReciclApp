@@ -39,7 +39,7 @@ class ResiduosStatsViewModel (private val repository: ResiduoStatRepository): Vi
         viewModelScope.launch {
             try {
                 val (inicio, fin) = calcularRangoMes(year, month)
-                repository.obtenerEstadisticaResiduosMensuales(1, inicio, fin).collect { estadisticas -> _estadisticasMensuales.value = estadisticas }
+                repository.obtenerEstadisticaResiduosMensuales(5, inicio, fin).collect { estadisticas -> _estadisticasMensuales.value = estadisticas }
             } catch (e: Exception) {
                 _error.value = e.message
             }

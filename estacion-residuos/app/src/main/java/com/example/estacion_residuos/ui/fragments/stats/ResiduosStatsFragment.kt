@@ -151,7 +151,13 @@ class ResiduosStatsFragment : Fragment(R.layout.fragment_stat) {
         stats: List<EstadisticaResiduo>,
         chart: PieChart
     ) {
-        if (stats.isEmpty()) return
+        if (stats.isEmpty()){
+            chart.clear()
+            chart.setNoDataText("No hay datos para este período")
+            chart.setNoDataTextColor(Color.GRAY)
+            chart.invalidate()
+            return
+        }
 
         val entries = stats.map {
             PieEntry(it.total.toFloat(), it.tipo)
@@ -170,18 +176,15 @@ class ResiduosStatsFragment : Fragment(R.layout.fragment_stat) {
         chart.data = PieData(dataSet).apply { setValueFormatter(PercentFormatter()) }
 
         chart.apply {
-            chart.apply {
-                setUsePercentValues(true)
-                description.isEnabled = false
-                legend.isEnabled = true
-                setDrawEntryLabels(true)
-                setEntryLabelColor(Color.BLACK)
-
-                this.data = data
-                notifyDataSetChanged()
-                invalidate()
-                animateY(800)
-            }
+            setUsePercentValues(true)
+            description.isEnabled = false
+            legend.isEnabled = true
+            setDrawEntryLabels(true)
+            setEntryLabelColor(Color.BLACK)
+            this.data = data
+            notifyDataSetChanged()
+            invalidate()
+            animateY(800)
         }
 
     }
