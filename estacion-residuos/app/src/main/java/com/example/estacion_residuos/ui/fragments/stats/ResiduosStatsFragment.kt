@@ -37,7 +37,8 @@ import java.util.Locale
 
 class ResiduosStatsFragment : Fragment(R.layout.fragment_stat) {
     private val viewModel: ResiduosStatsViewModel by viewModels {
-        ResiduosStatsViewModelFactory((requireActivity().application as EstacionReciclajeApplication).residuoStatRepository)
+        val userId = SessionManager.getUserId(requireContext()) ?: 0
+        ResiduosStatsViewModelFactory(userId = userId, (requireActivity().application as EstacionReciclajeApplication).residuoStatRepository)
     }
 
     private var selectedYear: Int = 0
@@ -74,8 +75,6 @@ class ResiduosStatsFragment : Fragment(R.layout.fragment_stat) {
         }
 
         viewModel.cargarTiposResiduosStat()
-        SessionManager.getUserId(requireContext())  // Debe consumirse?
-            ?.let(viewModel::cargarTiposResiduosPorUsuario)
         viewModel.cargarEstadisticasMensual(
             year = LocalDate.now().year,
             month = LocalDate.now().monthValue

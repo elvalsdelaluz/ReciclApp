@@ -14,7 +14,7 @@ import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.ZoneId
 
-class ResiduosStatsViewModel (private val repository: ResiduoStatRepository): ViewModel() {
+class ResiduosStatsViewModel (private val userId: Int, private val repository: ResiduoStatRepository): ViewModel() {
 
     private val _totalesTipoResiduo = MutableLiveData<List<ResiduoStat>>()
     val totalesTipoResiduo: LiveData<List<ResiduoStat>> = _totalesTipoResiduo
@@ -34,7 +34,7 @@ class ResiduosStatsViewModel (private val repository: ResiduoStatRepository): Vi
         }
     }
 
-    fun cargarTiposResiduosPorUsuario(userId: Int) {
+    fun cargarTiposResiduosPorUsuario() {
         viewModelScope.launch {
             try {
                 _totalesTipoResiduo.value =
@@ -45,7 +45,6 @@ class ResiduosStatsViewModel (private val repository: ResiduoStatRepository): Vi
         }
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
     fun cargarEstadisticasMensual(
         year: Int,
         month: Int
@@ -53,7 +52,7 @@ class ResiduosStatsViewModel (private val repository: ResiduoStatRepository): Vi
         viewModelScope.launch {
             try {
                 val (inicio, fin) = calcularRangoMes(year, month)
-                repository.obtenerEstadisticaResiduosMensuales(5, inicio, fin).collect { estadisticas -> _estadisticasMensuales.value = estadisticas }
+                repository.obtenerEstadisticaResiduosMensuales(userId, inicio, fin).collect { estadisticas -> _estadisticasMensuales.value = estadisticas }
             } catch (e: Exception) {
                 _error.value = e.message
             }
@@ -62,7 +61,6 @@ class ResiduosStatsViewModel (private val repository: ResiduoStatRepository): Vi
 
     /* -------- UTILS -------- */
 
-    @RequiresApi(Build.VERSION_CODES.O)
     private fun calcularRangoMes(year: Int, month: Int): Pair<Long, Long> {
         val zone = ZoneId.systemDefault()
 
@@ -81,11 +79,11 @@ class ResiduosStatsViewModel (private val repository: ResiduoStatRepository): Vi
     }
 }
 
-class ResiduosStatsViewModelFactory(private val residuosRepository: ResiduoStatRepository) : ViewModelProvider.Factory{
+class ResiduosStatsViewModelFactory(private val userId: Int, private val residuosRepository: ResiduoStatRepository) : ViewModelProvider.Factory{
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         if (modelClass.isAssignableFrom(ResiduosStatsViewModel::class.java)) {
             @Suppress("UNCHECKED_CAST")
-            return ResiduosStatsViewModel(residuosRepository) as T
+            return ResiduosStatsViewModel(userId, residuosRepository) as T
         }
         throw IllegalArgumentException("Unknown viewmodel class")
     }
