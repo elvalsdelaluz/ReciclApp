@@ -46,6 +46,13 @@
             android:layout_height="32dp" />
     </LinearLayout>
 
+    <include
+        android:id="@+id/filtroInformacionAMostrar"
+        layout="@layout/chips_selector_estadistica"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="5dp" />
+
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="400dp"

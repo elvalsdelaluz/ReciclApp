@@ -20,4 +20,6 @@
     <string name="clasificacion_erronea">Reportar clasificación errónea</string>
     <string name="msg_no_data">¡Ups! No se posee información </string>
     <string name="title_stat"> Tus estadísticas </string>
+    <string name="tipo_material_description_stats"> Sobre tus materiales reciclados</string>
+    <string name="puntos_description_stats">Sobre tus puntos</string>
 </resources>
