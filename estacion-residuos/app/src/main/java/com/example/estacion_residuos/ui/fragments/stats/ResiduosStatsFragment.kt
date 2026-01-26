@@ -44,7 +44,6 @@ class ResiduosStatsFragment : Fragment(R.layout.fragment_stat) {
     private var selectedYear: Int = 0
     private var selectedMonth: Int = 0
 
-    @RequiresApi(Build.VERSION_CODES.O)
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         val barChart = view.findViewById<BarChart>(R.id.barChart)
@@ -74,7 +73,7 @@ class ResiduosStatsFragment : Fragment(R.layout.fragment_stat) {
             actualizarGraficoTorta(estadisticas, pieChart)
         }
 
-        viewModel.cargarTiposResiduosStat()
+        viewModel.cargarTiposResiduosPersonalStat()
         viewModel.cargarEstadisticasMensual(
             year = LocalDate.now().year,
             month = LocalDate.now().monthValue

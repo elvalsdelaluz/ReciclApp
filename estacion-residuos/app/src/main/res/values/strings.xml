@@ -18,4 +18,6 @@
     <string name="qr_invalido_mensaje">El código es de una URI. Escaneá un código QR generado por la estación de reciclaje.</string>
     <string name="qr_example_image">"QR ilustrativo de estación de residuos "</string>
     <string name="clasificacion_erronea">Reportar clasificación errónea</string>
+    <string name="msg_no_data">¡Ups! No se posee información </string>
+    <string name="title_stat"> Tus estadísticas </string>
 </resources>

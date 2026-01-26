@@ -9,7 +9,7 @@ interface ResiduoStatApi {
     @GET("/api/residuos/")
     suspend fun getTiposResiduosTotales(): List<ResiduoStat>
 
-    @GET("/api/residuos/{id_usuario}")
+    @GET("/api/residuos/{id_usuario}/")
     suspend fun getTiposResiduosPorUsuario(
         @Path("id_usuario") userId: Int
     ): List<ResiduoStat>

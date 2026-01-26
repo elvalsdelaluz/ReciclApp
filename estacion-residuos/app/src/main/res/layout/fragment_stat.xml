@@ -34,7 +34,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Estadísticas"
+            android:text="@string/title_stat"
             android:textSize="24sp"
             android:textStyle="bold"
             android:textAlignment="center"

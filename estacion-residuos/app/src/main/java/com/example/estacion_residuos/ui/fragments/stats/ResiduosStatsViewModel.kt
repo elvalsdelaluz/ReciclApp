@@ -1,7 +1,5 @@
 package com.example.estacion_residuos.ui.fragments.stats
 
-import android.os.Build
-import androidx.annotation.RequiresApi
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -24,22 +22,11 @@ class ResiduosStatsViewModel (private val userId: Int, private val repository: R
     val estadisticasMensuales: LiveData<List<EstadisticaResiduo>> = _estadisticasMensuales
 
 
-    fun cargarTiposResiduosStat(){
+    fun cargarTiposResiduosPersonalStat(){
         viewModelScope.launch {
             try {
-                _totalesTipoResiduo.value = repository.getTiposResiduosTotales()
+                _totalesTipoResiduo.value = repository.getTiposResiduosPorUsuario(userId)
             } catch (e: Exception){
-                _error.value = e.message
-            }
-        }
-    }
-
-    fun cargarTiposResiduosPorUsuario() {
-        viewModelScope.launch {
-            try {
-                _totalesTipoResiduo.value =
-                    repository.getTiposResiduosPorUsuario(userId)
-            } catch (e: Exception) {
                 _error.value = e.message
             }
         }
