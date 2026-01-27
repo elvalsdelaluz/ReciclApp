@@ -22,6 +22,22 @@ class ResiduosStatsViewModel (private val userId: Int, private val repository: R
     val estadisticasMensuales: LiveData<List<EstadisticaResiduo>> = _estadisticasMensuales
 
 
+    fun cargarPuntosStat(year: Int, month: Int){
+        viewModelScope.launch {
+            try {
+                _totalesTipoResiduo.value = emptyList()
+            } catch (e: Exception){
+                _error.value = e.message
+            }
+        }
+    }
+
+    fun cargarPuntosPersonalStat(){
+        viewModelScope.launch {
+            _estadisticasMensuales.value = emptyList()
+        }
+    }
+
     fun cargarTiposResiduosPersonalStat(){
         viewModelScope.launch {
             try {
