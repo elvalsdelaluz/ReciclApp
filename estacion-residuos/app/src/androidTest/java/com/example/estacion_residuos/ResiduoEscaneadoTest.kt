@@ -18,9 +18,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.IOException
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertNull
-import java.util.Date
 
 
 @RunWith(AndroidJUnit4::class)
@@ -61,35 +58,35 @@ class ResiduoEscaneadoTest {
             ResiduoEscaneado(
                 userId = 1,
                 residuoApiId = "papel_01",
-                tipo = TipoResiduo.CARTON.name,
+                tipo = TipoResiduo.CARTON,
                 puntos = 10,
                 fecha = System.currentTimeMillis()
             ),
             ResiduoEscaneado(
                 userId = 1,
                 residuoApiId = "metal_01",
-                tipo = TipoResiduo.METAL.name,
+                tipo = TipoResiduo.METAL,
                 puntos = 15,
                 fecha = System.currentTimeMillis()
             ),
             ResiduoEscaneado(
                 userId = 1,
                 residuoApiId = "plastico_01",
-                tipo = TipoResiduo.PLASTICO.name,
+                tipo = TipoResiduo.PLASTICO,
                 puntos = 8,
                 fecha = System.currentTimeMillis()
             ),
             ResiduoEscaneado(
                 userId = 1,
                 residuoApiId = "papel_02",
-                tipo = TipoResiduo.PAPEL.name,
+                tipo = TipoResiduo.PAPEL,
                 puntos = 12,
                 fecha = System.currentTimeMillis()
             ),
             ResiduoEscaneado(
                 userId = 1,
                 residuoApiId = "metal_02",
-                tipo = TipoResiduo.METAL.name,
+                tipo = TipoResiduo.METAL,
                 puntos = 20,
                 fecha = System.currentTimeMillis()
             )

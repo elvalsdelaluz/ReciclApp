@@ -32,6 +32,7 @@
         <activity android:name=".MainActivity" />
         <activity android:name=".ui.scanner.ScannerActivity"/>
         <activity android:name=".ui.scanner.ManualResiduoActivity"/>
+        <activity android:name=".ui.game.QuizActivity"/>
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

@@ -52,6 +52,7 @@ dependencies {
     //Fragment
     implementation(libs.androidx.fragment.ktx)
     implementation(libs.androidx.media3.test.utils)
+    implementation(libs.androidx.material3)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
