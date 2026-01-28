@@ -24,9 +24,9 @@ class QuizRepository(
     }
     suspend fun obtenerEstadoJuego(scanId: Long): EstadoJuego {
         return when (quizDao.estadoJuegoPorScan(scanId)) {
-            null -> EstadoJuego.NO_JUGADO
             true -> EstadoJuego.GANADO
             false -> EstadoJuego.PERDIDO
+            null -> EstadoJuego.NO_JUGADO
         }
     }
 

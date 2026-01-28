@@ -4,8 +4,9 @@ import com.example.estacion_residuos.data.local.dao.ResiduoEscaneadoDao
 import com.example.estacion_residuos.data.local.entities.ResiduoEscaneado
 import com.example.estacion_residuos.data.models.TipoResiduo
 import kotlinx.coroutines.flow.Flow
+
 class ResiduoEscaneadoRepository(
-    private val residuoEscaneadoDao: ResiduoEscaneadoDao
+    private val residuoEscaneadoDao: ResiduoEscaneadoDao,
 ) {
 
     fun obtenerEscaneosUsuario(userId: Int): Flow<List<ResiduoEscaneado>> =

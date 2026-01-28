@@ -2,7 +2,6 @@ package com.example.estacion_residuos.repository
 
 import com.example.estacion_residuos.data.remote.RetrofitClient
 import com.example.estacion_residuos.data.remote.model.residuos.ReclamarResiduoRequest
-import com.example.estacion_residuos.data.remote.model.residuos.ResiduoCantidad
 import com.example.estacion_residuos.data.remote.model.residuos.ResiduosApi
 
 class ResiduosRepository(private val api: ResiduosApi = RetrofitClient.residuosApi) {
