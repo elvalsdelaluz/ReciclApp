@@ -23,19 +23,15 @@ import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import androidx.core.graphics.drawable.toDrawable
 import com.example.estacion_residuos.EstacionReciclajeApplication
-import com.example.estacion_residuos.data.local.db.DatabaseProvider
 import com.example.estacion_residuos.data.models.TipoResiduo
+import com.example.estacion_residuos.data.session.SessionManager
 import com.example.estacion_residuos.databinding.DialogQrInvalidoBinding
 
 class ScannerActivity : AppCompatActivity() {
         private lateinit var binding: ActivityScannerBinding
         private val viewModel: ScannerViewModel by viewModels {
             val app = application as EstacionReciclajeApplication
-            ScannerViewModelFactory(
-                app.residuosRepository,
-                app.escaneosRepository,
-                app.userDataRepository
-            )
+            ScannerViewModelFactory(app.residuosRepository, app.escaneosRepository)
         }
         private lateinit var cameraExecutor: ExecutorService
         private val barcodeScanner by lazy { BarcodeScanning.getClient() }
@@ -60,7 +56,6 @@ class ScannerActivity : AppCompatActivity() {
             Manifest.permission.CAMERA
         ) == PackageManager.PERMISSION_GRANTED
 
-    // LIFECYCLE
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -70,9 +65,7 @@ class ScannerActivity : AppCompatActivity() {
         cameraExecutor = Executors.newSingleThreadExecutor()
         observeViewModel()
         // Observa permisos y arranca la cámara automáticamente
-        viewModel.hasPermission.observe(this) { granted ->
-            if (granted) startCamera()
-        }
+        viewModel.hasPermission.observe(this) { granted -> if (granted) startCamera() }
 
         if (hasCameraPermission()) {
             viewModel.onPermissionGranted()
@@ -99,12 +92,14 @@ class ScannerActivity : AppCompatActivity() {
                 val tipoResiduoRaw = json.getString("Tipo Residuo")
                 val puntos = json.getString("Puntos")
                 val tipoResiduo = TipoResiduo.from(tipoResiduoRaw)
+                val userId = SessionManager.getUserId(this)!!
 
                 showConfirmDialog(
                     tipoResiduo = tipoResiduo,
                     puntos = puntos,
                     onAceptar = {
                         viewModel.reclamarResiduo(
+                            userId = userId,
                             idResiduo = idResiduo,
                             tipo = tipoResiduo,
                             puntos = puntos.toIntOrNull() ?: 0
@@ -121,7 +116,6 @@ class ScannerActivity : AppCompatActivity() {
                 showQrInvalidoDialog()
             }
         }
-
         // Resultado del POST
         viewModel.reclamoExitoso.observe(this) { ok ->
             Toast.makeText(
@@ -214,7 +208,6 @@ class ScannerActivity : AppCompatActivity() {
             dialog.dismiss()
             onReportar()
         }
-
         dialog.show()
     }
 

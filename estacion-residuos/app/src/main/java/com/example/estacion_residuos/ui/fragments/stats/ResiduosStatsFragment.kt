@@ -1,19 +1,13 @@
 package com.example.estacion_residuos.ui.fragments.stats
 
-import android.graphics.Color
 import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
-import androidx.core.content.ContextCompat
 import com.example.estacion_residuos.R
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import com.example.estacion_residuos.data.remote.model.residuoStat.ResiduoStat
 import com.example.estacion_residuos.ui.utils.ColorMapper
-import com.github.mikephil.charting.charts.PieChart
-import com.github.mikephil.charting.data.PieData
-import com.github.mikephil.charting.data.PieDataSet
-import com.github.mikephil.charting.data.PieEntry
 import com.github.mikephil.charting.charts.BarChart
 import com.github.mikephil.charting.components.XAxis
 import com.github.mikephil.charting.data.BarEntry
@@ -21,6 +15,7 @@ import com.github.mikephil.charting.data.BarData
 import com.github.mikephil.charting.data.BarDataSet
 import com.github.mikephil.charting.formatter.IndexAxisValueFormatter
 import androidx.navigation.fragment.findNavController
+import com.example.estacion_residuos.data.session.SessionManager
 
 class ResiduosStatsFragment : Fragment(R.layout.fragment_stat){
     private val viewModel: ResiduosStatsViewModel by viewModels()
