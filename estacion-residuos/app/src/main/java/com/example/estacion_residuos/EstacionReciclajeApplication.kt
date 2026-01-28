@@ -7,6 +7,7 @@ import com.example.estacion_residuos.repository.PreguntaRepository
 import com.example.estacion_residuos.repository.QuizRepository
 import com.example.estacion_residuos.repository.ReporteResiduoRepository
 import com.example.estacion_residuos.repository.ResiduoEscaneadoRepository
+import com.example.estacion_residuos.repository.ResiduoStatRepository
 import com.example.estacion_residuos.repository.ResiduosRepository
 import com.example.estacion_residuos.repository.UserDataRepository
 import com.example.estacion_residuos.repository.UsuarioRepository
@@ -23,6 +24,7 @@ class EstacionReciclajeApplication : Application() {
     val quizGameRepository by lazy { QuizRepository(database.juegoDao()) }
     val preguntaRepository by lazy { PreguntaRepository(database.preguntaDao()) }
     val reportesResiduosRepository by lazy { ReporteResiduoRepository(database.reporteResiduoDao()) }
+    val residuoStatRepository by lazy { ResiduoStatRepository(database.residuoEscaneadoDao()) }
 
 
     override fun onCreate() {

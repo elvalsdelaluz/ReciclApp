@@ -2,6 +2,7 @@ package com.example.estacion_residuos.data.local.dao
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
+import com.example.estacion_residuos.data.local.dto.EstadisticaResiduo
 import com.example.estacion_residuos.data.local.entities.ResiduoEscaneado
 import kotlinx.coroutines.flow.Flow
 
@@ -17,4 +18,14 @@ interface ResiduoEscaneadoDao {
 
     @Insert
     fun insert(residuo: ResiduoEscaneado): Long
+
+    @Query("""
+        SELECT tipo, COUNT(*) as total
+        FROM residuos_escaneados
+        WHERE user_id = :userId
+            AND fecha BETWEEN :fechaInicio AND :fechaFin
+        GROUP BY tipo
+        ORDER BY total DESC
+    """)
+    fun getEstadisticaPorPeriodo(userId: Int, fechaInicio: Long, fechaFin: Long): Flow<List<EstadisticaResiduo>>
 }
