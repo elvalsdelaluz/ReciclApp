@@ -19,4 +19,6 @@ class EstacionReciclajeApplication : Application() {
     val residuosRepository by lazy { ResiduosRepository() }
     val userDataRepository by lazy { UserDataRepository() }
     val residuoStatRepository by lazy { ResiduoStatRepository(database.residuoEscaneadoDao()) }
+
+    val puntosStatsRepository by lazy { ResiduoStatRepository(database.residuoEscaneadoDao()) }
 }
