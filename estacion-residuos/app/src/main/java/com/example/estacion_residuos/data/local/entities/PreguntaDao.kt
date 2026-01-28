@@ -21,4 +21,11 @@ interface PreguntaDao {
         LIMIT 1
     """)
     suspend fun obtenerPreguntaPorTipo(tipo: String): Pregunta
+
+    @Query("""
+        SELECT * FROM preguntas 
+        WHERE id = :id
+        LIMIT 1
+    """)
+    suspend fun getPreguntaById(id: Long): Pregunta
 }
