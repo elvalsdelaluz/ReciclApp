@@ -5,10 +5,12 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.estacion_residuos.data.exception.UserDataException
+import com.example.estacion_residuos.data.local.entities.Usuario
 import com.example.estacion_residuos.repository.UserDataRepository
+import com.example.estacion_residuos.repository.UsuarioRepository
 import kotlinx.coroutines.launch
 
-class UserDataViewModel : ViewModel() {
+class UserDataViewModel(private val usuarioRepository: UsuarioRepository) : ViewModel() {
     //Recupero los datos del usuario y guardo los datos en las SHARED PREFERENCE
     private val userDataRepository = UserDataRepository()
     private val _userDataState = MutableLiveData<UserDataState>()
@@ -41,4 +43,9 @@ class UserDataViewModel : ViewModel() {
         }
     }
 
+    fun saveUserInRoom(id: Int, username: String) {
+        viewModelScope.launch {
+            usuarioRepository.insertar(Usuario(id, username))
+        }
+    }
 }

@@ -1,7 +1,6 @@
 package com.example.estacion_residuos.data.local.dao
 
 import androidx.room.Dao
-import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
@@ -14,7 +13,7 @@ interface UsuarioDao {
     fun getUsuarioById(userId: Int): Usuario?
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    fun insertUser(Usuario: Usuario)
+    suspend fun insertUser(Usuario: Usuario)
 
     @Query("SELECT puntos FROM usuarios WHERE userId = :userId")
     fun getPuntosById(userId: Int): Int
@@ -24,4 +23,13 @@ interface UsuarioDao {
 
     @Insert
     fun insertAll(vararg usuarios: Usuario)
+    @Query("""
+        UPDATE usuarios 
+        SET puntos = puntos + :pointsToAdd 
+        WHERE userId = :userId
+    """)
+    suspend fun addPoints(
+        userId: Int,
+        pointsToAdd: Int
+    ): Int
 }
