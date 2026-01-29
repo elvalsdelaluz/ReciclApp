@@ -1,60 +1,68 @@
 package com.example.estacion_residuos.ui.fragments.benefit
-
+import android.app.AlertDialog
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
+import android.widget.TextView
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.example.estacion_residuos.EstacionReciclajeApplication
 import com.example.estacion_residuos.R
+import com.example.estacion_residuos.data.local.entities.Beneficio
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
+class BenefitFragment : Fragment(R.layout.fragment_benefit) {
 
-/**
- * A simple [Fragment] subclass.
- * Use the [ProfileFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
-class BenefitFragment : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
-        }
+    private val viewModel: BeneficioViewModel by viewModels{
+        BeneficioViewModelFactory((requireActivity().application as EstacionReciclajeApplication).beneficioRepository)
     }
 
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_benefit, container, false)
-    }
 
-    companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment ProfileFragment.
-         */
-        // TODO: Rename and change types and number of parameters
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            BenefitFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
-                }
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        val recycler = view.findViewById<RecyclerView>(R.id.recyclerBeneficios)
+
+        recycler.layoutManager = GridLayoutManager(context, 2)
+
+        viewModel.listaBeneficios.observe(viewLifecycleOwner){
+            beneficios ->
+            val adapter = BeneficiosAdapter(beneficios){
+                    beneficio -> mostrarPopupConfirmacion(beneficio)
             }
+            recycler.adapter = adapter
+        }
+
+    }
+
+    private fun mostrarPopupConfirmacion(beneficio: Beneficio) {
+        val builder = AlertDialog.Builder(requireContext())
+        val inflater = layoutInflater
+        val dialogView = inflater.inflate(R.layout.dialog_confirmacion_beneficio, null)
+
+        builder.setView(dialogView)
+        val dialog = builder.create()
+
+        // Configurar los textos del diálogo dinámicamente
+        dialogView.findViewById<TextView>(R.id.txtDialogMensaje).text =
+            "Vas a canjear '${beneficio.titulo}' por ${beneficio.puntosNecesarios}."
+
+        dialogView.findViewById<Button>(R.id.btnCancelar).setOnClickListener {
+            dialog.dismiss()
+        }
+
+        dialogView.findViewById<Button>(R.id.btnConfirmar).setOnClickListener {
+            // Aquí iría la lógica para descontar puntos en el servidor
+            dialog.dismiss()
+        }
+
+        // Hacer el fondo del diálogo transparente para respetar las esquinas redondeadas del card
+        dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        dialog.show()
     }
 }
