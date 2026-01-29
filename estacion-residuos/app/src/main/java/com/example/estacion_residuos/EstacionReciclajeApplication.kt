@@ -3,6 +3,7 @@ package com.example.estacion_residuos
 import android.app.Application
 import com.example.estacion_residuos.data.local.db.DatabaseProvider
 import com.example.estacion_residuos.data.remote.model.residuos.ResiduosApi
+import com.example.estacion_residuos.repository.BeneficioRepository
 import com.example.estacion_residuos.repository.CanjeRepository
 import com.example.estacion_residuos.repository.ResiduoEscaneadoRepository
 import com.example.estacion_residuos.repository.ResiduoStatRepository
@@ -21,4 +22,6 @@ class EstacionReciclajeApplication : Application() {
     val residuoStatRepository by lazy { ResiduoStatRepository(database.residuoEscaneadoDao()) }
 
     val puntosStatsRepository by lazy { ResiduoStatRepository(database.residuoEscaneadoDao()) }
+
+    val beneficioRepository by lazy { BeneficioRepository(database.beneficioDao()) }
 }
