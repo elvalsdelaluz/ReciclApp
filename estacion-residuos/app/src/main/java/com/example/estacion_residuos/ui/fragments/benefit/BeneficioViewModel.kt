@@ -6,28 +6,18 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.asLiveData
+import androidx.lifecycle.viewModelScope
 import com.example.estacion_residuos.data.local.entities.Beneficio
+import kotlinx.coroutines.launch
 
 class BeneficioViewModel(private val repository: BeneficioRepository): ViewModel(){
-    val listaBeneficios = MutableLiveData<List<Beneficio>>()
+    val listaBeneficios: LiveData<List<Beneficio>> = repository.getBeneficiosDisponibles().asLiveData()
 
-    init {
-        cargarBeneficios()
-    }
-
-    private fun cargarBeneficios(){
-        val mockData = listOf(
-            Beneficio(
-                1,
-                "Café con leche",
-                "30% descuento",
-                50
-            ),
-            Beneficio(2, "Cuaderno", "", 100),
-            Beneficio(3, "Muffin chocolate", "15% descuento", 40),
-            Beneficio(4, "Té verde", "2x1", 30)
-        )
-        listaBeneficios.value = mockData
+    fun realizarCanje(beneficio: Beneficio){
+        viewModelScope.launch {
+            //Lógica para cuando el usuario confirme
+        }
     }
 }
 
