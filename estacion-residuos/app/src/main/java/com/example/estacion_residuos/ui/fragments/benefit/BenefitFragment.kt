@@ -27,16 +27,26 @@ class BenefitFragment : Fragment(R.layout.fragment_benefit) {
         super.onViewCreated(view, savedInstanceState)
 
         val recycler = view.findViewById<RecyclerView>(R.id.recyclerBeneficios)
+        val listaVaciaView = view.findViewById<View>(R.id.listaVaciaBeneficios)
+        listaVaciaView.findViewById<TextView>(R.id.emptyStateTitle).text = "No hay beneficios disponibles en este momento"
 
         recycler.layoutManager = GridLayoutManager(context, 2)
 
         viewModel.listaBeneficios.observe(viewLifecycleOwner){
             beneficios ->
-            val adapter = BeneficiosAdapter(beneficios){
-                    beneficio -> mostrarPopupConfirmacion(beneficio)
+            if (beneficios.isNullOrEmpty()){
+                recycler.visibility = View.GONE
+                listaVaciaView.visibility = View.VISIBLE
+            } else {
+                val adapter = BeneficiosAdapter(beneficios){
+                        beneficio -> mostrarPopupConfirmacion(beneficio)
+                }
+                recycler.adapter = adapter
+                recycler.visibility = View.VISIBLE
+                listaVaciaView.visibility = View.GONE
             }
-            recycler.adapter = adapter
         }
+
 
     }
 
