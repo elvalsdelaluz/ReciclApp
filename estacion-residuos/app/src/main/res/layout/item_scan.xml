@@ -3,18 +3,17 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="72dp"
-    android:padding="12dp">
+    android:layout_height="wrap_content"
+    android:paddingVertical="16dp"
+    android:paddingHorizontal="12dp">
 
-    <!-- ICONO DEL RESIDUO -->
+    <!-- ICONO -->
     <ImageView
         android:id="@+id/imgTipo"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:contentDescription="Residuo"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"/>
+        app:layout_constraintTop_toTopOf="parent"/>
 
     <!-- FECHA -->
     <TextView
@@ -22,32 +21,90 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textSize="12sp"
-        android:textColor="#777777"
+        android:textColor="#8A8A8A"
         android:layout_marginStart="12dp"
         app:layout_constraintStart_toEndOf="@id/imgTipo"
         app:layout_constraintTop_toTopOf="@id/imgTipo"/>
 
-    <!-- TIPO DE RESIDUO -->
+    <!-- TIPO -->
     <TextView
         android:id="@+id/tvTipo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="PLÁSTICO"
         android:textStyle="bold"
-        android:textSize="14sp"
+        android:textSize="16sp"
+        android:layout_marginTop="4dp"
         app:layout_constraintStart_toStartOf="@id/tvFecha"
         app:layout_constraintTop_toBottomOf="@id/tvFecha"/>
 
-    <!-- PUNTOS -->
+    <!-- PUNTOS (1+) -->
+
+    <!-- RESULTADO -->
+
     <TextView
         android:id="@+id/tvPuntos"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginStart="112dp"
+        android:layout_marginTop="12dp"
         android:text="1+"
-        android:textStyle="bold"
+        android:textColor="#6B6B6B"
         android:textSize="14sp"
+        app:layout_constraintStart_toStartOf="@id/tvTipo"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardResultado"
+        android:layout_width="72dp"
+        android:layout_height="40dp"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="0dp"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"/>
+        app:layout_constraintTop_toTopOf="@id/imgTipo">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <!-- PLAY -->
+
+            <!-- +3 -->
+            <TextView
+                android:id="@+id/btnPlay"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/gray_400"
+                android:gravity="center"
+                android:text="Play"
+                android:textColor="@android:color/white"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tvResultadoGanado"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:text="+3"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:textColor="@android:color/white"
+                android:background="@color/basura_verde"
+                android:visibility="gone"/>
+
+            <!-- X -->
+            <TextView
+                android:id="@+id/tvResultadoPerdido"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:text="✕"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@android:color/white"
+                android:background="@color/red"
+                android:visibility="gone"/>
+        </FrameLayout>
+
+    </com.google.android.material.card.MaterialCardView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -18,9 +18,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.IOException
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertNull
-import java.util.Date
 
 
 @RunWith(AndroidJUnit4::class)
