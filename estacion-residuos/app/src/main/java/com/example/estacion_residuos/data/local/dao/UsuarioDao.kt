@@ -17,11 +17,14 @@ interface UsuarioDao {
     fun insertUser(Usuario: Usuario)
 
     @Query("SELECT puntos FROM usuarios WHERE userId = :userId")
-    fun getPuntosById(userId: Int): Int
+    suspend fun getPuntosById(userId: Int): Int
 
     @Query("SELECT username FROM usuarios WHERE userId = :userId")
     fun getUsernameById(userId: Int): String?
 
     @Insert
     fun insertAll(vararg usuarios: Usuario)
+
+    @Query("UPDATE usuarios SET puntos = puntos - :puntos WHERE userId = :userId")
+    suspend fun descontarPuntos(userId: Int, puntos: Int)
 }

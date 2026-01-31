@@ -17,8 +17,8 @@ import com.example.estacion_residuos.ui.utils.DatabaseSeed
 
 class EstacionReciclajeApplication : Application() {
     val database by lazy { DatabaseProvider.getDatabase(this) }
-    val canjeRepository by lazy { CanjeRepository(database.canjeDao()) }
     val usuarioRepository by lazy { UsuarioRepository(database.usuarioDao()) }
+    val canjeRepository by lazy { CanjeRepository(database.canjeDao(),database.usuarioDao()) }
     val escaneosRepository by lazy { ResiduoEscaneadoRepository(database.residuoEscaneadoDao()) }
 
     val residuosRepository by lazy { ResiduosRepository() }
