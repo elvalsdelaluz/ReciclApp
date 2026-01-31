@@ -12,8 +12,11 @@
     <color name="black">#000000</color>
     <color name="red">#C00F0C</color>
     <color name="gray">#D9D9D9</color>
+    <color name="blue">#0b5394</color>
+    <color name="yellow">#bf9000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="purple_500">#7C4DFF</color>
+    <color name="green">#38761d</color>
     <color name="gray_400">#9E9E9E</color>
     <color name="button_text_more_option">#2C2C2C</color>
     <!--
