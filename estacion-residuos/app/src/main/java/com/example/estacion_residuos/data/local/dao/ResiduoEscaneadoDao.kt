@@ -5,7 +5,6 @@ import androidx.room.Query
 import com.example.estacion_residuos.data.local.dto.EstadisticaPuntosPorOrigen
 import com.example.estacion_residuos.data.local.dto.EstadisticaResiduo
 import com.example.estacion_residuos.data.local.entities.ResiduoEscaneado
-import com.example.estacion_residuos.repository.PuntosStatsRepository
 import kotlinx.coroutines.flow.Flow
 
 @Dao
