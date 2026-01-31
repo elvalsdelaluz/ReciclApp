@@ -7,7 +7,11 @@
     <fragment
         android:id="@+id/benefitFragment"
         android:name="com.example.estacion_residuos.ui.fragments.benefit.BenefitFragment"
-        android:label="BenefitFragment" />
+        android:label="BenefitFragment">
+        <action
+            android:id="@+id/action_benefitFragment_to_canjesPuntosFragment"
+            app:destination="@id/canjesPuntosFragment" />
+    </fragment>
 
     <fragment
         android:id="@+id/homeFragment"
@@ -41,4 +45,9 @@
         android:id="@+id/residuosStatsFragment"
         android:name="com.example.estacion_residuos.ui.fragments.stats.ResiduosStatsFragment"
         android:label="ResiduosStatsFragment" />
+
+    <fragment
+        android:id="@+id/canjesPuntosFragment"
+        android:name="com.example.estacion_residuos.ui.fragments.canjes.CanjesPuntosFragment"
+        android:label="CanjesPuntosFragment"/>
 </navigation>

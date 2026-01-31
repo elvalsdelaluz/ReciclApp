@@ -9,7 +9,6 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.annotation.RequiresApi
-import androidx.core.content.ContextCompat
 import com.example.estacion_residuos.R
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -30,11 +29,18 @@ import com.example.estacion_residuos.EstacionReciclajeApplication
 import com.example.estacion_residuos.data.local.dto.EstadisticaResiduo
 import com.example.estacion_residuos.data.session.SessionManager
 import com.github.mikephil.charting.formatter.PercentFormatter
+import com.google.android.material.chip.Chip
+import com.google.android.material.chip.ChipGroup
 import java.time.LocalDate
 import java.time.Month
 import java.time.format.TextStyle
 import java.util.Locale
 
+
+enum class TipoStats {
+    PUNTOS,
+    TIPOS_MATERIAL
+}
 class ResiduosStatsFragment : Fragment(R.layout.fragment_stat) {
     private val viewModel: ResiduosStatsViewModel by viewModels {
         val userId = SessionManager.getUserId(requireContext()) ?: 0
@@ -43,6 +49,7 @@ class ResiduosStatsFragment : Fragment(R.layout.fragment_stat) {
 
     private var selectedYear: Int = 0
     private var selectedMonth: Int = 0
+    private var tipoStatsSeleccionado = TipoStats.TIPOS_MATERIAL
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -50,6 +57,19 @@ class ResiduosStatsFragment : Fragment(R.layout.fragment_stat) {
         val ivBack = view.findViewById<ImageView>(R.id.ivBack)
         val pieChart = view.findViewById<PieChart>(R.id.pieChart)
         val tvPeriodo = view.findViewById<TextView>(R.id.tvPeriodo)
+
+        //Selector de chipGroup de puntos/tipos de residuos
+        val layoutIncluide = view.findViewById<View>(R.id.filtroInformacionAMostrar)
+        val chipGroup = view.findViewById<ChipGroup>(R.id.chipGroupTipoDeEstadisticas)
+        chipGroup.setOnCheckedStateChangeListener{group, checkedIds ->
+            tipoStatsSeleccionado = when(checkedIds.first()){
+                R.id.chipTipoMaterial -> TipoStats.TIPOS_MATERIAL
+                R.id.chipPuntosStats -> TipoStats.PUNTOS
+                else -> TipoStats.TIPOS_MATERIAL
+            }
+            refrescarDatos()
+        }
+        chipGroup.check(R.id.chipTipoMaterial)
 
         val hoy = LocalDate.now()
         selectedYear = hoy.year
@@ -80,7 +100,6 @@ class ResiduosStatsFragment : Fragment(R.layout.fragment_stat) {
         )
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
     private fun actualizarTextoPeriodo(
         tvPeriodo: TextView,
         year: Int,
@@ -115,6 +134,25 @@ class ResiduosStatsFragment : Fragment(R.layout.fragment_stat) {
         )?.visibility = View.GONE
 
         dialog.show()
+    }
+
+    private fun refrescarDatos(){
+        when (tipoStatsSeleccionado) {
+            TipoStats.PUNTOS -> {
+                viewModel.cargarPuntosStat(
+                    year = selectedYear,
+                    month = selectedMonth
+                )
+                viewModel.cargarPuntosPersonalStat()
+            }
+            TipoStats.TIPOS_MATERIAL -> {
+                viewModel.cargarTiposResiduosPersonalStat()
+                viewModel.cargarEstadisticasMensual(
+                    selectedYear,
+                    selectedMonth
+                )
+            }
+        }
     }
 
     private fun actualizarGraficoBarras(stats: List<ResiduoStat>, chart: BarChart) {

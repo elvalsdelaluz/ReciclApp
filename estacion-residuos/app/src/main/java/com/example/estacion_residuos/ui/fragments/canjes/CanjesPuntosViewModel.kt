@@ -14,17 +14,17 @@ import com.example.estacion_residuos.ui.utils.Periodo
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flatMapLatest
 
-class CanjesPuntosViewModel (private val repository: CanjeRepository) : ViewModel() {
+class CanjesPuntosViewModel (private val userId: Int, private val repository: CanjeRepository) : ViewModel() {
 
     private val dTHelper = DateTimeHelper()
     private val filtroPeriodo = MutableStateFlow<Periodo>(Periodo.HISTORICO)
     //val canjes: LiveData<List<CanjeConBeneficio>> = repository.getCanjesHistorico(1).asLiveData()
     val canjes: LiveData<List<CanjeConBeneficio>> = filtroPeriodo.flatMapLatest { periodo ->
         when (periodo){
-            Periodo.HOY -> repository.getCanjesPorPeriodo(1, dTHelper.inicioHoy(), dTHelper.ahora())
-            Periodo.SEMANA -> repository.getCanjesPorPeriodo(1, dTHelper.inicioSemana(), dTHelper.ahora())
-            Periodo.MES -> repository.getCanjesPorPeriodo(1, dTHelper.inicioMes(), dTHelper.ahora())
-            Periodo.HISTORICO -> repository.getCanjesHistorico(1)
+            Periodo.HOY -> repository.getCanjesPorPeriodo(userId, dTHelper.inicioHoy(), dTHelper.ahora())
+            Periodo.SEMANA -> repository.getCanjesPorPeriodo(userId, dTHelper.inicioSemana(), dTHelper.ahora())
+            Periodo.MES -> repository.getCanjesPorPeriodo(userId, dTHelper.inicioMes(), dTHelper.ahora())
+            Periodo.HISTORICO -> repository.getCanjesHistorico(userId)
         }
     }.asLiveData()
 
@@ -36,11 +36,11 @@ class CanjesPuntosViewModel (private val repository: CanjeRepository) : ViewMode
 
 }
 
-class CanjesPuntosViewModelFactory(private val repository: CanjeRepository) : ViewModelProvider.Factory{
+class CanjesPuntosViewModelFactory(private val userId:Int, private val repository: CanjeRepository) : ViewModelProvider.Factory{
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         if (modelClass.isAssignableFrom(CanjesPuntosViewModel::class.java)) {
             @Suppress("UNCHECKED_CAST")
-            return CanjesPuntosViewModel(repository) as T
+            return CanjesPuntosViewModel(userId, repository) as T
         }
         throw IllegalArgumentException("Unknown viewmodel class")
     }

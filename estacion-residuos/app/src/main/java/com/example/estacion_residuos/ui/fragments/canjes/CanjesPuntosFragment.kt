@@ -9,13 +9,15 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import com.example.estacion_residuos.EstacionReciclajeApplication
 import com.example.estacion_residuos.R
+import com.example.estacion_residuos.data.session.SessionManager
 import com.example.estacion_residuos.ui.utils.Periodo
 import com.example.estacion_residuos.ui.utils.formatDate
 import com.example.estacion_residuos.ui.utils.showGreenOkayDialog
 
 class CanjesPuntosFragment: Fragment(R.layout.fragment_canjes) {
     private val viewModel: CanjesPuntosViewModel by viewModels {
-        CanjesPuntosViewModelFactory((requireActivity().application as EstacionReciclajeApplication).canjeRepository)
+        val userId = SessionManager.getUserId(requireContext()) ?: 0
+        CanjesPuntosViewModelFactory(userId, (requireActivity().application as EstacionReciclajeApplication).canjeRepository)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {

@@ -20,7 +20,7 @@ interface UsuarioDao {
     suspend fun insertIfNotExists(usuario: Usuario)
 
     @Query("SELECT puntos FROM usuarios WHERE userId = :userId")
-    fun getPuntosById(userId: Int): Int
+    suspend fun getPuntosById(userId: Int): Int
 
     @Query("SELECT username FROM usuarios WHERE userId = :userId")
     fun getUsernameById(userId: Int): String?
@@ -37,4 +37,7 @@ interface UsuarioDao {
         WHERE userId = :userId
     """)
     suspend fun addPoints(userId: Int, pointsToAdd: Int): Int
+
+    @Query("UPDATE usuarios SET puntos = puntos - :puntos WHERE userId = :userId")
+    suspend fun descontarPuntos(userId: Int, puntos: Int)
 }

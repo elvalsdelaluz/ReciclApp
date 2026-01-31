@@ -20,7 +20,7 @@ class UsuarioRepository (
         usuarioDao.insertIfNotExists(Usuario(userId = userId,username = username))
     }
 
-    fun getPuntosById(userId: Int): Int{
+    suspend fun getPuntosById(userId: Int): Int{
         return usuarioDao.getPuntosById(userId)
     }
 
