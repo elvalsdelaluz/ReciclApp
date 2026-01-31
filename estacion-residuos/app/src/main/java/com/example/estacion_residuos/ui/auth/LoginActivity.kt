@@ -1,141 +1,108 @@
 package com.example.estacion_residuos.ui.auth
 
 import android.os.Bundle
-import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.lifecycle.ViewModelProvider
 import com.example.estacion_residuos.R
 import android.content.Intent
 import android.text.InputType
 import android.view.View
-import android.widget.ImageView
 import android.widget.TextView
+import androidx.activity.viewModels
 import com.example.estacion_residuos.MainActivity
 import com.example.estacion_residuos.data.session.SessionManager
 import com.example.estacion_residuos.ui.signup.SignupActivity
 import androidx.core.widget.doAfterTextChanged
-
+import com.example.estacion_residuos.EstacionReciclajeApplication
+import com.example.estacion_residuos.databinding.ActivityLoginBinding
+import com.example.estacion_residuos.repository.AuthRepository
+import com.example.estacion_residuos.ui.signup.UserDataViewModelFactory
 
 class LoginActivity : AppCompatActivity() {
-    //Variable para mantener los datos de UI
-    private lateinit var authViewModel: AuthViewModel
-    private lateinit var userViewModel: UserDataViewModel
-    //Variables de mi UI
-    private lateinit var username: EditText
-    private lateinit var password: EditText
-    private lateinit var btnLogin: Button
-    private lateinit var linkRegister: TextView
-    //Variables de la UI para ocultar/mostrar la contraseña
-    private lateinit var ivTogglePassword: ImageView
-    private var isPasswordVisible = false
-    //Variables para hacer las validaciones
-    private lateinit var tvUsernameError: TextView
-    private lateinit var tvPasswordError: TextView
-    private lateinit var tvLoginError: TextView
 
+    private lateinit var binding: ActivityLoginBinding
+
+    private val authViewModel: AuthViewModel by viewModels {
+        AuthViewModelFactory(AuthRepository())
+    }
+
+    private val userViewModel: UserDataViewModel by viewModels {
+        val app = application as EstacionReciclajeApplication
+        UserDataViewModelFactory(app.usuarioRepository, app.userDataRepository)
+    }
+
+    private var isPasswordVisible = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_login)
-        initComponents()
-        initViewModel()
+        binding = ActivityLoginBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
         initListeners()
         observeAuthViewModel()
         observeUserViewModel()
     }
 
-
-    private fun initComponents() {
-        username = findViewById<EditText>(R.id.etUsername)
-        password = findViewById<EditText>(R.id.etPassword)
-        btnLogin = findViewById<Button>(R.id.btnLogin)
-        linkRegister = findViewById<TextView>(R.id.linksignup)
-        ivTogglePassword = findViewById(R.id.ivTogglePassword)
-        tvUsernameError = findViewById(R.id.tvUsernameError)
-        tvPasswordError = findViewById(R.id.tvPasswordError)
-        tvLoginError = findViewById(R.id.tvLoginError)
-
-    }
-
-    private fun initViewModel() {
-        authViewModel = ViewModelProvider(this)[AuthViewModel::class.java]
-        userViewModel = ViewModelProvider(this)[UserDataViewModel::class.java]
-
-    }
-
     private fun initListeners() {
-        username.doAfterTextChanged {
-            clearInputError(username,tvUsernameError)
-            hideError(tvLoginError)
+        binding.etUsername.doAfterTextChanged {
+            clearInputError(binding.etUsername, binding.tvUsernameError)
+            hideError(binding.tvLoginError)
         }
 
-        password.doAfterTextChanged {
-            clearInputError(password,tvPasswordError)
-            hideError(tvLoginError)
+        binding.etPassword.doAfterTextChanged {
+            clearInputError(binding.etPassword, binding.tvPasswordError)
+            hideError(binding.tvLoginError)
         }
 
-        btnLogin.setOnClickListener {
+        binding.btnLogin.setOnClickListener {
             clearFieldErrors()
-
             if (isFormValid()) {
                 authViewModel.login(
-                    username.text.toString(),
-                    password.text.toString()
+                    binding.etUsername.text.toString(),
+                    binding.etPassword.text.toString()
                 )
             }
         }
 
-        linkRegister.setOnClickListener {
+        binding.linksignup.setOnClickListener {
             startActivity(Intent(this, SignupActivity::class.java))
         }
 
-        ivTogglePassword.setOnClickListener {
+        binding.ivTogglePassword.setOnClickListener {
             isPasswordVisible = !isPasswordVisible
-
             if (isPasswordVisible) {
-                password.inputType =
+                binding.etPassword.inputType =
                     InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
-                ivTogglePassword.setImageResource(R.drawable.ic_eye_open)
+                binding.ivTogglePassword.setImageResource(R.drawable.ic_eye_open)
             } else {
-                password.inputType =
+                binding.etPassword.inputType =
                     InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
-                ivTogglePassword.setImageResource(R.drawable.ic_eye_closed)
+                binding.ivTogglePassword.setImageResource(R.drawable.ic_eye_closed)
             }
-
-            password.setSelection(password.text.length)
+            binding.etPassword.setSelection(binding.etPassword.text.length)
         }
     }
+
     private fun isFormValid(): Boolean {
         var isValid = true
-
-        if (username.text.isBlank()) {
-            showInputError(
-                username,
-                tvUsernameError,
-                "El usuario no puede estar vacío"
-            )
+        if (binding.etUsername.text.isBlank()) {
+            showInputError(binding.etUsername, binding.tvUsernameError, "El usuario no puede estar vacío")
             isValid = false
         }
-
-        if (password.text.isBlank()) {
-            showInputError(
-                password,
-                tvPasswordError,
-                "La contraseña no puede estar vacía"
-            )
+        if (binding.etPassword.text.isBlank()) {
+            showInputError(binding.etPassword, binding.tvPasswordError, "La contraseña no puede estar vacía")
             isValid = false
         }
         return isValid
     }
-    private fun observeAuthViewModel() {
+private fun observeAuthViewModel() {
         //Este lo uso para el login y registro de usuario
         authViewModel.loginState.observe(this) { state ->
             when (state) {
                 is LoginState.Loading -> showLoginLoading()
                 is LoginState.Success -> handleLoginSuccess(state)
-                is LoginState.Error -> showLoginFieldError(tvLoginError, state.message)
+                is LoginState.Error -> showLoginFieldError(binding.tvLoginError, state.message)
             }
         }
     }
@@ -155,10 +122,13 @@ class LoginActivity : AppCompatActivity() {
     private fun hideError(errorView: TextView) {
         errorView.visibility = View.GONE
     }
+
     private fun clearFieldErrors() {
-        hideError(tvUsernameError)
-        hideError(tvPasswordError)
+        hideError(binding.tvUsernameError)
+        hideError(binding.tvPasswordError)
+        hideError(binding.tvLoginError) // si querés limpiar también el error general
     }
+
     private fun showInputError(
         editText: EditText,
         errorView: TextView,

@@ -2,35 +2,36 @@ package com.example.estacion_residuos.repository
 
 import com.example.estacion_residuos.data.local.dao.UsuarioDao
 import com.example.estacion_residuos.data.local.entities.Usuario
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.withContext
 
-    class UsuarioRepository (
+class UsuarioRepository (
         private val usuarioDao: UsuarioDao,
     ) {
 
-        suspend fun getUsuarioById(userId: Int): Usuario?{
+    suspend fun getUsuarioById(userId: Int): Usuario?{
             return usuarioDao.getUsuarioById(userId)
-        }
+    }
 
-        suspend fun insertar(usuario: Usuario){
-                usuarioDao.insertUser(usuario)
-        }
+    suspend fun insertar(usuario: Usuario){
+            usuarioDao.insertUser(usuario)
+    }
+    suspend fun insertToRoom(userId: Int, username: String) {
+        // 1. Inserta si no existe
+        usuarioDao.insertIfNotExists(Usuario(userId = userId,username = username))
+    }
 
-        suspend fun getPuntosById(userId: Int): Int{
-            return usuarioDao.getPuntosById(userId)
-        }
+    fun getPuntosById(userId: Int): Int{
+        return usuarioDao.getPuntosById(userId)
+    }
 
-        suspend fun getUsername(userId: Int): String?{
-            return usuarioDao.getUsernameById(userId)
-        }
+     fun getUsername(userId: Int): String?{
+        return usuarioDao.getUsernameById(userId)
+    }
 
-        fun observeUsuario(userId: Int): Flow<Usuario?> =
-            usuarioDao.observeUsuario(userId)
+    fun observeUsuario(userId: Int): Flow<Usuario?> =
+        usuarioDao.observeUsuario(userId)
 
-        suspend fun addPoints(userId: Int, pointsToAdd: Int) {
-                usuarioDao.addPoints(userId, pointsToAdd) > 0
-        }
+    suspend fun addPoints(userId: Int, pointsToAdd: Int): Boolean {
+        return usuarioDao.addPoints(userId, pointsToAdd) > 0
+    }
 }

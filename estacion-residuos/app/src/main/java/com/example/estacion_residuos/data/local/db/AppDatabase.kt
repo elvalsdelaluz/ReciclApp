@@ -29,7 +29,7 @@ import com.example.estacion_residuos.data.local.entities.Usuario
         Pregunta::class,
         Juego::class
    ],
-    version = 2, exportSchema = false)
+    version = 3, exportSchema = false)
 @TypeConverters(Converters::class)
 abstract class AppDatabase  : RoomDatabase() {
     abstract fun usuarioDao(): UsuarioDao

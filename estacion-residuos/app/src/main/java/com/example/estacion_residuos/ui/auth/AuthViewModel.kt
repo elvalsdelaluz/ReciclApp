@@ -1,5 +1,6 @@
 package com.example.estacion_residuos.ui.auth
 
+import android.content.Context
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -7,22 +8,25 @@ import com.example.estacion_residuos.repository.AuthRepository
 import kotlinx.coroutines.launch
 import androidx.lifecycle.viewModelScope
 import com.example.estacion_residuos.data.exception.AuthException
-class AuthViewModel : ViewModel() {
-    private val authRepository = AuthRepository()
+import com.example.estacion_residuos.data.session.SessionManager
+
+class AuthViewModel(
+    private val authRepository: AuthRepository = AuthRepository()
+) : ViewModel() {
+
     private val _loginState = MutableLiveData<LoginState>()
     val loginState: LiveData<LoginState> = _loginState
 
+    private val _sessionState = MutableLiveData<SessionState>()
+    val sessionState: LiveData<SessionState> = _sessionState
 
     fun login(username: String, password: String) {
-
         viewModelScope.launch {
             _loginState.value = LoginState.Loading
             try {
                 val tokens = authRepository.login(username, password)
-                _loginState.value = LoginState.Success(
-                    tokens.access,
-                    tokens.refresh
-                )
+                _loginState.value = LoginState.Success(tokens.access, tokens.refresh)
+                _sessionState.value = SessionState.LoggedIn
             } catch (e: AuthException) {
                 _loginState.value = when (e) {
                     AuthException.InvalidCredentials ->
@@ -36,6 +40,12 @@ class AuthViewModel : ViewModel() {
         }
     }
 
-
-
+    fun logout(context: Context) {
+        SessionManager.clearSession(context)
+        _sessionState.value = SessionState.LoggedOut
+    }
+}
+sealed class SessionState {
+    object LoggedOut : SessionState()
+    object LoggedIn : SessionState()
 }
