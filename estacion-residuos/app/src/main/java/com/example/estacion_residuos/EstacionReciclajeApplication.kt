@@ -2,6 +2,7 @@ package com.example.estacion_residuos
 
 import android.app.Application
 import com.example.estacion_residuos.data.local.db.DatabaseProvider
+import com.example.estacion_residuos.data.local.db.seed.DatabaseSeed
 import com.example.estacion_residuos.repository.CanjeRepository
 import com.example.estacion_residuos.repository.PreguntaRepository
 import com.example.estacion_residuos.repository.QuizRepository
@@ -11,7 +12,6 @@ import com.example.estacion_residuos.repository.ResiduoStatRepository
 import com.example.estacion_residuos.repository.ResiduosRepository
 import com.example.estacion_residuos.repository.UserDataRepository
 import com.example.estacion_residuos.repository.UsuarioRepository
-import com.example.estacion_residuos.ui.utils.DatabaseSeed
 
 class EstacionReciclajeApplication : Application() {
     val database by lazy { DatabaseProvider.getDatabase(this) }

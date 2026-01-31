@@ -7,7 +7,7 @@ class PreguntaRepository(
     private val preguntaDao: PreguntaDao
 ) {
 
-    suspend fun obtenerPregunta(tipoResiduo: String): Pregunta? {
+    suspend fun obtenerPregunta(tipoResiduo: String): Pregunta {
         return preguntaDao.obtenerPreguntaPorTipo(tipoResiduo)
     }
 

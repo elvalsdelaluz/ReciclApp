@@ -48,7 +48,7 @@ object SessionManager {
         prefs(context).getString(KEY_USERNAME, null)
 
     fun isLoggedIn(context: Context): Boolean =
-        getTokenAccess(context) != null
+        getTokenAccess(context) != null && getUserId(context) != -1
 
     fun clearSession(context: Context) {
         prefs(context).edit { clear() }

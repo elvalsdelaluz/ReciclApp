@@ -1,10 +1,9 @@
-package com.example.estacion_residuos.ui.utils
+package com.example.estacion_residuos.data.local.db.seed
 
 import com.example.estacion_residuos.data.local.entities.Pregunta
 import com.example.estacion_residuos.data.models.TipoResiduo
 
 object PreguntasSeed {
-
     fun getPreguntas(): List<Pregunta> = listOf(
 
         // PLÁSTICO

@@ -10,7 +10,10 @@ import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.ViewModelProvider
 import com.example.estacion_residuos.MainActivity
 import com.example.estacion_residuos.R
+import com.example.estacion_residuos.data.local.db.DatabaseProvider
 import com.example.estacion_residuos.data.session.SessionManager
+import com.example.estacion_residuos.repository.UserDataRepository
+import com.example.estacion_residuos.repository.UsuarioRepository
 import com.example.estacion_residuos.ui.auth.UserDataState
 import com.example.estacion_residuos.ui.auth.UserDataViewModel
 
@@ -54,8 +57,22 @@ class SignupActivity : AppCompatActivity() {
     }
 
     private fun initViewModel() {
+
         signupViewModel = ViewModelProvider(this)[SignupViewModel::class.java]
-        userViewModel = ViewModelProvider(this)[UserDataViewModel::class.java]
+
+        val database = DatabaseProvider.getDatabase(applicationContext)
+
+        val usuarioRepository = UsuarioRepository(usuarioDao = database.usuarioDao())
+
+        val userDataRepository = UserDataRepository()
+
+        val factory = UserDataViewModelFactory(
+            usuarioRepository,
+            userDataRepository
+        )
+
+        userViewModel =
+            ViewModelProvider(this, factory)[UserDataViewModel::class.java]
     }
 
     private fun initListeners() {
