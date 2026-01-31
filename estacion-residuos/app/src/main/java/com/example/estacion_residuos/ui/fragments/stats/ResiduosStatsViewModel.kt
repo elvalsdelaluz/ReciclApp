@@ -8,6 +8,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.estacion_residuos.data.local.dto.EstadisticaResiduo
 import com.example.estacion_residuos.data.remote.model.residuoStat.ResiduoStat
 import com.example.estacion_residuos.repository.ResiduoStatRepository
+import com.example.estacion_residuos.ui.utils.DateTimeHelper
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.ZoneId
@@ -21,22 +22,6 @@ class ResiduosStatsViewModel (private val userId: Int, private val repository: R
     private val _estadisticasMensuales = MutableLiveData<List<EstadisticaResiduo>>()
     val estadisticasMensuales: LiveData<List<EstadisticaResiduo>> = _estadisticasMensuales
 
-
-    fun cargarPuntosStat(year: Int, month: Int){
-        viewModelScope.launch {
-            try {
-                _totalesTipoResiduo.value = emptyList()
-            } catch (e: Exception){
-                _error.value = e.message
-            }
-        }
-    }
-
-    fun cargarPuntosPersonalStat(){
-        viewModelScope.launch {
-            _estadisticasMensuales.value = emptyList()
-        }
-    }
 
     fun cargarTiposResiduosPersonalStat(){
         viewModelScope.launch {
@@ -54,31 +39,12 @@ class ResiduosStatsViewModel (private val userId: Int, private val repository: R
     ) {
         viewModelScope.launch {
             try {
-                val (inicio, fin) = calcularRangoMes(year, month)
+                val (inicio, fin) = DateTimeHelper.calcularRangoMes(year, month)
                 repository.obtenerEstadisticaResiduosMensuales(userId, inicio, fin).collect { estadisticas -> _estadisticasMensuales.value = estadisticas }
             } catch (e: Exception) {
                 _error.value = e.message
             }
         }
-    }
-
-    /* -------- UTILS -------- */
-
-    private fun calcularRangoMes(year: Int, month: Int): Pair<Long, Long> {
-        val zone = ZoneId.systemDefault()
-
-        val inicio = LocalDate.of(year, month, 1)
-            .atStartOfDay(zone)
-            .toInstant()
-            .toEpochMilli()
-
-        val fin = LocalDate.of(year, month, 1)
-            .plusMonths(1)
-            .atStartOfDay(zone)
-            .toInstant()
-            .toEpochMilli() - 1
-
-        return inicio to fin
     }
 }
 

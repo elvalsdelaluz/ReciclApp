@@ -6,6 +6,7 @@ import com.example.estacion_residuos.data.local.db.seed.DatabaseSeed
 import com.example.estacion_residuos.repository.BeneficioRepository
 import com.example.estacion_residuos.repository.CanjeRepository
 import com.example.estacion_residuos.repository.PreguntaRepository
+import com.example.estacion_residuos.repository.PuntosStatsRepository
 import com.example.estacion_residuos.repository.QuizRepository
 import com.example.estacion_residuos.repository.ReporteResiduoRepository
 import com.example.estacion_residuos.repository.ResiduoEscaneadoRepository
@@ -27,7 +28,7 @@ class EstacionReciclajeApplication : Application() {
     val reportesResiduosRepository by lazy { ReporteResiduoRepository(database.reporteResiduoDao()) }
     val residuoStatRepository by lazy { ResiduoStatRepository(database.residuoEscaneadoDao()) }
 
-    val puntosStatsRepository by lazy { ResiduoStatRepository(database.residuoEscaneadoDao()) }
+    val puntosStatsRepository by lazy { PuntosStatsRepository(database.residuoEscaneadoDao()) }
 
     val beneficioRepository by lazy { BeneficioRepository(database.beneficioDao()) }
 
