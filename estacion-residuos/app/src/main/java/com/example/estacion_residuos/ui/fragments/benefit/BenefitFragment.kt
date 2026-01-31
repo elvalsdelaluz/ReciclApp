@@ -7,9 +7,11 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.ImageButton
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.estacion_residuos.EstacionReciclajeApplication
@@ -25,6 +27,15 @@ class BenefitFragment : Fragment(R.layout.fragment_benefit) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        //Control del header
+        view.findViewById<ImageButton>(R.id.btnBack).setOnClickListener {
+            parentFragmentManager.popBackStack()
+        }
+        view.findViewById<ImageButton>(R.id.btnHistorialCanjes).setOnClickListener {
+            findNavController()
+                .navigate(R.id.action_benefitFragment_to_canjesPuntosFragment)
+        }
 
         val recycler = view.findViewById<RecyclerView>(R.id.recyclerBeneficios)
         val listaVaciaView = view.findViewById<View>(R.id.listaVaciaBeneficios)
