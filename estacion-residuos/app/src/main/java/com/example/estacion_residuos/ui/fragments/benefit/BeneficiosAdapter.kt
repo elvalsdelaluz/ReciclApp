@@ -31,7 +31,7 @@ class BeneficiosAdapter (
         holder.titulo.text = item.titulo
         holder.descripcion.text = item.descripcion
         holder.puntosNeccesarios.text = item.puntosNecesarios.toString()
-        holder.img.setImageResource(R.drawable.img_menu_beneficio)
+        holder.img.setImageResource(R.drawable.img_menu_beneficio) //TODO("add este campo a beneficio")
         holder.itemView.setOnClickListener { onClick(item) }
     }
 

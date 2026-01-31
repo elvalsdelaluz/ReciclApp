@@ -9,6 +9,7 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.ImageButton
 import android.widget.TextView
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
@@ -17,11 +18,15 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.estacion_residuos.EstacionReciclajeApplication
 import com.example.estacion_residuos.R
 import com.example.estacion_residuos.data.local.entities.Beneficio
+import com.example.estacion_residuos.data.session.SessionManager
+import com.example.estacion_residuos.ui.utils.showGreenOkayDialog
 
 class BenefitFragment : Fragment(R.layout.fragment_benefit) {
 
     private val viewModel: BeneficioViewModel by viewModels{
-        BeneficioViewModelFactory((requireActivity().application as EstacionReciclajeApplication).beneficioRepository)
+        val userId = SessionManager.getUserId(requireContext()) ?: 0
+        val app = requireActivity().application as EstacionReciclajeApplication
+        BeneficioViewModelFactory(userId, app.beneficioRepository, app.canjeRepository)
     }
 
 
@@ -58,6 +63,16 @@ class BenefitFragment : Fragment(R.layout.fragment_benefit) {
             }
         }
 
+        viewModel.estadoCanje.observe(viewLifecycleOwner) { result ->
+            result.onSuccess {
+                showGreenOkayDialog(requireContext(), "¡Canje de puntos realizado!", "No te olvides de chequear la carpeta de spam :)")
+            }.onFailure { //TODO(ui-dialogo-error): falta hacer la card
+                Toast.makeText(requireContext(),
+                    it.message ?: "Error al realizar canje",
+                    Toast.LENGTH_LONG).show()
+            }
+        }
+
 
     }
 
@@ -69,7 +84,6 @@ class BenefitFragment : Fragment(R.layout.fragment_benefit) {
         builder.setView(dialogView)
         val dialog = builder.create()
 
-        // Configurar los textos del diálogo dinámicamente
         dialogView.findViewById<TextView>(R.id.txtDialogMensaje).text =
             "Vas a canjear '${beneficio.titulo}' por ${beneficio.puntosNecesarios}."
 
@@ -78,11 +92,10 @@ class BenefitFragment : Fragment(R.layout.fragment_benefit) {
         }
 
         dialogView.findViewById<Button>(R.id.btnConfirmar).setOnClickListener {
-            // Aquí iría la lógica para descontar puntos en el servidor
+            viewModel.realizarCanje(beneficio)
             dialog.dismiss()
         }
 
-        // Hacer el fondo del diálogo transparente para respetar las esquinas redondeadas del card
         dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         dialog.show()
     }
