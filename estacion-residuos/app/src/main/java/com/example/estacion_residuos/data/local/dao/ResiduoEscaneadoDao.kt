@@ -42,4 +42,14 @@ interface ResiduoEscaneadoDao {
         ORDER BY totalPuntos DESC
     """)
     fun getPuntosPorTipoDeMaterialEnPeriodo(userId: Int, fechaInicio: Long, fechaFin: Long): Flow<List<EstadisticaPuntosPorOrigen>>
+
+
+    @Query("""
+        SELECT tipo as origen,
+        SUM(puntos) as totalPuntos
+        from residuos_escaneados
+        WHERE user_id = :userId
+        GROUP BY tipo
+    """)
+    fun getPuntosPorTipoMaterialHistorico(userId: Int): Flow<List<EstadisticaPuntosPorOrigen>>
 }
