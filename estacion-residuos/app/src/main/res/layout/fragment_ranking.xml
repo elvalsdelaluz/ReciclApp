@@ -1,72 +1,171 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:orientation="vertical"
-    android:background="#D1D1E9"
-    android:paddingVertical="12dp">
+    android:background="@color/background_app"
+    android:orientation="vertical">
 
-    <!--Cabecera-->
-    <LinearLayout
+    <!-- Header -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/headerContainer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:layout_marginBottom="16dp">
+        android:paddingHorizontal="16dp"
+        android:paddingTop="24dp"
+        app:layout_constraintTop_toTopOf="parent">
 
-        <!-- Botón volver -->
-        <ImageView
+        <!-- Botón Volver (Flecha Atrás) -->
+        <ImageButton
             android:id="@+id/ivBack"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:src="@drawable/ic_arrow_back"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Volver"
-            android:clickable="true"
-            android:focusable="true"
-            android:padding="6dp"
-            app:tint="@color/black"/>
+            android:src="@drawable/ic_arrow_back"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="#000000" />
 
-        <!-- Título -->
+        <!-- Título Centrado -->
         <TextView
-            android:id="@+id/tvTitle"
-            android:layout_width="0dp"
+            android:id="@+id/tvHeader"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:text="Ranking"
-            android:textSize="24sp"
+            android:textColor="#000000"
+            android:textSize="24dp"
             android:textStyle="bold"
-            android:textAlignment="center"
-            android:textColor="#000000" />
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
-        <!-- Con esto hago que quede centrado -->
-        <View
-            android:layout_width="32dp"
-            android:layout_height="32dp" />
-    </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
-
-    <Spinner
-        android:id="@+id/spinnerMaterial"
+    <!--Selector por tipo de ranking -->
+    <com.google.android.material.button.MaterialButtonToggleGroup
+        android:id="@+id/toggleGroupPeriodoRanking"
         android:layout_width="wrap_content"
-        android:layout_height="40dp"
-        android:layout_margin="16dp"
-        android:background="@drawable/bg_spinner_rounded"
-        android:overlapAnchor="false"
-        android:paddingStart="12dp"
-        android:paddingEnd="12dp"
-        android:spinnerMode="dropdown" />
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="16dp"
+        app:checkedButton="@+id/btnRankingSemanal"
+        app:selectionRequired="true"
+        app:singleSelection="true">
 
-    <ScrollView
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRankingSemanal"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Semanal"
+            android:textAllCaps="false"
+            app:cornerRadius="10dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRankingHistorico"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Histórico"
+            android:textAllCaps="false"
+            app:cornerRadius="10dp" />
+    </com.google.android.material.button.MaterialButtonToggleGroup>
+
+
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
-
+        android:layout_height="match_parent"
+        android:background="@color/background_ranking">
         <LinearLayout
-            android:id="@+id/containerRanking"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical" />
+            android:orientation="vertical"
+            android:paddingTop="2dp">
+        <!-- Selector de Materiales (Chips) -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:paddingHorizontal="16dp"
+            android:scrollbars="none">
 
-    </ScrollView>
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipGroupMaterialesRanking"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:selectionRequired="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipTodos"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:text="Todos"
+                    app:chipBackgroundColor="@color/background_component_selected" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipPapel"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Papel"
+                    app:chipBackgroundColor="@color/papel_amarillo" />
+
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipVidrio"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Vidrio"
+                    app:chipBackgroundColor="@color/vidrio_celeste" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipCarton"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Cartón"
+                    app:chipBackgroundColor="@color/carton_marron" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipPlastico"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Plástico"
+                    app:chipBackgroundColor="@color/plastico_naranja" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipMetal"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Metal"
+                    app:chipBackgroundColor="@color/metal_lila" />
+
+
+            </com.google.android.material.chip.ChipGroup>
+        </HorizontalScrollView>
+
+
+        <!-- Listado de Usuarios -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvRanking"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingHorizontal="16dp"
+                android:paddingBottom="80dp"
+                tools:listitem="@layout/item_ranking" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 
 </LinearLayout>
