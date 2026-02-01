@@ -22,4 +22,5 @@
     <string name="title_stat"> Tus estadísticas </string>
     <string name="tipo_material_description_stats"> Sobre tus materiales reciclados</string>
     <string name="puntos_description_stats">Sobre tus puntos</string>
+    <string name="modal_maps_description">Ver puntos de reciclaje cercanos</string>
 </resources>

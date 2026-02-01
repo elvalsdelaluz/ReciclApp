@@ -53,6 +53,7 @@ dependencies {
     implementation(libs.androidx.fragment.ktx)
     implementation(libs.androidx.media3.test.utils)
     implementation(libs.androidx.material3)
+    implementation(libs.play.services.location)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -87,4 +88,6 @@ dependencies {
     implementation ("androidx.navigation:navigation-ui-ktx:$navVersion")
     // Fix conflicto ML Kit
     implementation("com.google.android.datatransport:transport-runtime:2.2.6")
+    // google maps
+    implementation("com.google.android.gms:play-services-maps:17.0.0")
 }

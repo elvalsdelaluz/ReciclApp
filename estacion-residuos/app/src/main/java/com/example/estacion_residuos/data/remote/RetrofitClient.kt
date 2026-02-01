@@ -16,7 +16,7 @@ object RetrofitClient {
 
     //private const val BASE_URL = "https://verbose-engine-v579pjqgq57fw56g-8000.app.github.dev/"
 
-    private const val BASE_URL="https://supreme-invention-xgq9v64jw6c66r6-8000.app.github.dev/"
+    private const val BASE_URL="https://stunning-space-bassoon-jj6qj4976p6rcqr67-8000.app.github.dev/"
 
     lateinit var retrofit: Retrofit
     lateinit var authApi: AuthApi

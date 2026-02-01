@@ -17,6 +17,7 @@ import androidx.core.widget.doAfterTextChanged
 import com.example.estacion_residuos.EstacionReciclajeApplication
 import com.example.estacion_residuos.databinding.ActivityLoginBinding
 import com.example.estacion_residuos.repository.AuthRepository
+import com.example.estacion_residuos.ui.fragments.maps.RecyclingMapDialogFragment
 import com.example.estacion_residuos.ui.signup.UserDataViewModelFactory
 
 class LoginActivity : AppCompatActivity() {
@@ -81,6 +82,10 @@ class LoginActivity : AppCompatActivity() {
                 binding.ivTogglePassword.setImageResource(R.drawable.ic_eye_closed)
             }
             binding.etPassword.setSelection(binding.etPassword.text.length)
+        }
+        // Mapa con puntos de reciclaje
+        binding.btnRecyclingPoints.setOnClickListener {
+            RecyclingMapDialogFragment().show(supportFragmentManager, "recyclingMapDialog")
         }
     }
 

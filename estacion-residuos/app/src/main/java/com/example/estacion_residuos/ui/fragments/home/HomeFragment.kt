@@ -13,6 +13,7 @@ import com.example.estacion_residuos.EstacionReciclajeApplication
 import com.example.estacion_residuos.R
 import com.example.estacion_residuos.data.session.SessionManager
 import com.example.estacion_residuos.databinding.FragmentHomeBinding
+import com.example.estacion_residuos.ui.fragments.maps.RecyclingMapDialogFragment
 import kotlinx.coroutines.launch
 
 class HomeFragment : Fragment(R.layout.fragment_home) {
@@ -51,6 +52,11 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                     binding.header.tvPoints.text = "${state.puntos} ★"
                 }
             }
+        }
+        // Mapa con puntos de reciclaje
+        binding.btnRecyclingPoints.setOnClickListener {
+            val mapDialog = RecyclingMapDialogFragment()
+            mapDialog.show(parentFragmentManager, "recycling_map_dialog")
         }
     }
 
