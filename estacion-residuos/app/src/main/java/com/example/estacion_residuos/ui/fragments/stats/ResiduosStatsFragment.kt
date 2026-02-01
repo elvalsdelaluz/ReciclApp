@@ -24,65 +24,40 @@ import com.github.mikephil.charting.data.BarEntry
 import com.github.mikephil.charting.data.BarData
 import com.github.mikephil.charting.data.BarDataSet
 import com.github.mikephil.charting.formatter.IndexAxisValueFormatter
-import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.example.estacion_residuos.EstacionReciclajeApplication
 import com.example.estacion_residuos.data.local.dto.EstadisticaResiduo
 import com.example.estacion_residuos.data.session.SessionManager
+import com.example.estacion_residuos.ui.utils.DatePickerHelper
 import com.github.mikephil.charting.formatter.PercentFormatter
-import com.google.android.material.chip.Chip
-import com.google.android.material.chip.ChipGroup
-import java.time.LocalDate
-import java.time.Month
-import java.time.format.TextStyle
-import java.util.Locale
 
-
-enum class TipoStats {
-    PUNTOS,
-    TIPOS_MATERIAL
-}
-class ResiduosStatsFragment : Fragment(R.layout.fragment_stat) {
+class ResiduosStatsFragment : Fragment(R.layout.fragment_materiales_stats) {
     private val viewModel: ResiduosStatsViewModel by viewModels {
         val userId = SessionManager.getUserId(requireContext()) ?: 0
         ResiduosStatsViewModelFactory(userId = userId, (requireActivity().application as EstacionReciclajeApplication).residuoStatRepository)
     }
-
     private var selectedYear: Int = 0
     private var selectedMonth: Int = 0
-    private var tipoStatsSeleccionado = TipoStats.TIPOS_MATERIAL
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        val barChart = view.findViewById<BarChart>(R.id.barChart)
-        val ivBack = view.findViewById<ImageView>(R.id.ivBack)
-        val pieChart = view.findViewById<PieChart>(R.id.pieChart)
-        val tvPeriodo = view.findViewById<TextView>(R.id.tvPeriodo)
+        val barChart = view.findViewById<BarChart>(R.id.barChartMaterial)
+        val pieChart = view.findViewById<PieChart>(R.id.pieChartMaterial)
+        val tvPeriodo = view.findViewById<TextView>(R.id.tvPeriodoSelectorMaterial)
 
-        //Selector de chipGroup de puntos/tipos de residuos
-        val layoutIncluide = view.findViewById<View>(R.id.filtroInformacionAMostrar)
-        val chipGroup = view.findViewById<ChipGroup>(R.id.chipGroupTipoDeEstadisticas)
-        chipGroup.setOnCheckedStateChangeListener{group, checkedIds ->
-            tipoStatsSeleccionado = when(checkedIds.first()){
-                R.id.chipTipoMaterial -> TipoStats.TIPOS_MATERIAL
-                R.id.chipPuntosStats -> TipoStats.PUNTOS
-                else -> TipoStats.TIPOS_MATERIAL
-            }
-            refrescarDatos()
-        }
-        chipGroup.check(R.id.chipTipoMaterial)
+        val (year, month) = DatePickerHelper.obtenerFechaActual()
+        selectedYear = year
+        selectedMonth = month
+        tvPeriodo.text = DatePickerHelper.obtenerTextoPeriodo(selectedYear, selectedMonth)
 
-        val hoy = LocalDate.now()
-        selectedYear = hoy.year
-        selectedMonth = hoy.monthValue
-
-        actualizarTextoPeriodo(tvPeriodo, selectedYear, selectedMonth)
-
-        tvPeriodo.setOnClickListener {
-            mostrarSelectorMes(tvPeriodo, 1)
-        }
-
-        ivBack.setOnClickListener {
-            findNavController().popBackStack()
+        val rvDetalleMaterial = view.findViewById<RecyclerView>(R.id.rvDetalleMaterialesStats)
+        val detalleAdapter = MaterialDetailAdapter()
+        rvDetalleMaterial.apply{
+            layoutManager = LinearLayoutManager(requireContext())
+            adapter = detalleAdapter
+            isNestedScrollingEnabled = false
+            setHasFixedSize(false)
         }
 
         viewModel.totalesTipoResiduo.observe(viewLifecycleOwner) { listaStats ->
@@ -91,72 +66,31 @@ class ResiduosStatsFragment : Fragment(R.layout.fragment_stat) {
 
         viewModel.estadisticasMensuales.observe(viewLifecycleOwner) { estadisticas ->
             actualizarGraficoTorta(estadisticas, pieChart)
+            detalleAdapter.submitList(estadisticas)
         }
 
         viewModel.cargarTiposResiduosPersonalStat()
-        viewModel.cargarEstadisticasMensual(
-            year = LocalDate.now().year,
-            month = LocalDate.now().monthValue
-        )
-    }
 
-    private fun actualizarTextoPeriodo(
-        tvPeriodo: TextView,
-        year: Int,
-        month: Int
-    ) {
-        val nombreMes = Month.of(month)
-            .getDisplayName(TextStyle.FULL, Locale.getDefault())
-            .replaceFirstChar { it.uppercase() }
+        tvPeriodo.setOnClickListener {
+            DatePickerHelper.mostrarSelectorMes(requireContext(), selectedYear, selectedMonth){y, m ->
+                selectedYear = y
+                selectedMonth = m
+                tvPeriodo.text = DatePickerHelper.obtenerTextoPeriodo(selectedYear, selectedMonth)
 
-        tvPeriodo.text = "$nombreMes $year"
-    }
-
-    @RequiresApi(Build.VERSION_CODES.O)
-    private fun mostrarSelectorMes(tvPeriodo: TextView, userId: Int) {
-        val dialog = DatePickerDialog(
-            requireContext(),
-            { _, year, month, _ ->
-                selectedYear = year
-                selectedMonth = month + 1 // DatePicker usa 0..11
-
-                actualizarTextoPeriodo(tvPeriodo, selectedYear, selectedMonth)
                 viewModel.cargarEstadisticasMensual(selectedYear, selectedMonth)
-            },
-            selectedYear,
-            selectedMonth - 1,
-            1
-        )
 
-        // Ocultar selector de día
-        dialog.datePicker.findViewById<View>(
-            Resources.getSystem().getIdentifier("day", "id", "android")
-        )?.visibility = View.GONE
-
-        dialog.show()
-    }
-
-    private fun refrescarDatos(){
-        when (tipoStatsSeleccionado) {
-            TipoStats.PUNTOS -> {
-                viewModel.cargarPuntosStat(
-                    year = selectedYear,
-                    month = selectedMonth
-                )
-                viewModel.cargarPuntosPersonalStat()
-            }
-            TipoStats.TIPOS_MATERIAL -> {
-                viewModel.cargarTiposResiduosPersonalStat()
-                viewModel.cargarEstadisticasMensual(
-                    selectedYear,
-                    selectedMonth
-                )
             }
         }
     }
 
     private fun actualizarGraficoBarras(stats: List<ResiduoStat>, chart: BarChart) {
-        if (stats.isEmpty()) return // TODO: Agregar algún mensaje de retroalimentación al usuario así sabe por qué no se puede obtener la data
+        if (stats.isEmpty()) {
+            chart.clear()
+            chart.setNoDataText("No es posible acceder a la información en este momento")
+            chart.setNoDataTextColor(Color.GRAY)
+            chart.invalidate()
+            return
+        }
 
         val entradas = stats.mapIndexed { index, stat ->
             BarEntry(index.toFloat(), stat.cantidad.toFloat())
@@ -215,20 +149,23 @@ class ResiduosStatsFragment : Fragment(R.layout.fragment_stat) {
             colors = colores
             sliceSpace = 2f
             valueTextSize = 12f
+            valueTextColor = Color.BLACK
+            valueFormatter = PercentFormatter(chart)
         }
 
-        chart.data = PieData(dataSet).apply { setValueFormatter(PercentFormatter()) }
+        chart.data = PieData(dataSet)
 
         chart.apply {
             setUsePercentValues(true)
             description.isEnabled = false
-            legend.isEnabled = true
-            setDrawEntryLabels(true)
+            isDrawHoleEnabled = true
+            setHoleColor(Color.WHITE)
             setEntryLabelColor(Color.BLACK)
-            this.data = data
+            setEntryLabelTextSize(11f)
+            legend.isEnabled = false
             notifyDataSetChanged()
             invalidate()
-            animateY(800)
+            animateY(1000)
         }
 
     }
