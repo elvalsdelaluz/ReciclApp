@@ -45,6 +45,7 @@ class PuntosDetailAdapter : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
             holder.tvMaterial.text = item.origen.replaceFirstChar { it.uppercase() }
             holder.tvPuntos.text = "${item.totalPuntos} pts"
             holder.tvPuntos.setTextColor(Color.DKGRAY)
+            holder.tvMaterial.setTextColor(Color.DKGRAY)
         } else if (holder is FooterViewHolder) {
             val total = items.sumOf { it.totalPuntos }
             holder.tvTotal.apply {
