@@ -53,68 +53,53 @@
         app:layout_constraintStart_toStartOf="@id/tvTipo"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <com.google.android.material.card.MaterialCardView
+    <FrameLayout
         android:id="@+id/cardResultado"
-        android:layout_width="72dp"
-        android:layout_height="40dp"
-        app:cardCornerRadius="20dp"
-        app:cardElevation="0dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/imgTipo">
+        app:layout_constraintTop_toTopOf="@id/imgTipo"
+        app:layout_constraintBottom_toBottomOf="@id/imgTipo">
 
-        <FrameLayout
+        <!-- NO JUGADO -->
+        <TextView
+            android:id="@+id/btnPlay"
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="match_parent"
+            android:text="PENDIENTE"
+            android:textColor="@color/blue"
+            android:textSize="14sp" />
 
-            <!-- ESTADOS DEL JUEGO -->
+        <!-- GANADO -->
+        <TextView
+            android:id="@+id/tvResultadoGanado"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:text="CORRECTO"
+            android:textColor="@color/green"
+            android:textSize="14sp"
+            android:visibility="gone"/>
 
-            <!-- NO JUGADO -->
-            <TextView
-                android:id="@+id/btnPlay"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:background="@color/blue"
-                android:gravity="center"
-                android:text="Play"
-                android:textColor="@android:color/white"
-                android:textSize="14sp" />
+        <!-- PERDIDO -->
+        <TextView
+            android:id="@+id/tvResultadoPerdido"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:text="INCORRECTO"
+            android:textColor="@color/red"
+            android:textSize="14sp"
+            android:visibility="gone"/>
 
-            <!-- GANADO -->
-            <TextView
-                android:id="@+id/tvResultadoGanado"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:text="CORRECTO"
-                android:textSize="14sp"
-                android:textColor="@color/green"
-                android:visibility="gone"/>
+        <!-- VENCIDO -->
+        <TextView
+            android:id="@+id/tvVencido"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:text="VENCIDO"
+            android:textColor="@color/yellow"
+            android:textSize="14sp"
+            android:visibility="gone"/>
 
-            <!-- PERDIDO -->
-            <TextView
-                android:id="@+id/tvResultadoPerdido"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:text="INCORRECTO"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:textColor="@color/red"
-                android:visibility="gone"/>
-
-            <!-- VENCIDO -->
-            <TextView
-                android:id="@+id/tvVencido"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:text="VENCIDO"
-                android:textSize="14sp"
-                android:textColor="@color/yellow"
-                android:visibility="gone"/>
-
-        </FrameLayout>
-
-    </com.google.android.material.card.MaterialCardView>
+    </FrameLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
