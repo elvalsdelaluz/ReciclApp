@@ -14,44 +14,23 @@ import com.example.estacion_residuos.repository.RankingRepository
 class RankingViewModel : ViewModel() {
     private val repository = RankingRepository()
     private val _ranking = MutableLiveData<List<UserRanking>>()
-    private val _materiales = MutableLiveData<List<String>>()
-    val materiales: LiveData<List<String>> = _materiales
     val ranking: LiveData<List<UserRanking>> = _ranking
     private val _error = MutableLiveData<String>()
     val error: LiveData<String> = _error
 
-    fun cargarMateriales(){
-        viewModelScope.launch {
-            try{
-                var tipo_residuos = TipoResiduo.entries.map { tipoResiduo -> tipoResiduo.toString()}
-                _materiales.value = tipo_residuos + "TODO"
-            } catch (e: Exception) {
-                _error.value = e.message
-            }
-        }
-    }
 
-    fun cargarRanking() {
+    fun cargarRanking(semanal: Boolean, material: TipoResiduo?){
         viewModelScope.launch {
             try {
-                val apiResponse = repository.obtenerTop10General()
-                _ranking.value = apiResponse
-            } catch (e: Exception) {
-                _error.value = e.message
-            }
-        }
-    }
-
-    fun cargarRankingSegunMaterial(material: String){
-        viewModelScope.launch {
-            try {
-                Log.d("RANKINGVM: ", "Request con material $material")
-                val response = repository.obtenerTop10SegunMaterial(material)
-                _ranking.value = response
+                val materialString = material?.toString()
+                if (semanal){
+                    _ranking.value = repository.getRankingSemanal(materialString)
+                } else
+                    _ranking.value = repository.getRankingHistorico(materialString)
             } catch (e: Exception){
                 _error.value = e.message
             }
-
         }
     }
+
 }
