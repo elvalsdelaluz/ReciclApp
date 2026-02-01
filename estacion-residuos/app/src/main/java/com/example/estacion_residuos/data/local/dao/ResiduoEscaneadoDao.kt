@@ -10,6 +10,12 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface ResiduoEscaneadoDao {
+    @Query("""
+    SELECT * FROM residuos_escaneados
+    WHERE user_id = :userId
+    """)
+    suspend fun getEscaneosUsuarioOnce(userId: Int): List<ResiduoEscaneado>
+
 
     @Query("""
         SELECT * FROM residuos_escaneados
