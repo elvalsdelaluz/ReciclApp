@@ -31,6 +31,7 @@ class ResumenResiduosAdapter(
         private val btnPlay: TextView = view.findViewById(R.id.btnPlay)
         private val tvGanado: TextView = view.findViewById(R.id.tvResultadoGanado)
         private val tvPerdido: TextView = view.findViewById(R.id.tvResultadoPerdido)
+        private val tvVencido: TextView = view.findViewById(R.id.tvVencido)
 
 
         fun bind(item: ResiduoEscaneadoUi) {
@@ -52,6 +53,9 @@ class ResumenResiduosAdapter(
                 }
                 EstadoJuego.PERDIDO -> {
                     tvPerdido.isVisible = true
+                }
+                EstadoJuego.VENCIDO -> {
+                    tvVencido.isVisible = true
                 }
             }
         }

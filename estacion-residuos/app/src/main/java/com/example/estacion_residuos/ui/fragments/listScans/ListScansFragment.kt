@@ -11,6 +11,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.example.estacion_residuos.EstacionReciclajeApplication
 import com.example.estacion_residuos.R
 import com.example.estacion_residuos.data.local.db.DatabaseProvider
 import com.example.estacion_residuos.data.session.SessionManager
@@ -34,17 +35,10 @@ class ListScansViewModelFactory(
 class ListScansFragment : Fragment(R.layout.fragment_list_scans) {
 
     private val viewModel: ListScansViewModel by viewModels {
+        val app = requireActivity().application as EstacionReciclajeApplication
         ListScansViewModelFactory(
-            escaneosRepo = ResiduoEscaneadoRepository(
-                DatabaseProvider
-                    .getDatabase(requireActivity())
-                    .residuoEscaneadoDao()
-            ),
-            quizRepository = QuizRepository(
-                DatabaseProvider
-                    .getDatabase(requireActivity())
-                    .juegoDao()
-            )
+            escaneosRepo = app.escaneosRepository,
+            quizRepository = app.quizGameRepository
         )
     }
 

@@ -66,43 +66,53 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent">
 
-            <!-- PLAY -->
+            <!-- ESTADOS DEL JUEGO -->
 
-            <!-- +3 -->
+            <!-- NO JUGADO -->
             <TextView
                 android:id="@+id/btnPlay"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="@color/gray_400"
+                android:background="@color/blue"
                 android:gravity="center"
                 android:text="Play"
                 android:textColor="@android:color/white"
                 android:textSize="14sp" />
 
+            <!-- GANADO -->
             <TextView
                 android:id="@+id/tvResultadoGanado"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:gravity="center"
-                android:text="+3"
-                android:textStyle="bold"
-                android:textSize="16sp"
-                android:textColor="@android:color/white"
-                android:background="@color/basura_verde"
+                android:text="CORRECTO"
+                android:textSize="14sp"
+                android:textColor="@color/green"
                 android:visibility="gone"/>
 
-            <!-- X -->
+            <!-- PERDIDO -->
             <TextView
                 android:id="@+id/tvResultadoPerdido"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:gravity="center"
-                android:text="✕"
-                android:textSize="18sp"
+                android:text="INCORRECTO"
+                android:textSize="14sp"
                 android:textStyle="bold"
-                android:textColor="@android:color/white"
-                android:background="@color/red"
+                android:textColor="@color/red"
                 android:visibility="gone"/>
+
+            <!-- VENCIDO -->
+            <TextView
+                android:id="@+id/tvVencido"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:text="VENCIDO"
+                android:textSize="14sp"
+                android:textColor="@color/yellow"
+                android:visibility="gone"/>
+
         </FrameLayout>
 
     </com.google.android.material.card.MaterialCardView>

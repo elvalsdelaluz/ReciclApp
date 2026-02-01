@@ -26,7 +26,7 @@ class ListScansViewModel(
             escaneosRepo.obtenerEscaneosUsuario(userId)
                 .map { scans ->
                     scans.map { scan ->
-                        val estado = quizRepo.obtenerEstadoJuego(scan.id)
+                        val estado = quizRepo.obtenerEstadoJuego(scan)
                         scan.toUi(estado)
                     }
                 }
