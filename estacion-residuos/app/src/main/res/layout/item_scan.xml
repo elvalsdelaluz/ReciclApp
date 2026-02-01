@@ -65,10 +65,6 @@
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent">
-
-            <!-- PLAY -->
-
-            <!-- +3 -->
             <TextView
                 android:id="@+id/btnPlay"
                 android:layout_width="match_parent"
@@ -78,7 +74,6 @@
                 android:text="Play"
                 android:textColor="@android:color/white"
                 android:textSize="14sp" />
-
             <TextView
                 android:id="@+id/tvResultadoGanado"
                 android:layout_width="match_parent"
@@ -90,8 +85,6 @@
                 android:textColor="@android:color/white"
                 android:background="@color/basura_verde"
                 android:visibility="gone"/>
-
-            <!-- X -->
             <TextView
                 android:id="@+id/tvResultadoPerdido"
                 android:layout_width="match_parent"
