@@ -28,4 +28,6 @@
 
     <color name ="background_transparent">#89FFFFFF</color>
     <color name="card_background">#CFF7D3</color>
+    <color name="background_statitics">#CAC4D0</color>
+
 </resources>
