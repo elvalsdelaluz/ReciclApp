@@ -7,19 +7,36 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import com.example.estacion_residuos.EstacionReciclajeApplication
 import com.example.estacion_residuos.R
 import com.example.estacion_residuos.data.session.SessionManager
 import com.example.estacion_residuos.databinding.FragmentHomeBinding
+import kotlinx.coroutines.launch
 
-class HomeFragment : Fragment(R.layout.fragment_home) {  //Ese parametro no se si va, o deberia inyectarlo
-    private var _binding: FragmentHomeBinding ? = null
-    private val binding get() = _binding!!   //Con los signos !! indicamos que no puede ser null
+
+class HomeFragment : Fragment(R.layout.fragment_home) {
+
+    private var _binding: FragmentHomeBinding? = null
+    private val binding get() = _binding!!
+
+    private val viewModel: HomeViewModel by viewModels {
+        val app = requireActivity().application as EstacionReciclajeApplication
+        HomeViewModelFactory(
+            bosqueRepository = app.bosqueRepository,
+            quizRepository = app.quizGameRepository
+        )
+    }
 
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
+        inflater: LayoutInflater,
+        container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        _binding = FragmentHomeBinding.inflate(layoutInflater, container, false)
+        _binding = FragmentHomeBinding.inflate(inflater, container, false)
         return binding.root
     }
 
@@ -28,16 +45,54 @@ class HomeFragment : Fragment(R.layout.fragment_home) {  //Ese parametro no se s
 
         val ivProfile = view.findViewById<ImageView>(R.id.ivProfile)
         val tvUsername = view.findViewById<TextView>(R.id.tvUsername)
-
         ivProfile.setOnClickListener {
             ProfileMenuDialog()
-                .show(parentFragmentManager, "ProfileMenu")
-        }
+                .show(parentFragmentManager, "ProfileMenu") }
 
         //Saco los datos del usuario de la SHARED PREFERENCE
         val username = SessionManager.getUsername(requireContext())
         tvUsername.text = "$username"
 
+        //Muestro el menu con las opciones de ver insignias y  cerrar sesion
+        binding.header.ivProfile.setOnClickListener {
+            ProfileMenuDialog().show(
+                parentFragmentManager,
+                ProfileMenuDialog::class.java.simpleName
+            )
+        }
+
+        val userId = SessionManager.getUserId(requireContext()) ?: return
+
+        //Para el bosque
+        viewModel.cargarEstado(userId)
+
+        viewModel.estadoBosque.observe(viewLifecycleOwner) { estado ->
+            val imagenRes = when (estado) {
+                1 -> R.drawable.bosque1
+                2 -> R.drawable.bosque2
+                3 -> R.drawable.bosque3
+                4 -> R.drawable.bosque4
+                5 -> R.drawable.bosque5
+                6 -> R.drawable.bosque6
+                7 -> R.drawable.bosque7
+                8 -> R.drawable.bosque8
+                else -> R.drawable.bosque9
+            }
+            binding.ivBosque.setImageResource(imagenRes)
+        }
+
+        viewModel.bosqueClickeable.observe(viewLifecycleOwner) { clickeable ->
+            binding.ivBosque.isClickable = clickeable
+            binding.ivBosque.alpha = if (clickeable) 1f else 0.6f
+        }
+
+        binding.ivBosque.setOnClickListener {
+            // navegar a Pregunta
+        }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }
-
