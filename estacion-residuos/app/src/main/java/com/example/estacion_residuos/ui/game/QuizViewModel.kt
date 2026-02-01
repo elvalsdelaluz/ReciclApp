@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.estacion_residuos.data.local.entities.Pregunta
 import com.example.estacion_residuos.data.local.entities.Usuario
+import com.example.estacion_residuos.repository.BosqueRepository
 import com.example.estacion_residuos.repository.PreguntaRepository
 import com.example.estacion_residuos.repository.QuizRepository
 import com.example.estacion_residuos.repository.UsuarioRepository
@@ -15,7 +16,8 @@ import kotlinx.coroutines.launch
 class QuizViewModel(
     private val preguntaRepo: PreguntaRepository,
     private val juegoRepo: QuizRepository,
-    private val usuarioRepo: UsuarioRepository    // << Agrega el repositorio usuario
+    private val usuarioRepo: UsuarioRepository,
+    private val bosqueRepository: BosqueRepository
 ) : ViewModel() {
 
     private val _pregunta = MutableLiveData<Pregunta>()
@@ -39,6 +41,8 @@ class QuizViewModel(
         val p = _pregunta.value ?: return
 
         viewModelScope.launch(Dispatchers.IO) {
+            val correcta = (respuestaUsuario == p.opcionCorrecta)
+
             var usuario = usuarioRepo.getUsuarioById(userId)
 
             if (usuario == null) {
@@ -56,9 +60,13 @@ class QuizViewModel(
                 userId = userId,
                 scanId = scanId,
                 preguntaId = p.id,
-                correcta = (respuestaUsuario == p.opcionCorrecta)
+                correcta = correcta
             )
-       _juegoFinalizado.postValue(true)
+            //Si la respuesta es correcta cambio el estado del bosque
+            if (correcta) {
+                bosqueRepository.avanzarBosque(userId)
+            }
+            _juegoFinalizado.postValue(true)
         }
     }
 }
