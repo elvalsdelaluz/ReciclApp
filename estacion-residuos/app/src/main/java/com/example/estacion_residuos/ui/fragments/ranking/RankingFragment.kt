@@ -13,67 +13,60 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import com.example.estacion_residuos.R
 import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.example.estacion_residuos.data.models.TipoResiduo
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.button.MaterialButtonToggleGroup
+import com.google.android.material.chip.ChipGroup
+
 class RankingFragment: Fragment(R.layout.fragment_ranking) {
     private val viewModel: RankingViewModel by viewModels()
-    private var fistSelection = true
+    private var semanal = true
+    private var materialSeleccionado: TipoResiduo? = null //Tomaré null como que ignifica el global o todos
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?){
         super.onViewCreated(view, savedInstanceState)
+
         val ivBack = view.findViewById<ImageView>(R.id.ivBack)
-
-        val containerRanking = view.findViewById<LinearLayout>(R.id.containerRanking)
-
-        val spinner = view.findViewById<Spinner>(R.id.spinnerMaterial)
-
         ivBack.setOnClickListener {
-            findNavController().popBackStack()
+            parentFragmentManager.popBackStack()
         }
 
-        viewModel.materiales.observe(viewLifecycleOwner){
-            material ->
+        val rvRanking = view.findViewById<RecyclerView>(R.id.rvRanking)
+        val toggleGroup = view.findViewById<MaterialButtonToggleGroup>(R.id.toggleGroupPeriodoRanking)
+        val chipGroup = view.findViewById<ChipGroup>(R.id.chipGroupMaterialesRanking)
 
-            if (material.isNotEmpty()) {
-                val adapter = ArrayAdapter(
-                    requireContext(),
-                    android.R.layout.simple_spinner_item,
-                    material
-                )
-                adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-                spinner.adapter = adapter
+        val rankingAdapter = RankingAdapter()
+        rvRanking.layoutManager = LinearLayoutManager(requireContext())
+        rvRanking.adapter = rankingAdapter
+
+        //Listener del tiempo
+        toggleGroup.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (isChecked){
+                semanal = (checkedId == R.id.btnRankingSemanal)
+                viewModel.cargarRanking(semanal, materialSeleccionado)
             }
-
         }
 
-        viewModel.ranking.observe(viewLifecycleOwner) { lista ->
-                containerRanking.removeAllViews()
-                Log.d("RANKING", "ENTRÓ AL OBSERVE")
-                lista.forEach { usuario ->
-                    val itemView = layoutInflater.inflate(R.layout.item_ranking, containerRanking, false)
-                    val tvNombre = itemView.findViewById<TextView>(R.id.tvUsername)
-                    val tvPuntos = itemView.findViewById<TextView>(R.id.tvPoints)
-                    val tvPosicion = itemView.findViewById<TextView>(R.id.tvPosition)
-                    tvPosicion.text = (lista.indexOf(usuario) + 1).toString()
-                    tvNombre.text = usuario.username
-                    tvPuntos.text = usuario.total_puntos.toString()
-
-                    containerRanking.addView(itemView)
-                }
-        }
-
-        spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener{
-            override fun onItemSelected(
-                parent: AdapterView<*>?,
-                view: View?,
-                position: Int,
-                id: Long
-            ) {
-                val materialSeleccionado = parent?.getItemAtPosition(position).toString()
-                viewModel.cargarRankingSegunMaterial(materialSeleccionado)
+        //Listener para el tipo de material seleccionado
+        chipGroup.setOnCheckedStateChangeListener { _, checkedIds ->
+            val id = checkedIds.firstOrNull()
+            materialSeleccionado = when (id){
+                R.id.chipPapel -> TipoResiduo.PAPEL
+                R.id.chipPlastico -> TipoResiduo.PLASTICO
+                R.id.chipMetal -> TipoResiduo.METAL
+                R.id.chipVidrio -> TipoResiduo.VIDRIO
+                R.id.chipCarton -> TipoResiduo.CARTON
+                else -> null
             }
-
-            override fun onNothingSelected(parent: AdapterView<*>?) {}
+            viewModel.cargarRanking(semanal, materialSeleccionado)
         }
-        viewModel.cargarRanking()
-        viewModel.cargarMateriales()
+
+        viewModel.ranking.observe(viewLifecycleOwner){ ranking ->
+            rankingAdapter.submitList(ranking)
+        }
+
+        viewModel.cargarRanking(semanal,materialSeleccionado)
     }
 }
