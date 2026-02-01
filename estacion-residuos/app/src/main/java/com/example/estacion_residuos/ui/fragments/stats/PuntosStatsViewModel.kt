@@ -9,6 +9,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.estacion_residuos.data.local.dto.EstadisticaPuntosPorOrigen
 import com.example.estacion_residuos.data.local.dto.EstadisticaResiduo
 import com.example.estacion_residuos.repository.PuntosStatsRepository
+import com.example.estacion_residuos.ui.utils.DatePickerHelper
 import com.example.estacion_residuos.ui.utils.DateTimeHelper
 import kotlinx.coroutines.launch
 import java.time.Year
@@ -20,6 +21,14 @@ class PuntosStatsViewModel (private val userId: Int, private val repository: Pun
     val puntosPorPeriodoSeleccionado: LiveData<List<EstadisticaPuntosPorOrigen>> = _puntosPorPeriodoSeleccionado
     private val _error = MutableLiveData<String>()
     val error: LiveData<String> = _error
+
+
+    init {
+        val (year, month) = DatePickerHelper.obtenerFechaActual()
+        val selectedYear = year
+        val selectedMonth = month
+        cargarDatosPorPeriodo(selectedYear, selectedMonth)
+    }
 
     fun cargarDatosPorPeriodo(selectedYear: Int, selectedMonth: Int){
         viewModelScope.launch {
