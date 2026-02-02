@@ -4,5 +4,7 @@ enum class Periodo(val descripcion: String) {
     HOY("Hoy"),
     SEMANA("Esta semana"),
     MES("Este mes"),
-    HISTORICO("Histórico")
+    HISTORICO("Histórico"),
+    MES_PASADO("El mes pasado")
+
 }

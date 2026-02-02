@@ -16,9 +16,13 @@ import kotlinx.coroutines.flow.flatMapLatest
 
 class CanjesPuntosViewModel (private val userId: Int, private val repository: CanjeRepository) : ViewModel() {
 
-    private val filtroPeriodo = MutableStateFlow<Periodo>(Periodo.HISTORICO)
+    private val filtroPeriodo = MutableStateFlow<Periodo>(Periodo.SEMANA)
     val canjes: LiveData<List<CanjeConBeneficio>> = filtroPeriodo.flatMapLatest { periodo ->
         when (periodo){
+            Periodo.MES_PASADO -> {
+                                    val (inicioMesPasado, finMesPasado) = DateTimeHelper.rangoMesPasado()
+                                    repository.getCanjesPorPeriodo(userId, inicioMesPasado, finMesPasado)
+                                    }
             Periodo.HOY -> repository.getCanjesPorPeriodo(userId, DateTimeHelper.inicioHoy(),
                 DateTimeHelper.ahora())
             Periodo.SEMANA -> repository.getCanjesPorPeriodo(userId, DateTimeHelper.inicioSemana(),
