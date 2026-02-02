@@ -3,6 +3,7 @@ package com.example.estacion_residuos.repository
 import com.example.estacion_residuos.data.exception.AuthException
 import com.example.estacion_residuos.data.exception.SignupException
 import com.example.estacion_residuos.data.remote.RetrofitClient
+import com.example.estacion_residuos.data.remote.model.auth.AuthApi
 import com.example.estacion_residuos.data.remote.model.auth.LoginRequest
 import com.example.estacion_residuos.data.remote.model.auth.LoginResponse
 import com.example.estacion_residuos.data.remote.model.signup.SignupRequest
@@ -11,7 +12,7 @@ import java.io.IOException
 
 class AuthRepository {
 
-    private val api = RetrofitClient.authApi
+    private val api: AuthApi = RetrofitClient.authApi
 
     suspend fun login(username: String, password: String): LoginResponse {
         try {
