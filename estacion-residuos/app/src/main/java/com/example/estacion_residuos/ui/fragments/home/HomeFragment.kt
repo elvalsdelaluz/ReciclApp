@@ -1,5 +1,6 @@
 package com.example.estacion_residuos.ui.fragments.home
 
+import android.graphics.Paint
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -14,6 +15,8 @@ import com.example.estacion_residuos.R
 import com.example.estacion_residuos.data.session.SessionManager
 import com.example.estacion_residuos.databinding.FragmentHomeBinding
 import com.example.estacion_residuos.ui.fragments.maps.RecyclingMapDialogFragment
+import com.getkeepsafe.taptargetview.TapTarget
+import com.getkeepsafe.taptargetview.TapTargetView
 import kotlinx.coroutines.launch
 
 class HomeFragment : Fragment(R.layout.fragment_home) {
@@ -38,10 +41,12 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        view.post { //Mensaje de bienvenida al usuario (si es nuevo)
+            if (SessionManager.isFirstLogin(requireContext())) {showWelcomeOverlay()}
+        }
         binding.header.ivProfile.setOnClickListener {
             ProfileMenuDialog().show(
-                parentFragmentManager,
-                ProfileMenuDialog::class.java.simpleName
+                parentFragmentManager, ProfileMenuDialog::class.java.simpleName
             )
         }
 
@@ -58,6 +63,46 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             val mapDialog = RecyclingMapDialogFragment()
             mapDialog.show(parentFragmentManager, "recycling_map_dialog")
         }
+    }
+
+
+
+    private fun getScanButton(): View? {
+        return requireActivity().findViewById(R.id.fabScanner)
+    }
+
+    private fun showWelcomeOverlay() {
+        val scanButton = getScanButton() ?: return
+
+        TapTargetView.showFor(
+            activity,
+            TapTarget.forView(
+                scanButton,
+                "¡Escaneá desde acá! ♻️",
+                "Usá el botón central para escanear residuos.\n" +
+                        "Cada escaneo genera una trivia 🧠\n" +
+                        "Respondé bien y ganá puntos ⭐"
+            )
+                .outerCircleColor(R.color.basura_verde)
+                .targetCircleColor(android.R.color.white)
+                .titleTextSize(26)
+                .descriptionTextSize(18)
+                .textColor(android.R.color.white)
+                .drawShadow(true)
+                .cancelable(true)
+                .tintTarget(false),
+            object : TapTargetView.Listener() {
+
+                override fun onOuterCircleClick(view: TapTargetView) {
+                    this.onTargetCancel(view)
+                }
+
+                override fun onTargetCancel(view: TapTargetView?) {
+                    SessionManager.markFirstLoginDone(requireContext())
+                    super.onTargetCancel(view)
+                }
+            }
+        )
     }
 
     override fun onDestroyView() {
