@@ -2,6 +2,7 @@ package com.example.estacion_residuos.repository
 
 import com.example.estacion_residuos.data.local.dao.QuizDao
 import com.example.estacion_residuos.data.local.dao.ResiduoEscaneadoDao
+import com.example.estacion_residuos.data.local.dto.ScanPendiente
 import com.example.estacion_residuos.data.local.entities.ResiduoEscaneado
 import com.example.estacion_residuos.data.local.relations.Juego
 import com.example.estacion_residuos.data.models.EstadoJuego
@@ -46,21 +47,27 @@ class QuizRepository(
         return quizDao.obtenerPuntajeUsuario(userId) ?: 0
     }
 
-    suspend fun hayPreguntasPendientes(userId: Int): Boolean {
+    suspend fun obtenerScanPendiente(userId: Int): ScanPendiente? {
         val ahora = System.currentTimeMillis()
         val unDia = 24 * 60 * 60 * 1000
 
-        val escaneos = residuoDao.getEscaneosUsuarioOnce(userId)
+        //Retorno el la pregunta más vieja
+        val escaneos = residuoDao.getEscaneosUsuarioOnce(userId).sortedBy { it.fecha }
 
         for (scan in escaneos) {
             val yaJugado = quizDao.estadoJuegoPorScan(scan.id) != null
             val vencido = ahora > scan.fecha + unDia
 
-            if (!yaJugado && !vencido) {
-                return true
+            if (!yaJugado && !vencido){
+                return ScanPendiente(
+                    scanId =scan.id,
+                    tipoResiduo=scan.tipo
+                )
+
+
             }
         }
-
-        return false
+        return null
     }
+
 }
