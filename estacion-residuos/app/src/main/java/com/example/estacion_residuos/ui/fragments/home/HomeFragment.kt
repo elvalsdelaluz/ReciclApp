@@ -27,22 +27,23 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
 
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
-    val idUser = SessionManager.getUserId(requireContext())!!
 
     private val viewModel: HomeViewModel by viewModels {
         val app = requireActivity().application as EstacionReciclajeApplication
+        val userId = SessionManager.getUserId(requireContext())
+            ?: throw IllegalStateException("Usuario no logueado")
+
         HomeViewModelFactory(
             bosqueRepository = app.bosqueRepository,
             quizRepository = app.quizGameRepository,
             usuarioRepo= app.usuarioRepository,
-            userId=idUser
+            userId=userId
         )
     }
     private val quizLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             if (result.resultCode == Activity.RESULT_OK) {
-                SessionManager.getUserId(requireContext())
-                    ?.let(viewModel::cargarEstado)
+                viewModel.cargarEstado()
             }
         }
 
@@ -60,12 +61,6 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         //Mensaje de bienvenida al usuario (si recién inicia sesión)
         view.post { showWelcomeOverlay() }
 
-        binding.header.ivProfile.setOnClickListener {
-            ProfileMenuDialog().show(
-                parentFragmentManager, ProfileMenuDialog::class.java.simpleName
-            )
-        }
-
         //Muestro el menu con las opciones de ver insignias y  cerrar sesion
         binding.header.ivProfile.setOnClickListener {
             ProfileMenuDialog().show(
@@ -74,10 +69,8 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             )
         }
 
-        val userId = SessionManager.getUserId(requireContext()) ?: return
-
         //Para el bosque
-        viewModel.cargarEstado(userId)
+        viewModel.cargarEstado()
 
         viewModel.estadoBosque.observe(viewLifecycleOwner) { estado ->
             val imagenRes = when (estado) {
@@ -109,7 +102,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
 
         val intent = Intent(requireContext(), QuizActivity::class.java).apply {
             putExtra("SCAN_ID", nav.scanId)
-            putExtra("TIPO_RESIDUO", nav.tipoResiduo.name)   //le saque el name
+            putExtra("TIPO_RESIDUO", nav.tipoResiduo.name)   //solo anda con el name
         }
 
         quizLauncher.launch(intent)

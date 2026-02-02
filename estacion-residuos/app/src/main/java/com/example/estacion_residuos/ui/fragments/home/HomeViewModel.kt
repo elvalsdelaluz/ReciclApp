@@ -15,23 +15,6 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-
-class HomeViewModelFactory(
-    private val bosqueRepository: BosqueRepository,
-    private val quizRepository: QuizRepository,
-    private val usuarioRepo: UsuarioRepository,
-    private val userId: Int
-
-) : ViewModelProvider.Factory {
-
-    override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        if (modelClass.isAssignableFrom(HomeViewModel::class.java)) {
-            return HomeViewModel(bosqueRepository, quizRepository, usuarioRepo, userId) as T
-        }
-        throw IllegalArgumentException("Unknown ViewModel")
-    }
-}
-
 class HomeViewModel(
     private val bosqueRepo: BosqueRepository,
     private val quizRepo: QuizRepository,
@@ -52,7 +35,7 @@ class HomeViewModel(
 
 
 
-    fun cargarEstado(userId: Int) {
+    fun cargarEstado() {
         viewModelScope.launch {
             val estado = bosqueRepo.obtenerEstado(userId)
             _estadoBosque.value = estado
