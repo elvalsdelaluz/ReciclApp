@@ -42,23 +42,7 @@ class ListScansFragment : Fragment(R.layout.fragment_list_scans) {
         )
     }
 
-    private val quizLauncher =
-        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-            if (result.resultCode == Activity.RESULT_OK) {
-                SessionManager.getUserId(requireContext())
-                    ?.let(viewModel::loadScans)
-            }
-        }
-
-    private val adapter = ResumenResiduosAdapter { scanUi ->
-        if (scanUi.estadoJuego.esJugable()) {
-            val intent = Intent(requireContext(), QuizActivity::class.java).apply {
-                putExtra("SCAN_ID", scanUi.id)
-                putExtra("TIPO_RESIDUO", scanUi.tipo.name)
-            }
-            quizLauncher.launch(intent)
-        }
-    }
+    private val adapter = ResumenResiduosAdapter()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)

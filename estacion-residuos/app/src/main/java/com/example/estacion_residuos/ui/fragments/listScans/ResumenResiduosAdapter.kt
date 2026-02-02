@@ -15,20 +15,15 @@ import com.example.estacion_residuos.ui.utils.formatDate
 import java.util.Date
 
 
-class ResumenResiduosAdapter(
-    private val onPlayClick: (ResiduoEscaneadoUi) -> Unit
-) : ListAdapter<ResiduoEscaneadoUi, ResumenResiduosAdapter.ViewHolder>(DiffCallback()) {
+class ResumenResiduosAdapter: ListAdapter<ResiduoEscaneadoUi, ResumenResiduosAdapter.ViewHolder>(DiffCallback()) {
 
-    class ViewHolder(
-        view: View,
-        private val onPlayClick: (ResiduoEscaneadoUi) -> Unit
-    ) : RecyclerView.ViewHolder(view) {
+    class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
 
         private val imgTipo: ImageView = view.findViewById(R.id.imgTipo)
         private val tvTipo: TextView = view.findViewById(R.id.tvTipo)
         private val tvFecha: TextView = view.findViewById(R.id.tvFecha)
         private val tvPuntos: TextView = view.findViewById(R.id.tvPuntos)
-        private val btnPlay: TextView = view.findViewById(R.id.btnPlay)
+        private val tvPendiente: TextView = view.findViewById(R.id.tvPendiente)
         private val tvGanado: TextView = view.findViewById(R.id.tvResultadoGanado)
         private val tvPerdido: TextView = view.findViewById(R.id.tvResultadoPerdido)
         private val tvVencido: TextView = view.findViewById(R.id.tvVencido)
@@ -41,36 +36,31 @@ class ResumenResiduosAdapter(
             tvFecha.text = formatDate(Date(item.fecha))
             tvPuntos.text = "+${item.puntos}"
 
-            resetEstados()
-
-            when (item.estadoJuego) {
-                EstadoJuego.NO_JUGADO -> {
-                    btnPlay.isVisible = true
-                    btnPlay.setOnClickListener { onPlayClick(item) }
-                }
-                EstadoJuego.GANADO -> {
-                    tvGanado.isVisible = true
-                }
-                EstadoJuego.PERDIDO -> {
-                    tvPerdido.isVisible = true
-                }
-                EstadoJuego.VENCIDO -> {
-                    tvVencido.isVisible = true
-                }
-            }
+            mostrarEstado(item.estadoJuego)
         }
 
         private fun resetEstados() {
-            btnPlay.isVisible = false
+            tvPendiente.isVisible = false
             tvGanado.isVisible = false
             tvPerdido.isVisible = false
+            tvVencido.isVisible = false
+        }
+
+        private fun mostrarEstado(estado: EstadoJuego) {
+            resetEstados()
+            when (estado) {
+                EstadoJuego.NO_JUGADO -> tvPendiente.isVisible = true
+                EstadoJuego.GANADO -> tvGanado.isVisible = true
+                EstadoJuego.PERDIDO -> tvPerdido.isVisible = true
+                EstadoJuego.VENCIDO -> tvVencido.isVisible = true
+            }
         }
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.item_scan, parent, false)
-        return ViewHolder(view, onPlayClick)
+        return ViewHolder(view)
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
