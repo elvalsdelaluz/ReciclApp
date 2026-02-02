@@ -13,7 +13,7 @@ import com.example.estacion_residuos.ui.utils.DateTimeHelper
 import com.example.estacion_residuos.ui.utils.Periodo
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flatMapLatest
-
+@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
 class CanjesPuntosViewModel (private val userId: Int, private val repository: CanjeRepository) : ViewModel() {
 
     private val filtroPeriodo = MutableStateFlow<Periodo>(Periodo.SEMANA)
