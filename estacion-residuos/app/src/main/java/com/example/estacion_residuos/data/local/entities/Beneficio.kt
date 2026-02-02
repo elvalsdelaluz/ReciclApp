@@ -9,5 +9,6 @@ data class Beneficio (
     @PrimaryKey(autoGenerate = true) val beneficioId: Int,
     val titulo: String,
     val descripcion: String,
-    @ColumnInfo(name = "puntos_necesarios") val puntosNecesarios: Int
+    @ColumnInfo(name = "puntos_necesarios") val puntosNecesarios: Int,
+    @ColumnInfo(name="img_url") val imgUrl: String? = null
 )

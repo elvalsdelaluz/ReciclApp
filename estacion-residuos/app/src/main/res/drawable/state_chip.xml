@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Color cuando el chip está seleccionado (Verde Oliva) -->
+    <item android:color="@color/basura_verde" android:state_checked="true" />
+    <!-- Color cuando el chip está presionado pero no soltado aún -->
+    <item android:color="#C2CDB1" android:state_pressed="true" />
+    <!-- Color por defecto (Verde blanquecino) -->
+    <item android:color="@color/color_chip_canjes" />
+</selector>

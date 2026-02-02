@@ -82,6 +82,8 @@ dependencies {
     implementation("com.google.android.material:material:1.13.0")
 
     implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")
+    //Gestor de imagenes
+    implementation("com.github.bumptech.glide:glide:4.13.0")
     //Navegacion
     val navVersion = "2.7.1"
     implementation ("androidx.navigation:navigation-fragment-ktx:$navVersion")

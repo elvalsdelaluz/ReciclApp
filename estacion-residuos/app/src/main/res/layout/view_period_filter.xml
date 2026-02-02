@@ -12,21 +12,26 @@
         android:layout_height="wrap_content"
         android:paddingStart="4dp"
         android:paddingEnd="4dp"
+        app:chipSpacingHorizontal="10dp"
         app:selectionRequired="true"
         app:singleSelection="true">
 
         <com.google.android.material.chip.Chip
-            android:id="@+id/chipHoy"
+            android:id="@+id/chipHistorico"
             style="@style/Widget.MaterialComponents.Chip.Choice"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Hoy" />
+            app:chipBackgroundColor="@color/color_chip_canjes"
+            android:textColor="#3E2723"
+            android:text="Histórico"/>
 
         <com.google.android.material.chip.Chip
             android:id="@+id/chipSemana"
             style="@style/Widget.MaterialComponents.Chip.Choice"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            app:chipBackgroundColor="@color/color_chip_canjes"
+            android:textColor="#3E2723"
             android:text="Esta semana" />
 
         <com.google.android.material.chip.Chip
@@ -34,15 +39,18 @@
             style="@style/Widget.MaterialComponents.Chip.Choice"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:textColor="#3E2723"
+            app:chipBackgroundColor="@color/color_chip_canjes"
             android:text="Este mes" />
 
-
         <com.google.android.material.chip.Chip
-            android:id="@+id/chipHistorico"
+            android:id="@+id/chipMesPasado"
             style="@style/Widget.MaterialComponents.Chip.Choice"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Histórico"/>
+            app:chipBackgroundColor="@color/color_chip_canjes"
+            android:textColor="#3E2723"
+            android:text="El mes pasado" />
 
     </com.google.android.material.chip.ChipGroup>
 </HorizontalScrollView>

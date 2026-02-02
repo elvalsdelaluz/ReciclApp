@@ -9,23 +9,13 @@ import com.example.estacion_residuos.data.remote.model.ranking.UserRanking
 
 
 class RankingRepository(private val rankingApi: RankingApi = RetrofitClient.rankingApi) {
-    suspend fun obtenerTop10General(): List<UserRanking>{
-        return rankingApi.getRankingGeneral(null); // NOTE: hay que cambiar esto
+
+    suspend fun getRankingSemanal(tipoResiduo: String?): List<UserRanking>{
+        return rankingApi.getRankingSemanal( tipoResiduo)
     }
 
-
-    suspend fun obtenerTop10SegunMaterial(tipoResiduo: String): List<UserRanking>{
-        try{
-            val validType = TipoResiduo.aValidType(tipoResiduo)
-            if (validType){
-                return rankingApi.getRankingGeneral(tipoResiduo)
-            }
-            return emptyList()
-        } catch (e: Exception){
-            Log.d("ERROR API", "${e.message}")
-            throw Exception("Valor no válido. Intente nuevamente")
-        }
+    suspend fun getRankingHistorico(tipoResiduo: String?): List<UserRanking>{
+        return rankingApi.getRankingGeneral(tipoResiduo)
     }
-
 
 }

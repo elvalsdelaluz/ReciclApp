@@ -54,4 +54,15 @@ object DateTimeHelper {
         return inicio to fin
     }
 
+    fun rangoMesPasado(): Pair<Date, Date> {
+        val mesPasado = LocalDate.now().minusMonths(1)
+
+        val (inicio, fin) = calcularRangoMes(
+            mesPasado.year,
+            mesPasado.monthValue
+        )
+
+        return Date(inicio) to Date(fin)
+    }
+
 }
