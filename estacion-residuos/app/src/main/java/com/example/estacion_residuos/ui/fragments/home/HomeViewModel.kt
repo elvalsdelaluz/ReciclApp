@@ -5,6 +5,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.example.estacion_residuos.data.local.dto.ScanPendiente
 import com.example.estacion_residuos.repository.BosqueRepository
 import com.example.estacion_residuos.repository.QuizRepository
 import kotlinx.coroutines.launch
@@ -33,14 +34,31 @@ class HomeViewModel(
     private val _bosqueClickeable = MutableLiveData<Boolean>()
     val bosqueClickeable: LiveData<Boolean> = _bosqueClickeable
 
+
+    private val _navegarAPregunta = MutableLiveData<NavegacionQuiz?>()
+    val navegarAPregunta: LiveData<NavegacionQuiz?> = _navegarAPregunta
+    private var scanPendiente: ScanPendiente? = null  //Pregunta pendiente
+
+
+
     fun cargarEstado(userId: Int) {
         viewModelScope.launch {
             val estado = bosqueRepo.obtenerEstado(userId)
             _estadoBosque.value = estado
 
-            val hayPendientes = quizRepo.hayPreguntasPendientes(userId)
+            scanPendiente = quizRepo.obtenerScanPendiente(userId)
+
             _bosqueClickeable.value =
-                hayPendientes && estado < BosqueRepository.ESTADO_FINAL
+                scanPendiente != null && estado < BosqueRepository.ESTADO_FINAL
         }
+    }
+
+    fun onBosqueClick() {
+        scanPendiente?.let {
+            _navegarAPregunta.value = NavegacionQuiz(scanId=it.scanId, tipoResiduo=it.tipoResiduo)
+        }
+    }
+    fun onNavegacionConsumida() {
+        _navegarAPregunta.value = null
     }
 }

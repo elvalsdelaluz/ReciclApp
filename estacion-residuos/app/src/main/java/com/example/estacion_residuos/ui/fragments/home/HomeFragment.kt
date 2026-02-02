@@ -1,22 +1,21 @@
 package com.example.estacion_residuos.ui.fragments.home
 
+import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
 import com.example.estacion_residuos.EstacionReciclajeApplication
 import com.example.estacion_residuos.R
 import com.example.estacion_residuos.data.session.SessionManager
 import com.example.estacion_residuos.databinding.FragmentHomeBinding
-import kotlinx.coroutines.launch
-
+import com.example.estacion_residuos.ui.game.QuizActivity
 
 class HomeFragment : Fragment(R.layout.fragment_home) {
 
@@ -30,6 +29,13 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             quizRepository = app.quizGameRepository
         )
     }
+    private val quizLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == Activity.RESULT_OK) {
+                SessionManager.getUserId(requireContext())
+                    ?.let(viewModel::cargarEstado)
+            }
+        }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -87,8 +93,22 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         }
 
         binding.ivBosque.setOnClickListener {
-            // navegar a Pregunta
+            // Navego a la Pregunta
+            viewModel.onBosqueClick()
         }
+
+        viewModel.navegarAPregunta.observe(viewLifecycleOwner) { nav ->
+            nav ?: return@observe
+
+            val intent = Intent(requireContext(), QuizActivity::class.java).apply {
+                putExtra("SCAN_ID", nav.scanId)
+                putExtra("TIPO_RESIDUO", nav.tipoResiduo.name)   //le saque el name
+            }
+
+            quizLauncher.launch(intent)
+            viewModel.onNavegacionConsumida()
+        }
+
     }
 
     override fun onDestroyView() {
