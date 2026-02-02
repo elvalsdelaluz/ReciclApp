@@ -7,5 +7,6 @@ import androidx.room.PrimaryKey
 data class Usuario(
     @PrimaryKey(autoGenerate = false) val userId: Int,
     val username: String,
-    val puntos: Int
+    @ColumnInfo(defaultValue = "0")
+    val puntos: Int = 0
 )

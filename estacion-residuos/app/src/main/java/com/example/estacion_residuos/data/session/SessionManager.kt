@@ -9,6 +9,8 @@ object SessionManager {
     private const val KEY_REFRESH_TOKEN = "refresh"
     private const val KEY_ID = "id"
     private const val KEY_USERNAME = "username"
+    private const val FIRST_LOGIN = "first_login"
+
 
     private fun prefs(context: Context) =
         context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
@@ -32,25 +34,35 @@ object SessionManager {
         prefs(context).edit {
             putInt(KEY_ID, id)
             putString(KEY_USERNAME, username)
+            putBoolean(FIRST_LOGIN, true)
         }
     }
-    fun getTokenAccess(context: Context): String? =
-        prefs(context).getString(KEY_ACCESS_TOKEN, null)
-    fun getTokenRefresh(context: Context): String? =
-        prefs(context).getString(KEY_REFRESH_TOKEN, null)
 
-    fun getUserId(context: Context): Int? =
-        if (prefs(context).contains(KEY_ID))
-            prefs(context).getInt(KEY_ID, -1)
-        else null
+        fun getTokenAccess(context: Context): String? =
+            prefs(context).getString(KEY_ACCESS_TOKEN, null)
 
-    fun getUsername(context: Context): String? =
-        prefs(context).getString(KEY_USERNAME, null)
+        fun getTokenRefresh(context: Context): String? =
+            prefs(context).getString(KEY_REFRESH_TOKEN, null)
 
-    fun isLoggedIn(context: Context): Boolean =
-        getTokenAccess(context) != null
+        fun getUserId(context: Context): Int? =
+            if (prefs(context).contains(KEY_ID))
+                prefs(context).getInt(KEY_ID, -1)
+            else null
 
-    fun clearSession(context: Context) {
-        prefs(context).edit { clear() }
-    }
+        fun getUsername(context: Context): String? =
+            prefs(context).getString(KEY_USERNAME, null)
+
+        fun isLoggedIn(context: Context): Boolean =
+            getTokenAccess(context) != null && getUserId(context) != -1
+
+        fun clearSession(context: Context) {
+            prefs(context).edit { clear() }
+        }
+
+        fun recentlyLogged(context: Context): Boolean =
+            prefs(context).getBoolean(FIRST_LOGIN, false)
+
+        fun markFirstLoginDone(context: Context) {
+            prefs(context).edit { putBoolean(FIRST_LOGIN, false) }
+        }
 }

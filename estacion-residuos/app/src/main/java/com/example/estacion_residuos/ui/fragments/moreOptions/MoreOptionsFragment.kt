@@ -24,7 +24,7 @@ class MoreOptionsFragment : Fragment(R.layout.fragment_more_options) {
 
         btnEstadisticas.setOnClickListener {
             findNavController()
-                .navigate(R.id.action_moreOptionsFragment_to_residuosStatsFragment)
+                .navigate(R.id.action_moreOptionsFragment_to_StatsFragment)
         }
 
         //btnMapa

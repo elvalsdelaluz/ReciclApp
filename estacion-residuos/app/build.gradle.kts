@@ -53,6 +53,7 @@ dependencies {
     implementation(libs.androidx.fragment.ktx)
     implementation(libs.androidx.media3.test.utils)
     implementation(libs.androidx.material3)
+    implementation(libs.play.services.location)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -81,10 +82,16 @@ dependencies {
     implementation("com.google.android.material:material:1.13.0")
 
     implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")
+    //Gestor de imagenes
+    implementation("com.github.bumptech.glide:glide:4.13.0")
     //Navegacion
     val navVersion = "2.7.1"
     implementation ("androidx.navigation:navigation-fragment-ktx:$navVersion")
     implementation ("androidx.navigation:navigation-ui-ktx:$navVersion")
     // Fix conflicto ML Kit
     implementation("com.google.android.datatransport:transport-runtime:2.2.6")
+    // google maps
+    implementation("com.google.android.gms:play-services-maps:17.0.0")
+    //Tap to welcome message
+    implementation("com.getkeepsafe.taptargetview:taptargetview:1.13.3")
 }

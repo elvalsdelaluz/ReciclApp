@@ -5,6 +5,11 @@
     app:startDestination="@id/homeFragment">
 
     <fragment
+        android:id="@+id/recyclingMapFragment"
+        android:name="com.example.estacion_residuos.ui.fragments.maps.RecyclingMapFragment"
+        android:label="RecyclingMapFragment" />
+
+    <fragment
         android:id="@+id/benefitFragment"
         android:name="com.example.estacion_residuos.ui.fragments.benefit.BenefitFragment"
         android:label="BenefitFragment">
@@ -16,7 +21,12 @@
     <fragment
         android:id="@+id/homeFragment"
         android:name="com.example.estacion_residuos.ui.fragments.home.HomeFragment"
-        android:label="HomeFragment" />
+        android:label="HomeFragment" >
+
+        <action
+            android:id="@+id/action_homeFragment_to_recyclingMapFragment"
+            app:destination="@id/recyclingMapFragment" />
+    </fragment>
 
     <fragment
         android:id="@+id/moreOptionsFragment"
@@ -27,8 +37,8 @@
             app:destination="@id/rankingFragment" />
 
         <action
-            android:id="@+id/action_moreOptionsFragment_to_residuosStatsFragment"
-            app:destination="@id/residuosStatsFragment" />
+            android:id="@+id/action_moreOptionsFragment_to_StatsFragment"
+            app:destination="@id/StatsFragment" />
     </fragment>
 
     <fragment
@@ -50,4 +60,9 @@
         android:id="@+id/canjesPuntosFragment"
         android:name="com.example.estacion_residuos.ui.fragments.canjes.CanjesPuntosFragment"
         android:label="CanjesPuntosFragment"/>
+
+    <fragment
+        android:id="@+id/StatsFragment"
+        android:name="com.example.estacion_residuos.ui.fragments.stats.StatsFragment"
+        android:label="StatsFragment"/>
 </navigation>

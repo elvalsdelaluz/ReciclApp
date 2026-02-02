@@ -5,7 +5,6 @@ import androidx.room.Query
 import com.example.estacion_residuos.data.local.dto.EstadisticaPuntosPorOrigen
 import com.example.estacion_residuos.data.local.dto.EstadisticaResiduo
 import com.example.estacion_residuos.data.local.entities.ResiduoEscaneado
-import com.example.estacion_residuos.repository.PuntosStatsRepository
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -48,4 +47,14 @@ interface ResiduoEscaneadoDao {
         ORDER BY totalPuntos DESC
     """)
     fun getPuntosPorTipoDeMaterialEnPeriodo(userId: Int, fechaInicio: Long, fechaFin: Long): Flow<List<EstadisticaPuntosPorOrigen>>
+
+
+    @Query("""
+        SELECT tipo as origen,
+        SUM(puntos) as totalPuntos
+        from residuos_escaneados
+        WHERE user_id = :userId
+        GROUP BY tipo
+    """)
+    fun getPuntosPorTipoMaterialHistorico(userId: Int): Flow<List<EstadisticaPuntosPorOrigen>>
 }

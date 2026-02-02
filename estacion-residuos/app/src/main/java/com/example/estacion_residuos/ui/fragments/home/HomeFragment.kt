@@ -6,27 +6,36 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
-import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.example.estacion_residuos.EstacionReciclajeApplication
 import com.example.estacion_residuos.R
 import com.example.estacion_residuos.data.session.SessionManager
 import com.example.estacion_residuos.databinding.FragmentHomeBinding
+import com.example.estacion_residuos.repository.UsuarioRepository
 import com.example.estacion_residuos.ui.game.QuizActivity
+import com.example.estacion_residuos.ui.fragments.maps.RecyclingMapDialogFragment
+import com.getkeepsafe.taptargetview.TapTarget
+import com.getkeepsafe.taptargetview.TapTargetView
+import kotlinx.coroutines.launch
 
 class HomeFragment : Fragment(R.layout.fragment_home) {
 
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
+    val idUser = SessionManager.getUserId(requireContext())!!
 
     private val viewModel: HomeViewModel by viewModels {
         val app = requireActivity().application as EstacionReciclajeApplication
         HomeViewModelFactory(
             bosqueRepository = app.bosqueRepository,
-            quizRepository = app.quizGameRepository
+            quizRepository = app.quizGameRepository,
+            usuarioRepo= app.usuarioRepository,
+            userId=idUser
         )
     }
     private val quizLauncher =
@@ -48,16 +57,14 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        //Mensaje de bienvenida al usuario (si recién inicia sesión)
+        view.post { showWelcomeOverlay() }
 
-        val ivProfile = view.findViewById<ImageView>(R.id.ivProfile)
-        val tvUsername = view.findViewById<TextView>(R.id.tvUsername)
-        ivProfile.setOnClickListener {
-            ProfileMenuDialog()
-                .show(parentFragmentManager, "ProfileMenu") }
-
-        //Saco los datos del usuario de la SHARED PREFERENCE
-        val username = SessionManager.getUsername(requireContext())
-        tvUsername.text = "$username"
+        binding.header.ivProfile.setOnClickListener {
+            ProfileMenuDialog().show(
+                parentFragmentManager, ProfileMenuDialog::class.java.simpleName
+            )
+        }
 
         //Muestro el menu con las opciones de ver insignias y  cerrar sesion
         binding.header.ivProfile.setOnClickListener {
@@ -87,29 +94,79 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             binding.ivBosque.setImageResource(imagenRes)
         }
 
-        viewModel.bosqueClickeable.observe(viewLifecycleOwner) { clickeable ->
-            binding.ivBosque.isClickable = clickeable
-            binding.ivBosque.alpha = if (clickeable) 1f else 0.6f
-        }
-
-        binding.ivBosque.setOnClickListener {
-            // Navego a la Pregunta
-            viewModel.onBosqueClick()
-        }
-
-        viewModel.navegarAPregunta.observe(viewLifecycleOwner) { nav ->
-            nav ?: return@observe
-
-            val intent = Intent(requireContext(), QuizActivity::class.java).apply {
-                putExtra("SCAN_ID", nav.scanId)
-                putExtra("TIPO_RESIDUO", nav.tipoResiduo.name)   //le saque el name
-            }
-
-            quizLauncher.launch(intent)
-            viewModel.onNavegacionConsumida()
-        }
-
+    viewModel.bosqueClickeable.observe(viewLifecycleOwner) { clickeable ->
+        binding.ivBosque.isClickable = clickeable
+        binding.ivBosque.alpha = if (clickeable) 1f else 0.6f
     }
+
+    binding.ivBosque.setOnClickListener {
+        // Navego a la Pregunta
+        viewModel.onBosqueClick()
+    }
+
+    viewModel.navegarAPregunta.observe(viewLifecycleOwner) { nav ->
+        nav ?: return@observe
+
+        val intent = Intent(requireContext(), QuizActivity::class.java).apply {
+            putExtra("SCAN_ID", nav.scanId)
+            putExtra("TIPO_RESIDUO", nav.tipoResiduo.name)   //le saque el name
+        }
+
+        quizLauncher.launch(intent)
+        viewModel.onNavegacionConsumida()
+    }
+
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.userUiState.collect { state ->
+                    binding.header.tvUsername.text = state.saludo
+                    binding.header.tvPoints.text = "${state.puntos} ★"
+                }
+            }
+        }
+        // Mapa con puntos de reciclaje
+        binding.btnRecyclingPoints.setOnClickListener {
+            val mapDialog = RecyclingMapDialogFragment()
+            mapDialog.show(parentFragmentManager, "recycling_map_dialog")
+        }
+    }
+
+    private fun getScanButton(): View? {
+        return requireActivity().findViewById(R.id.fabScanner)
+    }
+
+    private fun showWelcomeOverlay() {
+        if (SessionManager.recentlyLogged(requireContext())) {
+            val scanButton = getScanButton() ?: return
+            TapTargetView.showFor(
+                activity,
+                TapTarget.forView(
+                    scanButton,
+                    "¡Escaneá desde acá! ♻️",
+                    "Usá el botón central para escanear residuos.\n" +
+                            "Cada escaneo genera una trivia 🧠\n" +
+                            "Respondé bien y ganá puntos ⭐"
+                )
+                    .outerCircleColor(R.color.basura_verde)
+                    .targetCircleColor(android.R.color.white)
+                    .titleTextSize(26)
+                    .descriptionTextSize(18)
+                    .textColor(android.R.color.white)
+                    .drawShadow(true)
+                    .cancelable(true)
+                    .tintTarget(false),
+                object : TapTargetView.Listener() {
+                    override fun onOuterCircleClick(view: TapTargetView) { this.onTargetCancel(view) }
+                    override fun onTargetCancel(view: TapTargetView?) {
+                        SessionManager.markFirstLoginDone(requireContext())
+                        super.onTargetCancel(view)
+                    }
+                }
+            )
+        }
+    }
+
 
     override fun onDestroyView() {
         super.onDestroyView()

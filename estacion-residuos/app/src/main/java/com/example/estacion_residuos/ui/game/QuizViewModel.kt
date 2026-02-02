@@ -34,7 +34,7 @@ class QuizViewModel(
 
         viewModelScope.launch {
             val pregunta = preguntaRepo.obtenerPregunta(tipoResiduo)
-            pregunta?.let { _pregunta.postValue(it) }
+            _pregunta.postValue(pregunta)
         }
     }
     fun responder(respuestaUsuario: Boolean) {
@@ -43,30 +43,24 @@ class QuizViewModel(
         viewModelScope.launch(Dispatchers.IO) {
             val correcta = (respuestaUsuario == p.opcionCorrecta)
 
-            var usuario = usuarioRepo.getUsuarioById(userId)
-
-            if (usuario == null) {
-                usuarioRepo.insertar(
-                    Usuario(
-                        userId = userId,
-                        username = "User$userId",
-                        puntos = 0
-                    )
-                )
-                usuario = usuarioRepo.getUsuarioById(userId)
-                Log.d("USER_CREATED", usuario.toString())
-            }
-            juegoRepo.guardarJuego(
-                userId = userId,
-                scanId = scanId,
-                preguntaId = p.id,
-                correcta = correcta
-            )
+        viewModelScope.launch(Dispatchers.IO) { guardarResultado(p, correcta) }
             //Si la respuesta es correcta cambio el estado del bosque
             if (correcta) {
                 bosqueRepository.avanzarBosque(userId)
             }
-            _juegoFinalizado.postValue(true)
+       _juegoFinalizado.postValue(true)
+    }
+
         }
+    private suspend fun guardarResultado(
+        pregunta: Pregunta,
+        esCorrecta: Boolean
+    ) {
+        juegoRepo.guardarJuego(
+            userId = userId,
+            scanId = scanId,
+            preguntaId = pregunta.id,
+            correcta = esCorrecta
+        )
     }
 }

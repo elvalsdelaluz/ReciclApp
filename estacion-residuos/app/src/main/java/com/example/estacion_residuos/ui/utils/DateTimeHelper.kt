@@ -1,9 +1,11 @@
 package com.example.estacion_residuos.ui.utils
 
+import java.time.LocalDate
+import java.time.ZoneId
 import java.util.Calendar
 import java.util.Date
 
-class DateTimeHelper {
+object DateTimeHelper {
 
     fun ahora(): Date = Date()
 
@@ -33,6 +35,34 @@ class DateTimeHelper {
         cal.set(Calendar.MINUTE, 0)
         cal.set(Calendar.SECOND, 0)
         cal.set(Calendar.MILLISECOND, 0)
+    }
+
+     fun calcularRangoMes(year: Int, month: Int): Pair<Long, Long> {
+        val zone = ZoneId.systemDefault()
+
+        val inicio = LocalDate.of(year, month, 1)
+            .atStartOfDay(zone)
+            .toInstant()
+            .toEpochMilli()
+
+        val fin = LocalDate.of(year, month, 1)
+            .plusMonths(1)
+            .atStartOfDay(zone)
+            .toInstant()
+            .toEpochMilli() - 1
+
+        return inicio to fin
+    }
+
+    fun rangoMesPasado(): Pair<Date, Date> {
+        val mesPasado = LocalDate.now().minusMonths(1)
+
+        val (inicio, fin) = calcularRangoMes(
+            mesPasado.year,
+            mesPasado.monthValue
+        )
+
+        return Date(inicio) to Date(fin)
     }
 
 }

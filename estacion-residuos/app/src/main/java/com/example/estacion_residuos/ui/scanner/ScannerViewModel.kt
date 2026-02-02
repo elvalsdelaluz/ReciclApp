@@ -1,4 +1,5 @@
 package com.example.estacion_residuos.ui.scanner
+import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -6,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.estacion_residuos.data.models.TipoResiduo
 import com.example.estacion_residuos.repository.ResiduoEscaneadoRepository
 import com.example.estacion_residuos.repository.ResiduosRepository
+import com.example.estacion_residuos.repository.UsuarioRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -13,6 +15,7 @@ import kotlinx.coroutines.withContext
 class ScannerViewModel(
     private val residuosRepo: ResiduosRepository, // API
     private val escaneosRepo: ResiduoEscaneadoRepository, //ROOM
+    private val usuarioRepo: UsuarioRepository
 ) : ViewModel() {
 
     private val _qrResult = MutableLiveData<String?>()
@@ -58,6 +61,7 @@ class ScannerViewModel(
                         tipo = tipo,
                         puntos = puntos
                     )
+                    usuarioRepo.addPoints(userId, puntos)
                 }
                 _reclamoExitoso.postValue(true)
             } catch (e: Exception) {

@@ -5,8 +5,13 @@
     <uses-feature
         android:name="android.hardware.camera"
         android:required="false" />
+    <uses-feature
+        android:name="android.hardware.location.gps"
+        android:required="false" />
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <application
         android:usesCleartextTraffic="true"
         android:name=".EstacionReciclajeApplication"
@@ -18,6 +23,10 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Estacionresiduos">
+        <!-- Google Maps -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="@string/google_maps_key"/>
         <activity
             android:name=".ui.SplashActivity"
             android:exported="true">
@@ -33,6 +42,7 @@
         <activity android:name=".ui.scanner.ScannerActivity"/>
         <activity android:name=".ui.scanner.ManualResiduoActivity"/>
         <activity android:name=".ui.game.QuizActivity"/>
+        <activity android:name=".ui.maps.PublicRecyclingMapActivity"/>
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

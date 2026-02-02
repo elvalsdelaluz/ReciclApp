@@ -31,7 +31,7 @@ class ScannerActivity : AppCompatActivity() {
         private lateinit var binding: ActivityScannerBinding
         private val viewModel: ScannerViewModel by viewModels {
             val app = application as EstacionReciclajeApplication
-            ScannerViewModelFactory(app.residuosRepository, app.escaneosRepository)
+            ScannerViewModelFactory(app.residuosRepository, app.escaneosRepository, app.usuarioRepository)
         }
         private lateinit var cameraExecutor: ExecutorService
         private val barcodeScanner by lazy { BarcodeScanning.getClient() }

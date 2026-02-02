@@ -6,6 +6,7 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import com.example.estacion_residuos.R
 import com.example.estacion_residuos.data.local.entities.Beneficio
 
@@ -31,9 +32,31 @@ class BeneficiosAdapter (
         holder.titulo.text = item.titulo
         holder.descripcion.text = item.descripcion
         holder.puntosNeccesarios.text = item.puntosNecesarios.toString()
-        holder.img.setImageResource(R.drawable.img_menu_beneficio)
+        cargarImagen(holder, item)
         holder.itemView.setOnClickListener { onClick(item) }
     }
 
     override fun getItemCount() = items.size
+
+    private fun cargarImagen(holder: ViewHolder, item: Beneficio){
+        if (item.imgUrl.isNullOrEmpty()){
+            holder.img.setImageResource(R.drawable.arbol_beneficio_placeholder)
+        } else {
+            val srcImg: Any? =  verificarSrcImg(holder.itemView, item)
+            Glide.with(holder.itemView.context)
+                .load(srcImg)
+                .error(R.drawable.arbol_beneficio_placeholder)
+                .into(holder.img)
+        }
+    }
+
+    private fun verificarSrcImg(view: View, item: Beneficio): Any?{
+        if (item.imgUrl?.startsWith("drawable/") == true){ //Aunque no le pase null por la verificación anterior, por la definición de la entidad es necesario contemplar el caso
+            val context = view.context
+            val imgName = item.imgUrl.substringAfter("drawable/")
+            val resId = context.resources.getIdentifier(imgName, "drawable", context.packageName)
+            return if (resId != 0) resId else null
+        } else
+            return item.imgUrl
+    }
 }

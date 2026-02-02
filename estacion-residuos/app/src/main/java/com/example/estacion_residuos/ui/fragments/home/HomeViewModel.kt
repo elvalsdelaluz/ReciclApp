@@ -8,16 +8,25 @@ import androidx.lifecycle.viewModelScope
 import com.example.estacion_residuos.data.local.dto.ScanPendiente
 import com.example.estacion_residuos.repository.BosqueRepository
 import com.example.estacion_residuos.repository.QuizRepository
+import com.example.estacion_residuos.repository.UsuarioRepository
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 class HomeViewModelFactory(
     private val bosqueRepository: BosqueRepository,
-    private val quizRepository: QuizRepository
+    private val quizRepository: QuizRepository,
+    private val usuarioRepo: UsuarioRepository,
+    private val userId: Int
+
 ) : ViewModelProvider.Factory {
 
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         if (modelClass.isAssignableFrom(HomeViewModel::class.java)) {
-            return HomeViewModel(bosqueRepository, quizRepository) as T
+            return HomeViewModel(bosqueRepository, quizRepository, usuarioRepo, userId) as T
         }
         throw IllegalArgumentException("Unknown ViewModel")
     }
@@ -25,7 +34,9 @@ class HomeViewModelFactory(
 
 class HomeViewModel(
     private val bosqueRepo: BosqueRepository,
-    private val quizRepo: QuizRepository
+    private val quizRepo: QuizRepository,
+    private val usuarioRepo: UsuarioRepository,
+    private val userId: Int
 ) : ViewModel() {
 
     private val _estadoBosque = MutableLiveData<Int>()
@@ -61,4 +72,15 @@ class HomeViewModel(
     fun onNavegacionConsumida() {
         _navegarAPregunta.value = null
     }
+    val userUiState: StateFlow<HomeUserUiState> =
+        usuarioRepo.observeUsuario(userId)
+            .filterNotNull()
+            .map { usuario ->
+                HomeUserUiState(saludo = "Hola, ${usuario.username}", puntos = usuario.puntos)
+            }
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(5_000),
+                initialValue = HomeUserUiState()
+            )
 }

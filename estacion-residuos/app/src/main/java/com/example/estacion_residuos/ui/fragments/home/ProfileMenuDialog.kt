@@ -1,59 +1,38 @@
 package com.example.estacion_residuos.ui.fragments.home
 
-import android.content.Intent
-import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.fragment.app.DialogFragment
 import com.example.estacion_residuos.R
-import com.example.estacion_residuos.data.session.SessionManager
-import com.example.estacion_residuos.ui.auth.LoginActivity
+import androidx.fragment.app.activityViewModels
+import com.example.estacion_residuos.databinding.DialogMenuProfileBinding
+import com.example.estacion_residuos.ui.auth.AuthViewModel
 
-class ProfileMenuDialog : DialogFragment() {
+class ProfileMenuDialog : DialogFragment(R.layout.dialog_menu_profile) {
 
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View {
-        return inflater.inflate(R.layout.dialog_menu_profile, container, false)
-    }
+    private var _binding: DialogMenuProfileBinding? = null
+    private val binding get() = _binding!!
 
-    override fun onStart() {
-        super.onStart()
-        dialog?.window?.setLayout(
-            ViewGroup.LayoutParams.MATCH_PARENT,
-            ViewGroup.LayoutParams.MATCH_PARENT
-        )
-        dialog?.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-    }
+    private val authViewModel: AuthViewModel by activityViewModels()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        _binding = DialogMenuProfileBinding.bind(view)
 
-        val ivClose = view.findViewById<ImageView>(R.id.ivClose)
-        val tvLogout = view.findViewById<TextView>(R.id.tvLogout)
-
-        ivClose.setOnClickListener {
+        binding.ivClose.setOnClickListener {
             dismiss()
         }
 
-        tvLogout.setOnClickListener {
-            SessionManager.clearSession(requireContext())
-
-            val intent = Intent(requireContext(), LoginActivity::class.java)
-            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-            startActivity(intent)
+        binding.tvLogout.setOnClickListener {
+            authViewModel.logout(requireContext())
+            dismissAllowingStateLoss()
         }
-
     }
 
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
 }
-
-
-
