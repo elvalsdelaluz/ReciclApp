@@ -2,7 +2,6 @@ package com.example.estacion_residuos.data.session
 
 import android.content.Context
 import androidx.core.content.edit
-import org.mockito.ArgumentMatchers.contains
 
 object SessionManager {
     private const val PREF_NAME = "user_session"
@@ -60,7 +59,7 @@ object SessionManager {
             prefs(context).edit { clear() }
         }
 
-        fun isFirstLogin(context: Context): Boolean =
+        fun recentlyLogged(context: Context): Boolean =
             prefs(context).getBoolean(FIRST_LOGIN, false)
 
         fun markFirstLoginDone(context: Context) {
