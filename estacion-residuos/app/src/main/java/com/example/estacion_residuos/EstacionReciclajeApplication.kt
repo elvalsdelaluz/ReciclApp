@@ -4,6 +4,7 @@ import android.app.Application
 import com.example.estacion_residuos.data.local.db.DatabaseProvider
 import com.example.estacion_residuos.data.local.db.seed.DatabaseSeed
 import com.example.estacion_residuos.data.remote.RetrofitClient
+import com.example.estacion_residuos.data.remote.ServicioMailBeneficiosRetrofit
 import com.example.estacion_residuos.repository.BeneficioRepository
 import com.example.estacion_residuos.repository.BosqueRepository
 import com.example.estacion_residuos.repository.CanjeRepository
@@ -39,6 +40,7 @@ class EstacionReciclajeApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         RetrofitClient.init(this)
+        ServicioMailBeneficiosRetrofit.init(this)
         DatabaseSeed.seedPreguntasIfNeeded(this)
     }
 }
