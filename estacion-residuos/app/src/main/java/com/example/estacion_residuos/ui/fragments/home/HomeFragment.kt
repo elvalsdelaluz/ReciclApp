@@ -118,11 +118,6 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                 }
             }
         }
-        // Mapa con puntos de reciclaje
-        binding.btnRecyclingPoints.setOnClickListener {
-            val mapDialog = RecyclingMapDialogFragment()
-            mapDialog.show(parentFragmentManager, "recycling_map_dialog")
-        }
     }
 
     private fun getScanButton(): View? {
