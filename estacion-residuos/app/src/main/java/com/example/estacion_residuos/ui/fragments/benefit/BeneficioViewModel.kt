@@ -18,10 +18,10 @@ class BeneficioViewModel(private val userId: Int, private val repository: Benefi
     val listaBeneficios: LiveData<List<Beneficio>> = repository.getBeneficiosDisponibles().asLiveData()
     private val _estadoCanje = MutableLiveData<Result<Unit>>()
     val estadoCanje: LiveData<Result<Unit>> = _estadoCanje
-    fun realizarCanje(beneficio: Beneficio){
+    fun realizarCanje(beneficio: Beneficio, email: String){
         viewModelScope.launch {
             val result = withContext(Dispatchers.IO){
-                canjeRepository.realizarCanje(userId, beneficio)
+                canjeRepository.realizarCanje(userId, email, beneficio)
             }
             _estadoCanje.value = result
         }
