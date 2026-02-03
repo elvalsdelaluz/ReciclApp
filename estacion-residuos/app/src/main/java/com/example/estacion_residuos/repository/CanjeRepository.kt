@@ -1,5 +1,6 @@
 package com.example.estacion_residuos.repository
 
+import com.example.estacion_residuos.data.exception.BeneficioException
 import com.example.estacion_residuos.data.local.dao.CanjeDao
 import com.example.estacion_residuos.data.local.dao.UsuarioDao
 import com.example.estacion_residuos.data.local.dto.CanjeConBeneficio
@@ -22,26 +23,23 @@ class CanjeRepository (
     fun getCanjesPorPeriodo(userId: Int, desde: Date, hasta: Date): Flow<List<CanjeConBeneficio>> = canjeDao.getCanjesEntreFechas(userId, desde, hasta)
 
     suspend fun realizarCanje(userId:Int, email: String, beneficio: Beneficio): Result<Unit>{
-        if (usuarioDao.getPuntosById(userId) >= beneficio.puntosNecesarios){
-            return try {
-                val response = canjeApiRepository.reclamarBeneficioPuntos(email) //Enviamos el email y una vez eso se registra el canje
-
-                if (response.success){
-                    usuarioDao.descontarPuntos(userId, beneficio.puntosNecesarios)
-                    val canje = Canje(
-                        userId = userId,
-                        beneficioId = beneficio.beneficioId,
-                        timestamp = Date()
-                    )
-                    insert(canje)
-                    Result.success(Unit)
-                } else Result.failure(Exception(response.message))
-
-            } catch (e: Exception){
-                Result.failure(e)
-            }
-        } else {
-            return Result.failure(exception = Exception()) //TODO(exceptions): colocar las excepciones personalizadas
+        if (usuarioDao.getPuntosById(userId) < beneficio.puntosNecesarios){
+            throw BeneficioException.PuntosInsuficientes
         }
+
+        val response = canjeApiRepository.reclamarBeneficioPuntos(email) //Enviamos el email y una vez eso se registra el canje
+
+        if (!response.success) throw BeneficioException.ServerError
+
+        usuarioDao.descontarPuntos(userId, beneficio.puntosNecesarios)
+
+        val canje = Canje(
+            userId = userId,
+            beneficioId = beneficio.beneficioId,
+            timestamp = Date()
+        )
+        insert(canje)
+        return Result.success(Unit)
     }
+
 }

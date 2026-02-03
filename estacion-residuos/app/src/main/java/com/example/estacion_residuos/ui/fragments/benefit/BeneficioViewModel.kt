@@ -8,6 +8,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.asLiveData
 import androidx.lifecycle.viewModelScope
+import com.example.estacion_residuos.data.exception.BeneficioException
 import com.example.estacion_residuos.data.local.entities.Beneficio
 import com.example.estacion_residuos.repository.CanjeRepository
 import kotlinx.coroutines.Dispatchers
@@ -20,10 +21,15 @@ class BeneficioViewModel(private val userId: Int, private val repository: Benefi
     val estadoCanje: LiveData<Result<Unit>> = _estadoCanje
     fun realizarCanje(beneficio: Beneficio, email: String){
         viewModelScope.launch {
-            val result = withContext(Dispatchers.IO){
-                canjeRepository.realizarCanje(userId, email, beneficio)
+            try{
+                val result = withContext(Dispatchers.IO){
+                    canjeRepository.realizarCanje(userId, email, beneficio)
+                }
+                _estadoCanje.value = result
+            } catch (e: BeneficioException){
+                _estadoCanje.value = Result.failure(e)
             }
-            _estadoCanje.value = result
+
         }
     }
 }
