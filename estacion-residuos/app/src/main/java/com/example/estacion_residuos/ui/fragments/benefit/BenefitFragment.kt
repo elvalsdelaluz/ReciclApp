@@ -4,6 +4,7 @@ import android.app.AlertDialog
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
+import android.util.Patterns
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -105,19 +106,32 @@ class BenefitFragment : Fragment() {
             .create()
 
         dialogBinding.txtDialogMensaje.text =
-            "Vas a canjear '${beneficio.titulo}' por ${beneficio.puntosNecesarios}."
+            "Ingresa tu email para reclamar: ${beneficio.titulo} por ${beneficio.puntosNecesarios}. \nDetalle: ${beneficio.descripcion}"
 
         dialogBinding.btnCancelar.setOnClickListener {
             dialog.dismiss()
         }
 
         dialogBinding.btnConfirmar.setOnClickListener {
-            viewModel.realizarCanje(beneficio)
-            dialog.dismiss()
+            val email = dialogBinding.etEmailBeneficio.text.toString().trim()
+            if (validarEmail(email, dialogBinding)){
+                viewModel.realizarCanje(beneficio, email)
+                dialog.dismiss()
+            }
         }
 
         dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         dialog.show()
+    }
+
+    private fun validarEmail(email: String, dialogBinding: DialogConfirmacionBeneficioBinding): Boolean{
+        if (email.isEmpty() || !Patterns.EMAIL_ADDRESS.matcher(email).matches()){
+            dialogBinding.tilEmail.error = "Se requiere un formato de email válido (obligatorio)"
+            return false
+        } else {
+            dialogBinding.tilEmail.error = null
+            return true
+        }
     }
 
     override fun onDestroyView() {
