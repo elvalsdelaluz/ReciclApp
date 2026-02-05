@@ -2,6 +2,7 @@ package com.example.estacion_residuos.ui.fragments.home
 
 import android.app.Activity
 import android.content.Intent
+import android.graphics.PointF
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -14,6 +15,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.estacion_residuos.EstacionReciclajeApplication
 import com.example.estacion_residuos.R
+import com.example.estacion_residuos.data.models.PoligonoNormalizado
 import com.example.estacion_residuos.data.session.SessionManager
 import com.example.estacion_residuos.databinding.FragmentHomeBinding
 import com.example.estacion_residuos.repository.UsuarioRepository
@@ -87,27 +89,92 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             binding.ivBosque.setImageResource(imagenRes)
         }
 
-    viewModel.bosqueClickeable.observe(viewLifecycleOwner) { clickeable ->
-        binding.ivBosque.isClickable = clickeable
-        binding.ivBosque.alpha = if (clickeable) 1f else 0.6f
-    }
+        //Ilumino una parte del bosque
+        val lagoPoligono = PoligonoNormalizado( listOf(
+                PointF(0.2734375f, 0.6953125f),
+                PointF(0.3154297f, 0.6738281f),
+                PointF(0.3291016f, 0.6513672f),
+                PointF(0.3710938f, 0.6396484f),
+                PointF(0.3798828f, 0.6220703f),
+                PointF(0.4023438f, 0.609375f),
+                PointF(0.40625f,   0.59375f),
+                PointF(0.3994141f, 0.5732422f),
+                PointF(0.4023438f, 0.5439453f),
+                PointF(0.3955078f, 0.5263672f),
+                PointF(0.3867188f, 0.5175781f),
+                PointF(0.4003906f, 0.4912109f),
+                PointF(0.4003906f, 0.4755859f),
+                PointF(0.3925781f, 0.4638672f),
+                PointF(0.3710938f, 0.4550781f),
+                PointF(0.3623047f, 0.4482422f),
+                PointF(0.390625f,  0.4423828f),
+                PointF(0.4111328f, 0.4560547f),
+                PointF(0.4443359f, 0.4619141f),
+                PointF(0.4619141f, 0.4648438f),
+                PointF(0.5048828f, 0.4824219f),
+                PointF(0.5244141f, 0.4912109f),
+                PointF(0.53125f,   0.5039063f),
+                PointF(0.5175781f, 0.5205078f),
+                PointF(0.5107422f, 0.5400391f),
+                PointF(0.5117188f, 0.5595703f),
+                PointF(0.5263672f, 0.5732422f),
+                PointF(0.5507813f, 0.5820313f),
+                PointF(0.59375f,   0.5849609f),
+                PointF(0.6025391f, 0.5869141f),
+                PointF(0.6132813f, 0.5996094f),
+                PointF(0.6308594f, 0.6074219f),
+                PointF(0.6669922f, 0.6113281f),
+                PointF(0.6845703f, 0.6220703f),
+                PointF(0.7226563f, 0.6357422f),
+                PointF(0.7207031f, 0.65625f),
+                PointF(0.7294922f, 0.6689453f),
+                PointF(0.7519531f, 0.6796875f),
+                PointF(0.7695313f, 0.6914063f),
+                PointF(0.7558594f, 0.7021484f),
+                PointF(0.6914063f, 0.7353516f),
+                PointF(0.6621094f, 0.7509766f),
+                PointF(0.6005859f, 0.7783203f),
+                PointF(0.5419922f, 0.8115234f),
+                PointF(0.5205078f, 0.8203125f),
+                PointF(0.5019531f, 0.8232422f),
+                PointF(0.4736328f, 0.8095703f),
+                PointF(0.4238281f, 0.7802734f),
+                PointF(0.3505859f, 0.7402344f)
+            )
+        )
 
-    binding.ivBosque.setOnClickListener {
-        // Navego a la Pregunta
-        viewModel.onBosqueClick()
-    }
 
-    viewModel.navegarAPregunta.observe(viewLifecycleOwner) { nav ->
-        nav ?: return@observe
+        binding.lagoInteractivo.setPuntosNormalizados(lagoPoligono.puntos)
+        binding.lagoInteractivo.startParpadeo()
 
-        val intent = Intent(requireContext(), QuizActivity::class.java).apply {
-            putExtra("SCAN_ID", nav.scanId)
-            putExtra("TIPO_RESIDUO", nav.tipoResiduo.name)   //solo anda con el name
+        binding.lagoInteractivo.onPoligonoClick = {
+            binding.lagoInteractivo.stopParpadeo()
+            viewModel.onBosqueClick()
         }
+
+        //Hago clicleable al bosque
+        /*
+       viewModel.bosqueClickeable.observe(viewLifecycleOwner) { clickeable ->
+           binding.ivBosque.isClickable = clickeable
+           binding.ivBosque.alpha = if (clickeable) 1f else 0.6f
+       }
+
+       binding.ivBosque.setOnClickListener {
+           // Navego a la Pregunta
+           viewModel.onBosqueClick()
+       }
+       */
+        viewModel.navegarAPregunta.observe(viewLifecycleOwner) { nav ->
+            nav ?: return@observe
+
+            val intent = Intent(requireContext(), QuizActivity::class.java).apply {
+                putExtra("SCAN_ID", nav.scanId)
+                putExtra("TIPO_RESIDUO", nav.tipoResiduo.name)   //solo anda con el name
+            }
 
         quizLauncher.launch(intent)
         viewModel.onNavegacionConsumida()
-    }
+        }
 
 
         viewLifecycleOwner.lifecycleScope.launch {
