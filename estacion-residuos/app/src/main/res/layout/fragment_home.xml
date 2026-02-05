@@ -24,7 +24,17 @@
         android:src="@drawable/bosque1"
         app:layout_constraintTop_toBottomOf="@id/header"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        app:layout_constraintEnd_toEndOf="parent"
+        android:scaleType="fitXY"/>
+
+    <com.example.estacion_residuos.ui.views.PoligonoInteractivoView
+        android:id="@+id/lagoInteractivo"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toTopOf="@id/ivBosque"
+        app:layout_constraintBottom_toBottomOf="@id/ivBosque"
+        app:layout_constraintStart_toStartOf="@id/ivBosque"
+        app:layout_constraintEnd_toEndOf="@id/ivBosque"/>
 
     <Button
         android:id="@+id/btnRecyclingPoints"
