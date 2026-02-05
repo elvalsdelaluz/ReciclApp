@@ -1,22 +1,23 @@
 package com.example.estacion_residuos.ui.fragments.listScans
 
+import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.annotation.RequiresApi
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import com.example.estacion_residuos.EstacionReciclajeApplication
-import com.example.estacion_residuos.R
 import com.example.estacion_residuos.data.session.SessionManager
 import com.example.estacion_residuos.databinding.FragmentListScansBinding
 import com.example.estacion_residuos.repository.QuizRepository
 import com.example.estacion_residuos.repository.ResiduoEscaneadoRepository
+import com.example.estacion_residuos.ui.utils.TapTargetUtils
+
 class ListScansViewModelFactory(
     private val escaneosRepo: ResiduoEscaneadoRepository,
     private val quizRepository: QuizRepository
@@ -54,6 +55,7 @@ class ListScansFragment : Fragment() {
         return binding.root
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -64,9 +66,17 @@ class ListScansFragment : Fragment() {
 
         SessionManager.getUserId(requireContext())
             ?.let(viewModel::loadScans)
+        binding.ivInfo.setOnClickListener {
+            TapTargetUtils.showInfoOverlay(
+                activity = requireActivity(),
+                targetView = binding.ivInfo,
+                title = "Aquí ves los escaneos realizados, estado actual y puntos obtenidos.",
+                description ="Recuerda que tienes un día para contestar la pregunta asignada a cada escaneo ⏱️"
+            )
+        }
     }
 
-    private fun setupRecycler() {
+        private fun setupRecycler() {
         binding.recyclerResiduos.apply {
             adapter = this@ListScansFragment.adapter
             layoutManager = LinearLayoutManager(requireContext())

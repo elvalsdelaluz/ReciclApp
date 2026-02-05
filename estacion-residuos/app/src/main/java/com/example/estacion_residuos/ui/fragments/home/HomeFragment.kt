@@ -16,11 +16,8 @@ import com.example.estacion_residuos.EstacionReciclajeApplication
 import com.example.estacion_residuos.R
 import com.example.estacion_residuos.data.session.SessionManager
 import com.example.estacion_residuos.databinding.FragmentHomeBinding
-import com.example.estacion_residuos.repository.UsuarioRepository
 import com.example.estacion_residuos.ui.game.QuizActivity
-import com.example.estacion_residuos.ui.fragments.maps.RecyclingMapDialogFragment
-import com.getkeepsafe.taptargetview.TapTarget
-import com.getkeepsafe.taptargetview.TapTargetView
+import com.example.estacion_residuos.ui.utils.TapTargetUtils
 import kotlinx.coroutines.launch
 
 class HomeFragment : Fragment(R.layout.fragment_home) {
@@ -59,8 +56,9 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         //Mensaje de bienvenida al usuario (si recién inicia sesión)
-        view.post { showWelcomeOverlay() }
-
+        TapTargetUtils.showWelcomeScanOverlay(
+            activity = requireActivity(),context = requireContext(),targetView = getScanButton()
+        )
         //Muestro el menu con las opciones de ver insignias y  cerrar sesion
         binding.header.ivProfile.setOnClickListener {
             ProfileMenuDialog().show(
@@ -120,40 +118,10 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         }
     }
 
-    private fun getScanButton(): View? {
+    private fun getScanButton(): View {
         return requireActivity().findViewById(R.id.fabScanner)
     }
 
-    private fun showWelcomeOverlay() {
-        if (SessionManager.recentlyLogged(requireContext())) {
-            val scanButton = getScanButton() ?: return
-            TapTargetView.showFor(
-                activity,
-                TapTarget.forView(
-                    scanButton,
-                    "¡Escaneá desde acá! ♻️",
-                    "Usá el botón central para escanear residuos.\n" +
-                            "Cada escaneo genera una trivia 🧠\n" +
-                            "Respondé bien y ganá puntos ⭐"
-                )
-                    .outerCircleColor(R.color.basura_verde)
-                    .targetCircleColor(android.R.color.white)
-                    .titleTextSize(26)
-                    .descriptionTextSize(18)
-                    .textColor(android.R.color.white)
-                    .drawShadow(true)
-                    .cancelable(true)
-                    .tintTarget(false),
-                object : TapTargetView.Listener() {
-                    override fun onOuterCircleClick(view: TapTargetView) { this.onTargetCancel(view) }
-                    override fun onTargetCancel(view: TapTargetView?) {
-                        SessionManager.markFirstLoginDone(requireContext())
-                        super.onTargetCancel(view)
-                    }
-                }
-            )
-        }
-    }
 
 
     override fun onDestroyView() {
