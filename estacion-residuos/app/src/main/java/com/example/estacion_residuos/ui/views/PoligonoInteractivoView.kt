@@ -13,6 +13,7 @@ import android.graphics.Region
 import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
+import com.example.estacion_residuos.data.models.ZonaBosque
 
 class PoligonoInteractivoView @JvmOverloads constructor(
     context: Context,
@@ -26,35 +27,57 @@ class PoligonoInteractivoView @JvmOverloads constructor(
     - anima (titilar)
     No sabe nada de preguntas, quiz, viewmodels, nada.
     */
+    private val path = Path()
+    private val region = Region()
+    private var puntos: List<PointF> = emptyList()
+    private var bordeAnimator: ValueAnimator? = null
+    var onPoligonoClick: (() -> Unit)? = null
 
-    private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#287258")
+    //PINCELES
+
+    // Este pincel rellenará el lago con una "luz" muy sutil
+    private val lightFillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        //color =  Color.parseColor("#339e9a53")
         style = Paint.Style.FILL
-        alpha = 200
+        // El secreto es este alpha bajo.
+        // 0 es invisible, 255 es sólido.
+        // Prueba valores entre 30 (muy sutil) y 80 (más lechoso).
+        alpha = 40
     }
 
     //Para puntear el borde
     private val borderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#17362B")
+        //color =  Color.parseColor("#339e9a53")
         style = Paint.Style.STROKE
-        strokeWidth = 6f
-        alpha = 255
+        strokeWidth = 4f
+        alpha = 60
         pathEffect = DashPathEffect(
-            floatArrayOf(20f, 15f), // largo guión, espacio
+            floatArrayOf(15f, 10f), // largo guión, espacio
             0f
         )
     }
+    fun setPoligono(poligono: ZonaBosque) {
+        this.puntos = poligono.puntos
 
-    private val path = Path()
-    private val region = Region()
+        // 1. Limpiamos y validamos el color
+        val colorHex = poligono.colorHex.trim()
+        val colorFinal = try {
+            if (colorHex.startsWith("#")) {
+                Color.parseColor(colorHex)
+            } else {
+                Color.parseColor("#$colorHex")
+            }
+        } catch (e: Exception) {
+            // Si el color falla, usamos un verde agua por defecto
+            Color.rgb(72, 216, 122)
+        }
 
-    private var puntos: List<PointF> = emptyList()
+        lightFillPaint.color = colorFinal
+        borderPaint.color = colorFinal
 
-    private var bordeAnimator: ValueAnimator? = null
-    var onPoligonoClick: (() -> Unit)? = null
-
-    fun setPuntosNormalizados(puntos: List<PointF>) {
-        this.puntos = puntos
+        // Resetear alfas por defecto al cambiar de polígono
+        lightFillPaint.alpha = 40
+        borderPaint.alpha = 80
         recalcularPath()
         invalidate()
     }
@@ -79,9 +102,10 @@ class PoligonoInteractivoView @JvmOverloads constructor(
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
-        // Si algún día querés fill:
-        //canvas.drawPath(path, fillPaint)
-
+        if (puntos.isEmpty()) return
+        canvas.drawPath(path, lightFillPaint)
+        // Dibujamos en capas: Brillo -> Relleno -> Borde
+        //canvas.drawPath(path, glowPaint)
         // Borde punteado
         canvas.drawPath(path, borderPaint)
     }
@@ -107,27 +131,31 @@ class PoligonoInteractivoView @JvmOverloads constructor(
                 return true
             }
         }
-        return false
+        //return false
+        return super.onTouchEvent(event)
     }
 
     fun startParpadeo() {
         bordeAnimator?.cancel()
-        val bordeAnimator = ValueAnimator.ofInt(80, 255).apply {
-            duration = 700
+        bordeAnimator = ValueAnimator.ofInt(50, 180).apply {
+            duration = 1200
             repeatMode = ValueAnimator.REVERSE
             repeatCount = ValueAnimator.INFINITE
             addUpdateListener {
-                borderPaint.alpha = it.animatedValue as Int
+                val value = it.animatedValue as Int
+                borderPaint.alpha = value
+                lightFillPaint.alpha = value/2  // El resplandor parpadea más sutilmente
                 invalidate()
             }
         }
-        bordeAnimator.start()
+        bordeAnimator?.start()
     }
 
     fun stopParpadeo() {
         bordeAnimator?.cancel()
         bordeAnimator = null
-        borderPaint.alpha = 255
+        lightFillPaint.alpha = 120
+        borderPaint.alpha = 60
         invalidate()
     }
 }
