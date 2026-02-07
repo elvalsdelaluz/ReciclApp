@@ -3,6 +3,7 @@ package com.example.estacion_residuos.data.remote
 import android.content.Context
 import com.example.estacion_residuos.data.remote.model.auth.AuthApi
 import com.example.estacion_residuos.data.remote.model.auth.AuthInterceptor
+import com.example.estacion_residuos.data.remote.model.auth.TokenAuthenticator
 import com.example.estacion_residuos.data.remote.model.ranking.RankingApi
 import com.example.estacion_residuos.data.remote.model.residuoStat.ResiduoStatApi
 import com.example.estacion_residuos.data.remote.model.userData.UserDataApi
@@ -30,10 +31,23 @@ object RetrofitClient {
     }
     private lateinit var client: OkHttpClient
 
+    private fun createRefreshApi(): AuthApi {
+        val basicClient = OkHttpClient.Builder().build()
+        return Retrofit.Builder()
+            .baseUrl(BASE_URL)
+            .client(basicClient)
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+            .create(AuthApi::class.java)
+    }
+
     fun init (context: Context){
+        val refreshApi = createRefreshApi()
+
         client = OkHttpClient.Builder()
             .addInterceptor(logging)
             .addInterceptor(AuthInterceptor(context))
+            .authenticator(TokenAuthenticator(context, refreshApi)) // Agregamos el authenticator
             .build()
 
         retrofit = Retrofit.Builder()

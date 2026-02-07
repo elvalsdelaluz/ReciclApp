@@ -13,6 +13,11 @@ class AuthInterceptor(
 
     override fun intercept(chain: Interceptor.Chain): Response {
 
+        val path = chain.request().url.encodedPath
+        if (path.contains("login") || path.contains("refresh") || path.contains("signup")) {
+            return chain.proceed(chain.request())
+        }
+
         val token = SessionManager.getTokenAccess(appContext)
 
         val requestBuilder = chain.request().newBuilder()

@@ -2,6 +2,7 @@ package com.example.estacion_residuos.data.remote.model.auth
 
 import android.content.Context
 import com.example.estacion_residuos.data.session.SessionManager
+import com.example.estacion_residuos.ui.auth.AuthEvents
 import kotlinx.coroutines.runBlocking
 import okhttp3.Authenticator
 import okhttp3.Request
@@ -18,7 +19,7 @@ class TokenAuthenticator(
         val refreshToken = SessionManager.getTokenRefresh(context) ?: return null
 
         // 2. Intentamos refrescar el token
-        val refreshResponse = runBlocking {
+        val refreshResponse = kotlinx.coroutines.runBlocking {
             authApi.refreshToken(RefreshRequest(refreshToken))
         }
 
@@ -35,9 +36,9 @@ class TokenAuthenticator(
             } else null
         } else {
             // 5. Si el refresh también falla (401), el refresh token expiró.
-            //Cierro sesion
             SessionManager.clearSession(context)
-            null
+            AuthEvents.triggerLogout()
+            return null
         }
     }
 }
