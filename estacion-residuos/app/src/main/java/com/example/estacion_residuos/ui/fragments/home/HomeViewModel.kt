@@ -54,6 +54,9 @@ class HomeViewModel(
     }
     fun onNavegacionConsumida() {
         _navegarAPregunta.value = null
+        // Opcional: podrías poner _bosqueClickeable.value = false aquí
+        // para que desaparezca el parpadeo apenas haces click
+        _bosqueClickeable.value = false
     }
     val userUiState: StateFlow<HomeUserUiState> =
         usuarioRepo.observeUsuario(userId)
