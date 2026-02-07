@@ -14,14 +14,14 @@ class QuizRepository(
         userId: Int,
         scanId: Long,
         preguntaId: Long,
-        correcta: Boolean
+        estado: EstadoJuego
     ) {
         quizDao.insertJuego(
             Juego(
                 userId = userId,
                 scanId = scanId,
                 preguntaId = preguntaId,
-                respondioCorrecto = correcta
+                estado = estado
             )
         )
     }
@@ -29,19 +29,31 @@ class QuizRepository(
         val ahora = System.currentTimeMillis()
         //val unDia = 24 * 60 * 60 * 1000
         val unDia = 10 * 60 * 1000   //se vence en 10min
+        val estado = quizDao.estadoJuegoPorScan(scan.id)
+
+        // Nunca se jugó y ya venció
+        if (estado == null && ahora > scan.fecha + unDia) {
+            return EstadoJuego.VENCIDA
+        }
+
+        // Si hay estado guardado, lo devuelvo
+        return estado ?: EstadoJuego.PENDIENTE
+        /*
 
         if (ahora > scan.fecha + unDia) {
             val estado = quizDao.estadoJuegoPorScan(scan.id)
             if (estado == null) {
-                return EstadoJuego.VENCIDO
+                return EstadoJuego.VENCIDA
             }
         }
         return when (quizDao.estadoJuegoPorScan(scan.id)) {
-            true -> EstadoJuego.GANADO
-            false -> EstadoJuego.PERDIDO
-            null -> EstadoJuego.NO_JUGADO
+            true -> EstadoJuego.CORRECTA
+            false -> EstadoJuego.INCORRECTA
+            null -> EstadoJuego.PENDIENTE
         }
+         */
     }
+
 
     suspend fun obtenerPuntaje(userId: Int): Int {
         return quizDao.obtenerPuntajeUsuario(userId) ?: 0
