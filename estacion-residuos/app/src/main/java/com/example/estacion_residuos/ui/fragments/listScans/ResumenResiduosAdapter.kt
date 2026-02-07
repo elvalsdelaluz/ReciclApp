@@ -38,10 +38,10 @@ class ResumenResiduosAdapter: ListAdapter<ResiduoEscaneadoUi, ResumenResiduosAda
         private fun mostrarEstado(estado: EstadoJuego) = with(binding){
             resetEstados()
             when (estado) {
-                EstadoJuego.NO_JUGADO -> tvPendiente.isVisible = true
-                EstadoJuego.GANADO -> tvResultadoGanado.isVisible = true
-                EstadoJuego.PERDIDO -> tvResultadoPerdido.isVisible = true
-                EstadoJuego.VENCIDO -> tvVencido.isVisible = true
+                EstadoJuego.PENDIENTE -> tvPendiente.isVisible = true
+                EstadoJuego.CORRECTA -> tvResultadoGanado.isVisible = true
+                EstadoJuego.INCORRECTA -> tvResultadoPerdido.isVisible = true
+                EstadoJuego.VENCIDA -> tvVencido.isVisible = true
             }
         }
     }
