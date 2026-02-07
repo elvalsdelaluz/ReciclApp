@@ -5,6 +5,7 @@ import androidx.room.Index
 import androidx.room.PrimaryKey
 import com.example.estacion_residuos.data.local.entities.Pregunta
 import com.example.estacion_residuos.data.local.entities.Usuario
+import com.example.estacion_residuos.data.models.EstadoJuego
 
 @Entity(
     tableName = "juegos",
@@ -24,7 +25,8 @@ import com.example.estacion_residuos.data.local.entities.Usuario
     ],
     indices = [
         Index("preguntaId"),
-        Index("userId")
+        Index("userId"),
+        Index("scanId")
     ]
 )
 data class Juego(
@@ -34,8 +36,7 @@ data class Juego(
     val userId: Int,        // Usuario que juega
     val scanId: Long,        // Contexto del juego
     val preguntaId: Long,    // Pregunta jugada
-
-    val respondioCorrecto: Boolean,
-
+    val estado: EstadoJuego,
+    //val respondioCorrecto: Boolean
     val fecha: Long = System.currentTimeMillis()
 )
