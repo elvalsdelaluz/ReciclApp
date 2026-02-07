@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.estacion_residuos.data.local.entities.Pregunta
 import com.example.estacion_residuos.data.local.entities.Usuario
+import com.example.estacion_residuos.data.models.EstadoJuego
 import com.example.estacion_residuos.repository.BosqueRepository
 import com.example.estacion_residuos.repository.PreguntaRepository
 import com.example.estacion_residuos.repository.QuizRepository
@@ -37,30 +38,35 @@ class QuizViewModel(
             _pregunta.postValue(pregunta)
         }
     }
+
     fun responder(respuestaUsuario: Boolean) {
         val p = _pregunta.value ?: return
 
         viewModelScope.launch(Dispatchers.IO) {
-            val correcta = (respuestaUsuario == p.opcionCorrecta)
+            val estado = if (respuestaUsuario == p.opcionCorrecta) {
+                EstadoJuego.CORRECTA
+            } else {
+                EstadoJuego.INCORRECTA
+            }
 
-        viewModelScope.launch(Dispatchers.IO) { guardarResultado(p, correcta) }
-            //Si la respuesta es correcta cambio el estado del bosque
-            if (correcta) {
+            guardarResultado(p, estado)
+
+            if (estado == EstadoJuego.CORRECTA) {
                 bosqueRepository.avanzarBosque(userId)
             }
-       _juegoFinalizado.postValue(true)
+            _juegoFinalizado.postValue(true)
+        }
     }
 
-        }
     private suspend fun guardarResultado(
         pregunta: Pregunta,
-        esCorrecta: Boolean
+        estado: EstadoJuego
     ) {
         juegoRepo.guardarJuego(
             userId = userId,
             scanId = scanId,
             preguntaId = pregunta.id,
-            correcta = esCorrecta
+            estado = estado
         )
     }
 }
