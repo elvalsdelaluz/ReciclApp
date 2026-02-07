@@ -2,6 +2,7 @@ package com.example.estacion_residuos
 
 import android.content.Intent
 import android.os.Bundle
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.NavController
@@ -26,6 +27,15 @@ class MainActivity : AppCompatActivity() {
         AuthViewModelFactory(AuthRepository())
     }
 
+    //Esto es para refrescar el home al volver del scanner
+    private val scannerLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+            supportFragmentManager.setFragmentResult(
+                "REFRESH_HOME",
+                Bundle.EMPTY
+            )
+        }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -45,9 +55,13 @@ class MainActivity : AppCompatActivity() {
 
         binding.bottomNavView.setupWithNavController(navController)
 
+        //binding.fabScanner.setOnClickListener {
+        //    startActivity(Intent(this, ScannerActivity::class.java))
+        //}
         binding.fabScanner.setOnClickListener {
-            startActivity(Intent(this, ScannerActivity::class.java))
+            scannerLauncher.launch(Intent(this, ScannerActivity::class.java))
         }
+
     }
     // Session handling (LOGOUT)
     private fun observeSession() {
