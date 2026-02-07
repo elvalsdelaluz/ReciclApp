@@ -15,10 +15,10 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.estacion_residuos.EstacionReciclajeApplication
 import com.example.estacion_residuos.R
-import com.example.estacion_residuos.data.models.PoligonoNormalizado
+import com.example.estacion_residuos.data.models.BosquePoligonos
+import com.example.estacion_residuos.data.models.ZonaBosque
 import com.example.estacion_residuos.data.session.SessionManager
 import com.example.estacion_residuos.databinding.FragmentHomeBinding
-import com.example.estacion_residuos.repository.UsuarioRepository
 import com.example.estacion_residuos.ui.game.QuizActivity
 import com.example.estacion_residuos.ui.fragments.maps.RecyclingMapDialogFragment
 import com.getkeepsafe.taptargetview.TapTarget
@@ -58,8 +58,19 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         return binding.root
     }
 
+    override fun onResume() {
+        super.onResume()
+        // Forzamos la recarga cada vez que el usuario vuelve a ver el Home
+        viewModel.cargarEstado()
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        //Escuchar refresh desde el scanner
+        parentFragmentManager.setFragmentResultListener("REFRESH_HOME", viewLifecycleOwner) { _, _ ->
+            viewModel.cargarEstado()
+        }
+
         //Mensaje de bienvenida al usuario (si recién inicia sesión)
         view.post { showWelcomeOverlay() }
 
@@ -72,7 +83,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         }
 
         //Para el bosque
-        viewModel.cargarEstado()
+        //viewModel.cargarEstado()
 
         viewModel.estadoBosque.observe(viewLifecycleOwner) { estado ->
             val imagenRes = when (estado) {
@@ -89,81 +100,37 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             binding.ivBosque.setImageResource(imagenRes)
         }
 
-        //Ilumino una parte del bosque
-        val lagoPoligono = PoligonoNormalizado( listOf(
-                PointF(0.2734375f, 0.6953125f),
-                PointF(0.3154297f, 0.6738281f),
-                PointF(0.3291016f, 0.6513672f),
-                PointF(0.3710938f, 0.6396484f),
-                PointF(0.3798828f, 0.6220703f),
-                PointF(0.4023438f, 0.609375f),
-                PointF(0.40625f,   0.59375f),
-                PointF(0.3994141f, 0.5732422f),
-                PointF(0.4023438f, 0.5439453f),
-                PointF(0.3955078f, 0.5263672f),
-                PointF(0.3867188f, 0.5175781f),
-                PointF(0.4003906f, 0.4912109f),
-                PointF(0.4003906f, 0.4755859f),
-                PointF(0.3925781f, 0.4638672f),
-                PointF(0.3710938f, 0.4550781f),
-                PointF(0.3623047f, 0.4482422f),
-                PointF(0.390625f,  0.4423828f),
-                PointF(0.4111328f, 0.4560547f),
-                PointF(0.4443359f, 0.4619141f),
-                PointF(0.4619141f, 0.4648438f),
-                PointF(0.5048828f, 0.4824219f),
-                PointF(0.5244141f, 0.4912109f),
-                PointF(0.53125f,   0.5039063f),
-                PointF(0.5175781f, 0.5205078f),
-                PointF(0.5107422f, 0.5400391f),
-                PointF(0.5117188f, 0.5595703f),
-                PointF(0.5263672f, 0.5732422f),
-                PointF(0.5507813f, 0.5820313f),
-                PointF(0.59375f,   0.5849609f),
-                PointF(0.6025391f, 0.5869141f),
-                PointF(0.6132813f, 0.5996094f),
-                PointF(0.6308594f, 0.6074219f),
-                PointF(0.6669922f, 0.6113281f),
-                PointF(0.6845703f, 0.6220703f),
-                PointF(0.7226563f, 0.6357422f),
-                PointF(0.7207031f, 0.65625f),
-                PointF(0.7294922f, 0.6689453f),
-                PointF(0.7519531f, 0.6796875f),
-                PointF(0.7695313f, 0.6914063f),
-                PointF(0.7558594f, 0.7021484f),
-                PointF(0.6914063f, 0.7353516f),
-                PointF(0.6621094f, 0.7509766f),
-                PointF(0.6005859f, 0.7783203f),
-                PointF(0.5419922f, 0.8115234f),
-                PointF(0.5205078f, 0.8203125f),
-                PointF(0.5019531f, 0.8232422f),
-                PointF(0.4736328f, 0.8095703f),
-                PointF(0.4238281f, 0.7802734f),
-                PointF(0.3505859f, 0.7402344f)
-            )
-        )
+        viewModel.bosqueClickeable.observe(viewLifecycleOwner) { clickeable ->
+            // 1. Obtenemos el estado actual
+            val estado = viewModel.estadoBosque.value ?: return@observe
 
+            // 2. Intentamos obtener la zona
+            val zona = BosquePoligonos.zonaInteractivaParaEstado(estado)
 
-        binding.lagoInteractivo.setPuntosNormalizados(lagoPoligono.puntos)
-        binding.lagoInteractivo.startParpadeo()
-
-        binding.lagoInteractivo.onPoligonoClick = {
-            binding.lagoInteractivo.stopParpadeo()
-            viewModel.onBosqueClick()
+            // 3. Solo mostramos si el ViewModel dice que es clickeable Y existe una zona física
+            if (clickeable && zona != null) {
+                mostrarZonaInteractiva(zona)
+            } else {
+                // Si el estado es 9, zona será null y entrará aquí, ocultando la vista correctamente
+                ocultarZonaInteractiva()
+            }
         }
 
-        //Hago clicleable al bosque
         /*
-       viewModel.bosqueClickeable.observe(viewLifecycleOwner) { clickeable ->
-           binding.ivBosque.isClickable = clickeable
-           binding.ivBosque.alpha = if (clickeable) 1f else 0.6f
-       }
+        binding.zonaQueSeIlumina.onPoligonoClick = {
+            binding.zonaQueSeIlumina.stopParpadeo()
+            viewModel.onBosqueClick()
+        }*/
 
-       binding.ivBosque.setOnClickListener {
-           // Navego a la Pregunta
-           viewModel.onBosqueClick()
-       }
-       */
+        binding.zonaQueSeIlumina.onPoligonoClick = {
+            // Solo actuamos si el estado actual realmente permite interacción
+            val estadoActual = viewModel.estadoBosque.value ?: 0
+            if (estadoActual in 1..8) {
+                binding.zonaQueSeIlumina.stopParpadeo()
+                viewModel.onBosqueClick()
+            }
+        }
+
         viewModel.navegarAPregunta.observe(viewLifecycleOwner) { nav ->
             nav ?: return@observe
 
@@ -189,6 +156,21 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         binding.btnRecyclingPoints.setOnClickListener {
             val mapDialog = RecyclingMapDialogFragment()
             mapDialog.show(parentFragmentManager, "recycling_map_dialog")
+        }
+    }
+    private fun mostrarZonaInteractiva(zona: ZonaBosque) {
+        binding.zonaQueSeIlumina.apply {
+            visibility = View.VISIBLE
+            setPoligono(zona)
+            startParpadeo()
+        }
+    }
+
+
+    private fun ocultarZonaInteractiva() {
+        binding.zonaQueSeIlumina.apply {
+            stopParpadeo()
+            visibility = View.GONE
         }
     }
 
