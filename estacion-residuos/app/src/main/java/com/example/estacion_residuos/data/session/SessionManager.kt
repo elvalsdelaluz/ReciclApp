@@ -21,8 +21,8 @@ object SessionManager {
         refresh: String,
     ) {
         prefs(context).edit {
-            putString(KEY_ACCESS_TOKEN, token)
-            putString(KEY_REFRESH_TOKEN, refresh)
+            putString(KEY_ACCESS_TOKEN, token).commit()
+            putString(KEY_REFRESH_TOKEN, refresh).commit()
         }
     }
 
@@ -71,4 +71,8 @@ object SessionManager {
         fun markFirstLoginDone(context: Context) {
             prefs(context).edit { putBoolean(FIRST_LOGIN, false) }
         }
+
+    fun saboteoAccess(context: Context) {
+        prefs(context).edit().putString("access", "token_inventado_que_va_a_fallar").commit()
+    }
 }

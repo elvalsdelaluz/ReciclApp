@@ -2,6 +2,7 @@ package com.example.estacion_residuos
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
@@ -52,8 +53,8 @@ class MainActivity : AppCompatActivity() {
         observeSession()
 
         lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) {
                 AuthEvents.logoutEvent.collect {
+                    Log.d("DEBUG_AUTH", "5. MainActivity recibió el evento de Logout. Navego al Login...")
                     // Limpiamos navegación y vamos al login
                     val intent = Intent(this@MainActivity, LoginActivity::class.java).apply {
                         flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
@@ -64,7 +65,6 @@ class MainActivity : AppCompatActivity() {
                     Toast.makeText(this@MainActivity, "Sesión expirada. Ingresá de nuevo.", Toast.LENGTH_LONG).show()
                 }
             }
-        }
     }
 
     // Navigation
