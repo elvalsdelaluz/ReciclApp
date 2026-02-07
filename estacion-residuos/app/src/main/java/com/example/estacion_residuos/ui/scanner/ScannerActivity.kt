@@ -1,5 +1,6 @@
 package com.example.estacion_residuos.ui.scanner
 import android.Manifest
+import android.app.Activity
 import android.app.Dialog
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -124,6 +125,10 @@ class ScannerActivity : AppCompatActivity() {
                 else "Error al registrar el residuo",
                 Toast.LENGTH_SHORT
             ).show()
+            //Esto es para que el home se refresque y muestre se ilumine alguna zona
+            if (ok) {
+                setResult(Activity.RESULT_OK)
+            }
             finish()
         }
     }
