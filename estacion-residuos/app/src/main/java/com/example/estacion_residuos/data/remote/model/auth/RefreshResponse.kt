@@ -1,4 +1,3 @@
 package com.example.estacion_residuos.data.remote.model.auth
 
-class RefreshResponse {
-}
+data class RefreshResponse(val access: String)
