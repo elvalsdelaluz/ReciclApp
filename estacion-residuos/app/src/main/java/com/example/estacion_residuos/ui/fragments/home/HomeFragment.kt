@@ -19,6 +19,7 @@ import com.example.estacion_residuos.data.models.BosquePoligonos
 import com.example.estacion_residuos.data.models.ZonaBosque
 import com.example.estacion_residuos.data.session.SessionManager
 import com.example.estacion_residuos.databinding.FragmentHomeBinding
+import com.example.estacion_residuos.ui.auth.AuthEvents
 import com.example.estacion_residuos.ui.game.QuizActivity
 import com.example.estacion_residuos.ui.utils.TapTargetUtils
 import kotlinx.coroutines.launch
@@ -81,9 +82,6 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             )
         }
 
-        //Para el bosque
-        //viewModel.cargarEstado()
-
         viewModel.estadoBosque.observe(viewLifecycleOwner) { estado ->
             val imagenRes = when (estado) {
                 1 -> R.drawable.bosque1
@@ -114,12 +112,6 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                 ocultarZonaInteractiva()
             }
         }
-
-        /*
-        binding.zonaQueSeIlumina.onPoligonoClick = {
-            binding.zonaQueSeIlumina.stopParpadeo()
-            viewModel.onBosqueClick()
-        }*/
 
         binding.zonaQueSeIlumina.onPoligonoClick = {
             // Solo actuamos si el estado actual realmente permite interacción
@@ -171,8 +163,6 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
     private fun getScanButton(): View {
         return requireActivity().findViewById(R.id.fabScanner)
     }
-
-
 
     override fun onDestroyView() {
         super.onDestroyView()
