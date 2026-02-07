@@ -28,7 +28,7 @@ class QuizRepository(
     suspend fun obtenerEstadoJuego(scan: ResiduoEscaneado): EstadoJuego {
         val ahora = System.currentTimeMillis()
         //val unDia = 24 * 60 * 60 * 1000
-        val unDia = 10 * 60 * 1000   //se vence en 10min
+        val unDia = 2 * 60 * 1000   //se vence en 2min
         val estado = quizDao.estadoJuegoPorScan(scan.id)
 
         // Nunca se jugó y ya venció
@@ -61,7 +61,8 @@ class QuizRepository(
 
     suspend fun obtenerScanPendiente(userId: Int): ScanPendiente? {
         val ahora = System.currentTimeMillis()
-        val unDia = 24 * 60 * 60 * 1000
+        //val unDia = 24 * 60 * 60 * 1000
+        val unDia = 2 * 60 * 1000   //se vence en 2min
 
         //Retorno el la pregunta más vieja
         val escaneos = residuoDao.getEscaneosUsuarioOnce(userId).sortedBy { it.fecha }
