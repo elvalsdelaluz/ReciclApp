@@ -55,6 +55,12 @@ object SessionManager {
         fun isLoggedIn(context: Context): Boolean =
             getTokenAccess(context) != null && getUserId(context) != -1
 
+        fun updateAccessToken(context: Context, newAccess: String) {
+            prefs(context).edit {
+               putString(KEY_ACCESS_TOKEN, newAccess)
+           }
+        }
+
         fun clearSession(context: Context) {
             prefs(context).edit { clear() }
         }
