@@ -32,7 +32,7 @@ import com.example.estacion_residuos.data.local.entities.Bosque
         Juego::class,
         Bosque::class
    ],
-    version = 4, exportSchema = false)
+    version = 6, exportSchema = false)
 @TypeConverters(Converters::class)
 abstract class AppDatabase  : RoomDatabase() {
     abstract fun usuarioDao(): UsuarioDao
