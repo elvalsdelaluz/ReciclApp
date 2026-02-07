@@ -1,102 +1,141 @@
 package com.example.estacion_residuos.ui.fragments.benefit
+
 import android.app.AlertDialog
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
+import android.util.Patterns
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
-import android.widget.ImageButton
-import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import com.example.estacion_residuos.EstacionReciclajeApplication
 import com.example.estacion_residuos.R
 import com.example.estacion_residuos.data.local.entities.Beneficio
 import com.example.estacion_residuos.data.session.SessionManager
+import com.example.estacion_residuos.databinding.FragmentBenefitBinding
+import com.example.estacion_residuos.databinding.DialogConfirmacionBeneficioBinding
 import com.example.estacion_residuos.ui.utils.showGreenOkayDialog
 
-class BenefitFragment : Fragment(R.layout.fragment_benefit) {
+class BenefitFragment : Fragment() {
 
-    private val viewModel: BeneficioViewModel by viewModels{
+    private var _binding: FragmentBenefitBinding? = null
+    private val binding get() = _binding!!
+
+    private val viewModel: BeneficioViewModel by viewModels {
         val userId = SessionManager.getUserId(requireContext()) ?: 0
         val app = requireActivity().application as EstacionReciclajeApplication
-        BeneficioViewModelFactory(userId, app.beneficioRepository, app.canjeRepository)
+        BeneficioViewModelFactory(
+            userId,
+            app.beneficioRepository,
+            app.canjeRepository
+        )
     }
 
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentBenefitBinding.inflate(inflater, container, false)
+        return binding.root
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        //Control del header
-        view.findViewById<ImageButton>(R.id.btnBack).setOnClickListener {
+        // Header
+        binding.btnBack.setOnClickListener {
             parentFragmentManager.popBackStack()
         }
-        view.findViewById<ImageButton>(R.id.btnHistorialCanjes).setOnClickListener {
+
+        binding.btnHistorialCanjes.setOnClickListener {
             findNavController()
                 .navigate(R.id.action_benefitFragment_to_canjesPuntosFragment)
         }
 
-        val recycler = view.findViewById<RecyclerView>(R.id.recyclerBeneficios)
-        val listaVaciaView = view.findViewById<View>(R.id.listaVaciaBeneficios)
-        listaVaciaView.findViewById<TextView>(R.id.emptyStateTitle).text = "No hay beneficios disponibles en este momento"
+        // Recycler
+        binding.recyclerBeneficios.layoutManager =
+            GridLayoutManager(requireContext(), 2)
 
-        recycler.layoutManager = GridLayoutManager(context, 2)
+        binding.listaVaciaBeneficios.emptyStateTitle.text =
+            "No hay beneficios disponibles en este momento"
 
-        viewModel.listaBeneficios.observe(viewLifecycleOwner){
-            beneficios ->
-            if (beneficios.isNullOrEmpty()){
-                recycler.visibility = View.GONE
-                listaVaciaView.visibility = View.VISIBLE
+        viewModel.listaBeneficios.observe(viewLifecycleOwner) { beneficios ->
+            if (beneficios.isNullOrEmpty()) {
+                binding.recyclerBeneficios.visibility = View.GONE
+                binding.listaVaciaBeneficios.root.visibility = View.VISIBLE
             } else {
-                val adapter = BeneficiosAdapter(beneficios){
-                        beneficio -> mostrarPopupConfirmacion(beneficio)
-                }
-                recycler.adapter = adapter
-                recycler.visibility = View.VISIBLE
-                listaVaciaView.visibility = View.GONE
+                binding.recyclerBeneficios.adapter =
+                    BeneficiosAdapter(beneficios) { beneficio ->
+                        mostrarPopupConfirmacion(beneficio)
+                    }
+
+                binding.recyclerBeneficios.visibility = View.VISIBLE
+                binding.listaVaciaBeneficios.root.visibility = View.GONE
             }
         }
 
         viewModel.estadoCanje.observe(viewLifecycleOwner) { result ->
             result.onSuccess {
-                showGreenOkayDialog(requireContext(), "¡Canje de puntos realizado!", "No te olvides de chequear la carpeta de spam :)")
-            }.onFailure { //TODO(ui-dialogo-error): falta hacer la card
-                Toast.makeText(requireContext(),
+                showGreenOkayDialog(
+                    requireContext(),
+                    "¡Canje de puntos realizado!",
+                    "No te olvides de chequear la carpeta de spam :)"
+                )
+            }.onFailure {
+                Toast.makeText(
+                    requireContext(),
                     it.message ?: "Error al realizar canje",
-                    Toast.LENGTH_LONG).show()
+                    Toast.LENGTH_LONG
+                ).show()
             }
         }
-
-
     }
 
     private fun mostrarPopupConfirmacion(beneficio: Beneficio) {
-        val builder = AlertDialog.Builder(requireContext())
-        val inflater = layoutInflater
-        val dialogView = inflater.inflate(R.layout.dialog_confirmacion_beneficio, null)
+        val dialogBinding =
+            DialogConfirmacionBeneficioBinding.inflate(layoutInflater)
 
-        builder.setView(dialogView)
-        val dialog = builder.create()
+        val dialog = AlertDialog.Builder(requireContext())
+            .setView(dialogBinding.root)
+            .create()
 
-        dialogView.findViewById<TextView>(R.id.txtDialogMensaje).text =
-            "Vas a canjear '${beneficio.titulo}' por ${beneficio.puntosNecesarios}."
+        dialogBinding.txtDialogMensaje.text =
+            "Ingresa tu email para reclamar: ${beneficio.titulo} por ${beneficio.puntosNecesarios}. \nDetalle: ${beneficio.descripcion}"
 
-        dialogView.findViewById<Button>(R.id.btnCancelar).setOnClickListener {
+        dialogBinding.btnCancelar.setOnClickListener {
             dialog.dismiss()
         }
 
-        dialogView.findViewById<Button>(R.id.btnConfirmar).setOnClickListener {
-            viewModel.realizarCanje(beneficio)
-            dialog.dismiss()
+        dialogBinding.btnConfirmar.setOnClickListener {
+            val email = dialogBinding.etEmailBeneficio.text.toString().trim()
+            if (validarEmail(email, dialogBinding)){
+                viewModel.realizarCanje(beneficio, email)
+                dialog.dismiss()
+            }
         }
 
         dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         dialog.show()
+    }
+
+    private fun validarEmail(email: String, dialogBinding: DialogConfirmacionBeneficioBinding): Boolean{
+        if (email.isEmpty() || !Patterns.EMAIL_ADDRESS.matcher(email).matches()){
+            dialogBinding.tilEmail.error = "Se requiere un formato de email válido (obligatorio)"
+            return false
+        } else {
+            dialogBinding.tilEmail.error = null
+            return true
+        }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }

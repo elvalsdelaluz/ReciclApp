@@ -42,7 +42,6 @@
         <activity android:name=".ui.scanner.ScannerActivity"/>
         <activity android:name=".ui.scanner.ManualResiduoActivity"/>
         <activity android:name=".ui.game.QuizActivity"/>
-        <activity android:name=".ui.maps.PublicRecyclingMapActivity"/>
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
