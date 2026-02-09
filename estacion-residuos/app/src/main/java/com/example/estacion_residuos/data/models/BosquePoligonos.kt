@@ -80,7 +80,7 @@ object BosquePoligonos {
         PointF(0.0898438f, 0.5683594f),
         PointF(0.0605469f, 0.5546875f)
         ),
-        colorHex = "#339e9a53"
+        colorHex = "#99AED581"
     )
 
     private val poligonoPasto = ZonaBosque(
@@ -190,7 +190,7 @@ object BosquePoligonos {
         PointF(0.3144531f, 0.6455078f),
         PointF(0.296875f, 0.6591797f)
         ),
-        colorHex = "#339e9a53"
+        colorHex = "#99AED581"
     )
 
 
@@ -246,7 +246,7 @@ object BosquePoligonos {
             PointF(0.4238281f, 0.7802734f),
             PointF(0.3505859f, 0.7402344f)
         ),
-        colorHex = "#339e9a53"
+        colorHex = "#9980DEEA"
     )
 
     private val poligonoBolsaBasura = ZonaBosque(
@@ -273,7 +273,7 @@ object BosquePoligonos {
             PointF(0.7841797f, 0.5185547f),
             PointF(0.8144531f, 0.4980469f)
         ),
-        colorHex = "#3348d87a"
+        colorHex = "#99A1887F"
     )
     private val broteArbolDer = ZonaBosque(
         puntos = listOf(
@@ -333,7 +333,7 @@ object BosquePoligonos {
             PointF(0.2441406f, 0.5341797f),
             PointF(0.2373047f, 0.5136719f)
         ),
-        colorHex = "#3348d87a"
+        colorHex = "#9994785d"
     )
     private val broteArbolIzq = ZonaBosque(
         puntos = listOf(
@@ -382,7 +382,7 @@ object BosquePoligonos {
             PointF(0.71875f,   0.5205078f),
             PointF(0.71875f,   0.5097656f)
         ),
-        colorHex = "#3348d87a"
+        colorHex = "#9994785d"
     )
     private val hojasArbolDer = ZonaBosque(
         puntos = listOf(
@@ -429,7 +429,7 @@ object BosquePoligonos {
             PointF(0.2451172f, 0.5341797f),
             PointF(0.2382813f, 0.5107422f)
         ),
-        colorHex = "#3348d87a"
+        colorHex = "#997CB342"
     )
     private val hojasArbolIzq = ZonaBosque(
         puntos =  listOf(
@@ -462,7 +462,7 @@ object BosquePoligonos {
             PointF(0.7441406f, 0.5097656f),
             PointF(0.7246094f, 0.5166016f)
         ),
-        colorHex = "#3348d87a"
+        colorHex = "#997CB342"
     )
 
 
