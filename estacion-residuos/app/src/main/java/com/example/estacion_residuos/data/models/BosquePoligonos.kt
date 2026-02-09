@@ -273,7 +273,7 @@ object BosquePoligonos {
             PointF(0.7841797f, 0.5185547f),
             PointF(0.8144531f, 0.4980469f)
         ),
-        colorHex = "#99BF360C"
+        colorHex = "#995D4037"
     )
     private val broteArbolDer = ZonaBosque(
         puntos = listOf(
