@@ -16,4 +16,6 @@ interface AuthApi {
     suspend fun signup(
         @Body request: SignupRequest
     ): Response<SignupResponse>
+    @POST("api/token/refresh/")
+    suspend fun refreshToken(@Body request: RefreshRequest): Response<RefreshResponse>
 }
