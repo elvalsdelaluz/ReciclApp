@@ -154,17 +154,27 @@
             </com.google.android.material.chip.ChipGroup>
         </HorizontalScrollView>
 
-
-        <!-- Listado de Usuarios -->
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvRanking"
+            <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:clipToPadding="false"
-                android:paddingHorizontal="16dp"
-                android:paddingBottom="80dp"
-                tools:listitem="@layout/item_ranking" />
+                android:layout_height="wrap_content"
+                android:minHeight="300dp">
 
+
+                <include
+                    layout="@layout/loading_indicator"
+                    android:id="@+id/loadingIndicatorRanking"/>
+
+                <!-- Listado de Usuarios -->
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvRanking"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clipToPadding="false"
+                    android:paddingHorizontal="16dp"
+                    android:paddingBottom="80dp"
+                    tools:listitem="@layout/item_ranking" />
+
+            </FrameLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
