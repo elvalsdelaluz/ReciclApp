@@ -40,4 +40,8 @@ interface UsuarioDao {
 
     @Query("UPDATE usuarios SET puntos = puntos - :puntos WHERE userId = :userId")
     suspend fun descontarPuntos(userId: Int, puntos: Int)
+
+    @Query("UPDATE usuarios SET fechaUltimoEscaneo = :nuevaFecha WHERE userId = :userId")
+    //Guardo el la fecha del ultimo escaneo realizado
+    suspend fun updateFechaEscaneo(userId: Int, nuevaFecha: Long)
 }

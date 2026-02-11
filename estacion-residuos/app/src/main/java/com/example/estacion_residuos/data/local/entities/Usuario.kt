@@ -8,5 +8,6 @@ data class Usuario(
     @PrimaryKey(autoGenerate = false) val userId: Int,
     val username: String,
     @ColumnInfo(defaultValue = "0")
-    val puntos: Int = 0
+    val puntos: Int = 0,
+    val fechaUltimoEscaneo: Long = System.currentTimeMillis()
 )
