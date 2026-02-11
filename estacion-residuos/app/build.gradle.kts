@@ -94,4 +94,6 @@ dependencies {
     implementation("com.google.android.gms:play-services-maps:17.0.0")
     //Tap to welcome message
     implementation("com.getkeepsafe.taptargetview:taptargetview:1.13.3")
+    //Animación
+    implementation("com.airbnb.android:lottie:6.1.0")
 }
