@@ -85,8 +85,10 @@ class LoginActivity : AppCompatActivity() {
         }
         // Mapa con puntos de reciclaje
         binding.btnRecyclingPoints.setOnClickListener {
-            RecyclingMapDialogFragment().show(supportFragmentManager, "recyclingMapDialog")
-        }
+            RecyclingMapDialogFragment().show(
+                supportFragmentManager,
+                "recyclingMapDialog"
+            )}
     }
 
     private fun isFormValid(): Boolean {

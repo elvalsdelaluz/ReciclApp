@@ -31,7 +31,7 @@ class MoreOptionsFragment : Fragment() {
 
         binding.btnEstadisticas.setOnClickListener { findNavController().navigate(R.id.action_moreOptionsFragment_to_StatsFragment) }
 
-        binding.btnPuntosDeReciclaje.setOnClickListener { RecyclingMapDialogFragment().show(parentFragmentManager, "recycling_map_dialog") }
+        binding.btnPuntosDeReciclaje.setOnClickListener { RecyclingMapDialogFragment().show(parentFragmentManager, "recyclingMapDialog") }
     }
 
     override fun onDestroyView() {

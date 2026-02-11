@@ -9,5 +9,4 @@ data class ResiduoEscaneadoUi(
     val puntos: Int,
     val fecha: Long,
     val estadoJuego: EstadoJuego
-
 )

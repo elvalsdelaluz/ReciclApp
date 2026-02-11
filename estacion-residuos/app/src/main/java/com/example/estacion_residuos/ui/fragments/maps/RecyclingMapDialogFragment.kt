@@ -2,100 +2,267 @@ package com.example.estacion_residuos.ui.fragments.maps
 
 import android.Manifest
 import android.annotation.SuppressLint
-import android.content.pm.PackageManager
-import android.content.res.Resources
+import android.content.Context
+import android.location.LocationManager
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.WindowManager
+import android.widget.TextView
 import android.widget.Toast
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.content.ContextCompat
+import androidx.annotation.RequiresPermission
 import androidx.fragment.app.DialogFragment
 import com.example.estacion_residuos.R
-import com.example.estacion_residuos.ui.maps.RecyclingMapDataLoader
-import com.google.android.gms.location.FusedLocationProviderClient
-import com.google.android.gms.location.LocationServices
-import com.google.android.gms.maps.CameraUpdateFactory
-import com.google.android.gms.maps.GoogleMap
-import com.google.android.gms.maps.OnMapReadyCallback
-import com.google.android.gms.maps.SupportMapFragment
-import com.google.android.gms.maps.model.LatLng
+import com.example.estacion_residuos.data.remote.model.maps.RecyclingPoint
+import com.example.estacion_residuos.data.remote.model.maps.RouteInfo
+import com.example.estacion_residuos.ui.utils.LocationPermissionHelper
+import org.osmdroid.tileprovider.tilesource.TileSourceFactory
+import org.osmdroid.util.GeoPoint
+import org.osmdroid.views.MapView
+import org.osmdroid.views.overlay.Marker
+import java.util.Locale
+import androidx.core.view.isVisible
+import org.osmdroid.events.MapEventsReceiver
+import org.osmdroid.views.overlay.MapEventsOverlay
 
-class RecyclingMapDialogFragment : DialogFragment(), OnMapReadyCallback {
+class RecyclingMapDialogFragment :
+    DialogFragment(R.layout.fragment_recycling_map_dialog) {
 
-    private lateinit var map: GoogleMap
-    private lateinit var fusedLocationClient: FusedLocationProviderClient
-    private val dataLoader = RecyclingMapDataLoader()
+    private lateinit var mapView: MapView
+    private lateinit var locationManager: LocationManager
+    private lateinit var permissionHelper: LocationPermissionHelper
 
-    private val locationPermissionLauncher =
-        registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
-            if (isGranted) enableUserLocation()
-        }
+    private val dataLoader by lazy {RecyclingMapDataLoader(viewLifecycleOwner) }
+    private var userLocation: GeoPoint? = null
+    private lateinit var routeInfoContainer: View
+    private var selectedPoint: RecyclingPoint? = null
+    private lateinit var tvRouteInfo: TextView
 
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        return inflater.inflate(R.layout.fragment_recycling_map_dialog, container, false)
-    }
-
-    override fun onStart() {
-        super.onStart()
-        dialog?.window?.let { window ->
-            val metrics = Resources.getSystem().displayMetrics
-            window.setLayout(
-                (metrics.widthPixels * 0.9).toInt(), // 90% ancho
-                WindowManager.LayoutParams.WRAP_CONTENT // altura ajustable
-            )
-        }
-    }
-
+    @RequiresPermission(allOf = [Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION])
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        fusedLocationClient = LocationServices.getFusedLocationProviderClient(requireActivity())
 
-        val mapFragment =
-            childFragmentManager.findFragmentById(R.id.mapFragment) as? SupportMapFragment
+        setupMap(view)
 
-        if (mapFragment != null) {
-            mapFragment.getMapAsync(this)
-        } else {
-            Toast.makeText(requireContext(), "Error al cargar el mapa", Toast.LENGTH_SHORT).show()
+        routeInfoContainer = view.findViewById(R.id.routeInfoContainer)
+        tvRouteInfo = view.findViewById(R.id.tvRouteInfo)
+
+        setupLocationManager()
+        setupPermissionHelper()
+
+        permissionHelper.checkAndRequest()
+        addRecyclingMarkers()
+        view.findViewById<View>(R.id.btnBack).setOnClickListener {
+            dismiss()
         }
     }
 
-    override fun onMapReady(googleMap: GoogleMap) {
-        map = googleMap
-        map.uiSettings.isZoomControlsEnabled = true
 
-        dataLoader.loadRecyclingPoints(map)
-
-        // Centrar en la primera estación
-        map.moveCamera(CameraUpdateFactory.newLatLngZoom(dataLoader.firstStationCoordinates(), 15f))
-
-        enableUserLocation()
+    // ────────────────────────────────
+    // MAP
+    // ────────────────────────────────
+    override fun onStart() {
+        super.onStart()
+        dialog?.window?.setLayout(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.MATCH_PARENT
+        )
     }
 
-    @SuppressLint("MissingPermission")
-    private fun enableUserLocation() {
-        if (ContextCompat.checkSelfPermission(
-                requireContext(),
-                Manifest.permission.ACCESS_FINE_LOCATION
-            ) == PackageManager.PERMISSION_GRANTED
-        ) {
-            map.isMyLocationEnabled = true
+    override fun onResume() {
+        super.onResume()
+        mapView.onResume()
+    }
 
-            fusedLocationClient.lastLocation.addOnSuccessListener { location ->
-                if (location != null) {
-                    val userLatLng = LatLng(location.latitude, location.longitude)
-                    dataLoader.loadRoutes(map, userLatLng)
-                    map.animateCamera(CameraUpdateFactory.newLatLngZoom(userLatLng, 15f))
-                }
+    override fun onPause() {
+        super.onPause()
+        mapView.onPause()
+    }
+
+    private fun setupMap(view: View) {
+        mapView = view.findViewById(R.id.map)
+        mapView.apply {
+            setTileSource(TileSourceFactory.MAPNIK)
+            setMultiTouchControls(true)
+            controller.setZoom(15.0)
+            controller.setCenter(RecyclingPointsProvider.firstPoint())
+        }
+    }
+
+    @SuppressLint("ClickableViewAccessibility")
+    private fun addRecyclingMarkers() {
+        RecyclingPointsProvider.points.forEach { recyclingPoint ->
+
+        val marker = Marker(mapView).apply {
+            position = recyclingPoint.toGeoPoint()
+            title = recyclingPoint.name
+            setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
+
+            relatedObject = recyclingPoint
+        }
+        marker.setOnMarkerClickListener { m, _ ->
+            hideRouteInfo()
+
+            val selected = m.relatedObject as? RecyclingPoint
+                ?: return@setOnMarkerClickListener true
+            if (selectedPoint?.name == selected.name) {
+                return@setOnMarkerClickListener true
             }
-        } else {
-            locationPermissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
+
+            selectedPoint = selected
+            mapView.overlays
+                .filterIsInstance<Marker>()
+                .forEach { it.closeInfoWindow() }
+            m.showInfoWindow()
+            drawRouteTo(selected)
+            true
+        }
+        mapView.overlays.add(marker)
+        }
+        val mapEventsOverlay = MapEventsOverlay(object : MapEventsReceiver {
+            override fun singleTapConfirmedHelper(p: GeoPoint?): Boolean {
+                hideRouteInfo()
+                mapView.overlays
+                    .filterIsInstance<Marker>()
+                    .forEach { it.closeInfoWindow() }
+                return false
+            }
+
+            override fun longPressHelper(p: GeoPoint?): Boolean = false
+        })
+
+        mapView.overlays.add(mapEventsOverlay)
+        mapView.invalidate()
+    }
+
+    private fun drawRouteTo(destination: RecyclingPoint) {
+        val origin = userLocation ?: return
+
+        dataLoader.drawWalkingRoute(
+            mapView = mapView,
+            from = origin,
+            to = destination.toGeoPoint()
+        ) { routeInfo ->
+            showRouteInfo(routeInfo)
         }
     }
+
+    // ────────────────────────────────
+    // UI
+    // ────────────────────────────────
+    private fun showRouteInfo(routeInfo: RouteInfo) {
+        val distance =
+            if (routeInfo.distanceKm < 1)
+                "${(routeInfo.distanceKm * 1000).toInt()} m"
+            else
+                String.format(Locale.US, "%.1f km", routeInfo.distanceKm)
+
+        val minutes = routeInfo.durationMinutes
+        val time =
+            if (minutes >= 60) {
+                val h = minutes / 60
+                val m = minutes % 60
+                if (m > 0) "${h} h ${m} min" else "${h} h"
+            } else {
+                "$minutes min"
+            }
+
+        tvRouteInfo.text = "🚶‍♂️ A pie · $distance · ⌛ $time"
+
+        if (routeInfoContainer.visibility != View.VISIBLE) {
+            routeInfoContainer.apply {
+                visibility = View.VISIBLE
+                alpha = 0f
+                translationY = height.toFloat()
+                animate()
+                    .alpha(1f)
+                    .translationY(0f)
+                    .setDuration(250)
+                    .start()
+            }
+        }
+    }
+
+
+
+    // ────────────────────────────────
+    // LOCATION
+    // ────────────────────────────────
+
+    private fun setupLocationManager() {
+        locationManager =
+            requireContext().getSystemService(Context.LOCATION_SERVICE) as LocationManager
+    }
+    @RequiresPermission(allOf = [Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION])
+    private fun setupPermissionHelper() {
+        permissionHelper = LocationPermissionHelper(
+            fragment = this,
+            onPermissionGranted =  { showUserLocation() },
+            onPermissionDenied = { showPermissionDeniedMessage() }
+        )
+    }
+
+    @RequiresPermission(allOf = [Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION])
+    private fun showUserLocation() {
+        val location =
+            locationManager.getLastKnownLocation(LocationManager.GPS_PROVIDER) ?: return
+
+        userLocation = GeoPoint(location.latitude, location.longitude)
+
+        val marker = Marker(mapView).apply {
+            position = userLocation!!
+            title = "Tu ubicación"
+            setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
+        }
+
+        mapView.overlays.add(marker)
+    }
+
+    private fun showPermissionDeniedMessage() {
+        Toast.makeText(
+            requireContext(),
+            "Activá la ubicación para calcular rutas",
+            Toast.LENGTH_SHORT
+        ).show()
+    }
+
+    private fun hideRouteInfo() {
+        if (routeInfoContainer.isVisible) {
+            routeInfoContainer.animate()
+                .alpha(0f)
+                .translationY(routeInfoContainer.height.toFloat())
+                .setDuration(200)
+                .withEndAction {
+                    routeInfoContainer.visibility = View.GONE
+                }
+                .start()
+        }
+    }
+
+    private object RecyclingPointsProvider {
+
+        val points = listOf(
+            RecyclingPoint(
+                name = "Facultad de Informática",
+                latitude = -34.903597,
+                longitude = -57.935704
+            ),
+            RecyclingPoint(
+                name = "Facultad de Odontología",
+                latitude = -34.909215,
+                longitude = -57.943107
+            ),
+            RecyclingPoint(
+                name = "Puesto Hipódromo",
+                latitude = -34.900652,
+                longitude = -57.948403
+            ),
+            RecyclingPoint(
+                name = "Plaza San Martín",
+                latitude = -34.914815,
+                longitude = -57.948468
+            )
+        )
+        fun firstPoint(): GeoPoint = points.first().toGeoPoint()
+    }
+
 }

@@ -30,7 +30,6 @@ class MainActivity : AppCompatActivity() {
     private lateinit var navController: NavController
 
     private val authViewModel: AuthViewModel by viewModels {
-        val app = application as EstacionReciclajeApplication
         AuthViewModelFactory(AuthRepository())
     }
 

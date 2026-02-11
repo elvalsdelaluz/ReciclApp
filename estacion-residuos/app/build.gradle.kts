@@ -88,10 +88,10 @@ dependencies {
     val navVersion = "2.7.1"
     implementation ("androidx.navigation:navigation-fragment-ktx:$navVersion")
     implementation ("androidx.navigation:navigation-ui-ktx:$navVersion")
-    // Fix conflicto ML Kit
+    //  ML Kit
     implementation("com.google.android.datatransport:transport-runtime:2.2.6")
-    // google maps
-    implementation("com.google.android.gms:play-services-maps:17.0.0")
-    //Tap to welcome message
+    // openstreetmap
+    implementation("org.osmdroid:osmdroid-android:6.1.18")
+    implementation("com.github.MKergall:osmbonuspack:6.9.0")
     implementation("com.getkeepsafe.taptargetview:taptargetview:1.13.3")
 }
