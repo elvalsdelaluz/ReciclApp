@@ -16,9 +16,11 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.estacion_residuos.data.models.TipoResiduo
+import com.example.estacion_residuos.ui.utils.setupLoading
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.button.MaterialButtonToggleGroup
 import com.google.android.material.chip.ChipGroup
+import com.google.android.material.progressindicator.CircularProgressIndicator
 
 class RankingFragment: Fragment(R.layout.fragment_ranking) {
     private val viewModel: RankingViewModel by viewModels()
@@ -34,6 +36,11 @@ class RankingFragment: Fragment(R.layout.fragment_ranking) {
         }
 
         val rvRanking = view.findViewById<RecyclerView>(R.id.rvRanking)
+        val loadingIndicatorRanking = view.findViewById<CircularProgressIndicator>(R.id.loadingIndicatorRanking)
+
+        setupLoading(viewModel.isLoading, loadingIndicatorRanking, rvRanking)
+
+
         val toggleGroup = view.findViewById<MaterialButtonToggleGroup>(R.id.toggleGroupPeriodoRanking)
         val chipGroup = view.findViewById<ChipGroup>(R.id.chipGroupMaterialesRanking)
 

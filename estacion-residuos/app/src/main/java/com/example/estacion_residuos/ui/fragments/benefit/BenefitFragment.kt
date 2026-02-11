@@ -19,6 +19,7 @@ import com.example.estacion_residuos.data.local.entities.Beneficio
 import com.example.estacion_residuos.data.session.SessionManager
 import com.example.estacion_residuos.databinding.FragmentBenefitBinding
 import com.example.estacion_residuos.databinding.DialogConfirmacionBeneficioBinding
+import com.example.estacion_residuos.ui.utils.setupLoading
 import com.example.estacion_residuos.ui.utils.showGreenOkayDialog
 
 class BenefitFragment : Fragment() {
@@ -64,6 +65,8 @@ class BenefitFragment : Fragment() {
 
         binding.listaVaciaBeneficios.emptyStateTitle.text =
             "No hay beneficios disponibles en este momento"
+
+        setupLoading(viewModel.isLoading, binding.loadingIndicatorBenefit.root)
 
         viewModel.listaBeneficios.observe(viewLifecycleOwner) { beneficios ->
             if (beneficios.isNullOrEmpty()) {
@@ -115,12 +118,21 @@ class BenefitFragment : Fragment() {
         dialogBinding.btnConfirmar.setOnClickListener {
             val email = dialogBinding.etEmailBeneficio.text.toString().trim()
             if (validarEmail(email, dialogBinding)){
+                //Limpio el cuadro de dialogo
+                dialogBinding.btnConfirmar.visibility = View.GONE
+                dialogBinding.btnCancelar.visibility = View.GONE
+                dialogBinding.tilEmail.visibility = View.GONE
+                dialogBinding.loadingCanje.root.visibility = View.VISIBLE //habilito el spinner
+
                 viewModel.realizarCanje(beneficio, email)
-                dialog.dismiss()
+                viewModel.estadoCanje.observe(viewLifecycleOwner){
+                    result -> dialog.dismiss() //pase lo que pase quito este dialogo y se ocupa la otra parte
+                }
             }
         }
 
         dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        dialog.setCanceledOnTouchOutside(false)
         dialog.show()
     }
 
