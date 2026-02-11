@@ -25,19 +25,20 @@
         android:theme="@style/Theme.Estacionresiduos">
         <activity
             android:name=".ui.SplashActivity"
-            android:exported="true">
+            android:exported="true"
+            android:screenOrientation="portrait">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".ui.auth.LoginActivity" />
-        <activity android:name=".ui.signup.SignupActivity" />
-        <activity android:name=".MainActivity" />
-        <activity android:name=".ui.scanner.ScannerActivity"/>
-        <activity android:name=".ui.scanner.ManualResiduoActivity"/>
-        <activity android:name=".ui.game.QuizActivity"/>
+        <activity android:name=".ui.auth.LoginActivity" android:screenOrientation="portrait"/>
+        <activity android:name=".ui.signup.SignupActivity" android:screenOrientation="portrait" />
+        <activity android:name=".MainActivity" android:screenOrientation="portrait"/>
+        <activity android:name=".ui.scanner.ScannerActivity" android:screenOrientation="portrait"/>
+        <activity android:name=".ui.scanner.ManualResiduoActivity" android:screenOrientation="portrait"/>
+        <activity android:name=".ui.game.QuizActivity" android:screenOrientation="portrait"/>
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
