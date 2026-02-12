@@ -6,6 +6,8 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.FrameLayout
+import android.widget.ImageView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -80,6 +82,22 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             )
         }
 
+        // 1. Configurar el ImageSwitcher
+        binding.ivBosque.setFactory {
+            ImageView(requireContext()).apply {
+                layoutParams = FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT
+                )
+                scaleType = ImageView.ScaleType.FIT_XY
+            }
+        }
+
+        // 2. Definir las animaciones de fundido (Fade In / Fade Out)
+        binding.ivBosque.setInAnimation(requireContext(), android.R.anim.fade_in)
+        binding.ivBosque.setOutAnimation(requireContext(), android.R.anim.fade_out)
+
+        //3. Modificar el observer del estado del bosque
         viewModel.estadoBosque.observe(viewLifecycleOwner) { estado ->
             // Si el estado es null, no hacemos nada (mantiene la imagen anterior)
             if (estado == null) return@observe

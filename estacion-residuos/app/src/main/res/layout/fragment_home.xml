@@ -14,17 +14,17 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
 
-    <ImageView
+    <ImageSwitcher
         android:id="@+id/ivBosque"
         android:layout_width="0dp"
         android:layout_height="0dp"
         app:layout_constraintDimensionRatio="1:1"
         android:layout_marginTop="20dp"
-        android:src="@drawable/bosque1"
         app:layout_constraintTop_toBottomOf="@id/header"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:scaleType="fitXY"/>
+        android:scaleType="fitXY"
+        tools:src="@drawable/bosque1"/>
 
     <com.example.estacion_residuos.ui.views.PoligonoInteractivoView
         android:id="@+id/zonaQueSeIlumina"

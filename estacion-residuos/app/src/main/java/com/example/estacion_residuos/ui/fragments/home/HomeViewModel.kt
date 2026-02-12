@@ -51,7 +51,7 @@ class HomeViewModel(
                 while (nivelAnimado > nivelDestino) {
                     nivelAnimado--
                     _estadoBosque.value = nivelAnimado
-                    delay(500)
+                    delay(800)
                 }
                 // IMPORTANTE: Guardamos el nivel al que bajó el bosque en la BD
                 // Necesitamos un método que guarde el nivel específico (paso 2 abajo)
