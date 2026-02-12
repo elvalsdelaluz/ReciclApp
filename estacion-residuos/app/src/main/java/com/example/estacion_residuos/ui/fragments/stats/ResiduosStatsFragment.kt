@@ -30,7 +30,9 @@ import com.example.estacion_residuos.EstacionReciclajeApplication
 import com.example.estacion_residuos.data.local.dto.EstadisticaResiduo
 import com.example.estacion_residuos.data.session.SessionManager
 import com.example.estacion_residuos.ui.utils.DatePickerHelper
+import com.example.estacion_residuos.ui.utils.setupLoading
 import com.github.mikephil.charting.formatter.PercentFormatter
+import com.google.android.material.progressindicator.CircularProgressIndicator
 
 class ResiduosStatsFragment : Fragment(R.layout.fragment_materiales_stats) {
     private val viewModel: ResiduosStatsViewModel by viewModels {
@@ -69,6 +71,9 @@ class ResiduosStatsFragment : Fragment(R.layout.fragment_materiales_stats) {
             detalleAdapter.submitList(estadisticas)
         }
 
+        val loadingBarChart = view.findViewById<CircularProgressIndicator>(R.id.loadingBarChartResiduos)
+        setupLoading(viewModel.isLoading, loadingBarChart, barChart)
+
         viewModel.cargarTiposResiduosPersonalStat()
 
         tvPeriodo.setOnClickListener {
@@ -101,7 +106,6 @@ class ResiduosStatsFragment : Fragment(R.layout.fragment_materiales_stats) {
 
         val dataSet = BarDataSet(entradas, null).apply {
             colors = listaDeColores
-            //valueTextSize = 12f
         }
 
         val barData = BarData(dataSet)

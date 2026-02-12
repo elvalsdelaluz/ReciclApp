@@ -38,6 +38,14 @@
                     android:textStyle="bold"
                     android:layout_marginBottom="8dp"/>
 
+                <include
+                    layout="@layout/loading_indicator"
+                    android:id="@+id/loadingBarChartResiduos"
+                    android:layout_height="wrap_content"
+                    android:visibility="visible"
+                    android:layout_width="wrap_content"
+                    android:layout_gravity="center" />
+
                 <com.github.mikephil.charting.charts.BarChart
                     android:id="@+id/barChartMaterial"
                     android:layout_width="match_parent"

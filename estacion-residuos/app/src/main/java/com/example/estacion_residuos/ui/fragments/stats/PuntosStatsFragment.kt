@@ -3,6 +3,7 @@ package com.example.estacion_residuos.ui.fragments.stats
 import android.graphics.Color
 import android.os.Bundle
 import android.view.View
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -14,6 +15,7 @@ import com.example.estacion_residuos.data.local.dto.EstadisticaPuntosPorOrigen
 import com.example.estacion_residuos.data.session.SessionManager
 import com.example.estacion_residuos.ui.utils.ColorMapper
 import com.example.estacion_residuos.ui.utils.DatePickerHelper
+import com.example.estacion_residuos.ui.utils.setupLoading
 import com.github.mikephil.charting.charts.BarChart
 import com.github.mikephil.charting.charts.PieChart
 import com.github.mikephil.charting.components.XAxis
@@ -25,6 +27,7 @@ import com.github.mikephil.charting.data.PieDataSet
 import com.github.mikephil.charting.data.PieEntry
 import com.github.mikephil.charting.formatter.PercentFormatter
 import com.github.mikephil.charting.formatter.ValueFormatter
+import com.google.android.material.progressindicator.CircularProgressIndicator
 
 class PuntosStatsFragment : Fragment(R.layout.fragment_puntos_stats){
 
@@ -135,7 +138,8 @@ class PuntosStatsFragment : Fragment(R.layout.fragment_puntos_stats){
     fun cargarGraficoTorta(pieChart: PieChart, puntosPorOrigen: List<EstadisticaPuntosPorOrigen>) {
         if (puntosPorOrigen.isEmpty()) {
             pieChart.clear()
-            pieChart.setNoDataText("Sin datos en este periodo")
+            pieChart.setNoDataText("Sin datos disponibles en este periodo")
+            pieChart.setNoDataTextColor(Color.GRAY)
             pieChart.invalidate()
             return
         }

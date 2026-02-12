@@ -12,6 +12,7 @@ import com.example.estacion_residuos.data.exception.BeneficioException
 import com.example.estacion_residuos.data.local.entities.Beneficio
 import com.example.estacion_residuos.repository.CanjeRepository
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -35,11 +36,11 @@ class BeneficioViewModel(private val userId: Int, private val repository: Benefi
     }
 
     fun obtenerBeneficios(){
-        _isLoading.value = true
         viewModelScope.launch {
             try{
                 repository.getBeneficiosDisponibles()
-                    .onStart { _isLoading.value = false }
+                    .onStart { _isLoading.value = true }
+                    .onEach { _isLoading.value = false }
                     .collect { listaBeneficios -> _listaBeneficios.value = listaBeneficios }
             } catch (e: Exception){
                 _error.value = e.message
