@@ -8,7 +8,6 @@ import com.example.estacion_residuos.data.local.entities.Bosque
 
 @Dao
 interface BosqueDao {
-
     @Query("SELECT estado FROM bosque WHERE userId = :userId")
     suspend fun obtenerEstado(userId: Int): Int?
 
