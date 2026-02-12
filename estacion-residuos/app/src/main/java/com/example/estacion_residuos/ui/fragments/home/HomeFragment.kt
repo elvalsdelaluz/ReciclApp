@@ -68,7 +68,6 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         parentFragmentManager.setFragmentResultListener("REFRESH_HOME", viewLifecycleOwner) { _, _ ->
             viewModel.cargarEstado()
         }
-
         //Mensaje de bienvenida al usuario (si recién inicia sesión)
         TapTargetUtils.showWelcomeScanOverlay(
             activity = requireActivity(),context = requireContext(),targetView = getScanButton()
@@ -82,6 +81,9 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         }
 
         viewModel.estadoBosque.observe(viewLifecycleOwner) { estado ->
+            // Si el estado es null, no hacemos nada (mantiene la imagen anterior)
+            if (estado == null) return@observe
+
             val imagenRes = when (estado) {
                 1 -> R.drawable.bosque1
                 2 -> R.drawable.bosque2
@@ -99,10 +101,8 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         viewModel.bosqueClickeable.observe(viewLifecycleOwner) { clickeable ->
             // 1. Obtenemos el estado actual
             val estado = viewModel.estadoBosque.value ?: return@observe
-
             // 2. Intentamos obtener la zona
             val zona = BosquePoligonos.zonaInteractivaParaEstado(estado)
-
             // 3. Solo mostramos si el ViewModel dice que es clickeable Y existe una zona física
             if (clickeable && zona != null) {
                 mostrarZonaInteractiva(zona)
@@ -133,7 +133,6 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         viewModel.onNavegacionConsumida()
         }
 
-
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.userUiState.collect { state ->
@@ -150,19 +149,15 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             startParpadeo()
         }
     }
-
-
     private fun ocultarZonaInteractiva() {
         binding.zonaQueSeIlumina.apply {
             stopParpadeo()
             visibility = View.GONE
         }
     }
-
     private fun getScanButton(): View {
         return requireActivity().findViewById(R.id.fabScanner)
     }
-
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null

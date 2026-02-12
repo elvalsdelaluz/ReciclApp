@@ -9,6 +9,7 @@ import com.example.estacion_residuos.data.local.dto.ScanPendiente
 import com.example.estacion_residuos.repository.BosqueRepository
 import com.example.estacion_residuos.repository.QuizRepository
 import com.example.estacion_residuos.repository.UsuarioRepository
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.filterNotNull
@@ -21,32 +22,47 @@ class HomeViewModel(
     private val usuarioRepo: UsuarioRepository,
     private val userId: Int
 ) : ViewModel() {
-
-    private val _estadoBosque = MutableLiveData<Int>()
-    val estadoBosque: LiveData<Int> = _estadoBosque
-
+    private val _estadoBosque = MutableLiveData<Int?>()
+    val estadoBosque: LiveData<Int?> = _estadoBosque
     private val _bosqueClickeable = MutableLiveData<Boolean>()
     val bosqueClickeable: LiveData<Boolean> = _bosqueClickeable
-
-
     private val _navegarAPregunta = MutableLiveData<NavegacionQuiz?>()
     val navegarAPregunta: LiveData<NavegacionQuiz?> = _navegarAPregunta
     private var scanPendiente: ScanPendiente? = null  //Pregunta pendiente
 
-
-
     fun cargarEstado() {
         viewModelScope.launch {
-            val estado = bosqueRepo.obtenerEstado(userId)
-            _estadoBosque.value = estado
+            // 1. Obtengo los datos (Uso safe call y manejo de nulos)
+            val usuario = usuarioRepo.getUsuarioById(userId) ?: return@launch
+            val estadoActual = bosqueRepo.obtenerEstado(userId)
 
+            // 2. Muestro el estado inicial
+            _estadoBosque.value = estadoActual
+
+            // 3. CALCULO LA DEGRADACION
+            // Aquí pasamos la fecha real del usuario
+            val nivelDestino = bosqueRepo.obtenerNivelDegradado(usuario.fechaUltimoEscaneo, estadoActual)
+
+            // 4. Lógica de animación secuencial
+            if (nivelDestino < estadoActual) {
+                delay(1200)
+
+                var nivelAnimado = estadoActual
+                while (nivelAnimado > nivelDestino) {
+                    nivelAnimado--
+                    _estadoBosque.value = nivelAnimado
+                    delay(500)
+                }
+                // IMPORTANTE: Guardamos el nivel al que bajó el bosque en la BD
+                // Necesitamos un método que guarde el nivel específico (paso 2 abajo)
+                bosqueRepo.guardarNivelEspecifico(userId, nivelDestino)
+            }
+
+            // 5. Verificamos escaneos pendientes para el parpadeo
             scanPendiente = quizRepo.obtenerScanPendiente(userId)
-
-            _bosqueClickeable.value =
-                scanPendiente != null && estado < BosqueRepository.ESTADO_FINAL
+            _bosqueClickeable.value = scanPendiente != null && estadoActual < BosqueRepository.ESTADO_FINAL
         }
     }
-
     fun onBosqueClick() {
         scanPendiente?.let {
             _navegarAPregunta.value = NavegacionQuiz(scanId=it.scanId, tipoResiduo=it.tipoResiduo)
@@ -54,8 +70,7 @@ class HomeViewModel(
     }
     fun onNavegacionConsumida() {
         _navegarAPregunta.value = null
-        // Opcional: podrías poner _bosqueClickeable.value = false aquí
-        // para que desaparezca el parpadeo apenas haces click
+        //Para que desaparezca el parpadeo
         _bosqueClickeable.value = false
     }
     val userUiState: StateFlow<HomeUserUiState> =
