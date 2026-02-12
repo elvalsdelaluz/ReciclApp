@@ -11,8 +11,6 @@ import com.example.estacion_residuos.repository.ResiduoStatRepository
 import com.example.estacion_residuos.ui.utils.DatePickerHelper
 import com.example.estacion_residuos.ui.utils.DateTimeHelper
 import kotlinx.coroutines.launch
-import java.time.LocalDate
-import java.time.ZoneId
 
 class ResiduosStatsViewModel (private val userId: Int, private val repository: ResiduoStatRepository): ViewModel() {
 
@@ -20,6 +18,8 @@ class ResiduosStatsViewModel (private val userId: Int, private val repository: R
     val totalesTipoResiduo: LiveData<List<ResiduoStat>> = _totalesTipoResiduo
     private val _error = MutableLiveData<String>()
     val error: LiveData<String> = _error
+    private val _isLoading = MutableLiveData<Boolean>()
+    val isLoading: LiveData<Boolean> = _isLoading
     private val _estadisticasMensuales = MutableLiveData<List<EstadisticaResiduo>>()
     val estadisticasMensuales: LiveData<List<EstadisticaResiduo>> = _estadisticasMensuales
 
@@ -31,11 +31,14 @@ class ResiduosStatsViewModel (private val userId: Int, private val repository: R
     }
 
     fun cargarTiposResiduosPersonalStat(){
+        _isLoading.value = true
         viewModelScope.launch {
             try {
                 _totalesTipoResiduo.value = repository.getTiposResiduosPorUsuario(userId)
             } catch (e: Exception){
                 _error.value = e.message
+            } finally {
+                _isLoading.value = false
             }
         }
     }

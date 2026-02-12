@@ -11,6 +11,8 @@ import com.example.estacion_residuos.data.local.dto.EstadisticaResiduo
 import com.example.estacion_residuos.repository.PuntosStatsRepository
 import com.example.estacion_residuos.ui.utils.DatePickerHelper
 import com.example.estacion_residuos.ui.utils.DateTimeHelper
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
 import java.time.Year
 
@@ -21,6 +23,8 @@ class PuntosStatsViewModel (private val userId: Int, private val repository: Pun
     val puntosPorPeriodoSeleccionado: LiveData<List<EstadisticaPuntosPorOrigen>> = _puntosPorPeriodoSeleccionado
     private val _error = MutableLiveData<String>()
     val error: LiveData<String> = _error
+    private val _isLoading = MutableLiveData<Boolean>()
+    val isLoading: LiveData<Boolean> = _isLoading
 
 
     init {
@@ -35,9 +39,13 @@ class PuntosStatsViewModel (private val userId: Int, private val repository: Pun
             try {
                 val (inicio, fin) = DateTimeHelper.calcularRangoMes(selectedYear, selectedMonth)
                 repository.obtenerEstadisticaPuntosPorOrigenPeriodoMensual(userId, inicio, fin)
+                    .onStart { _isLoading.value = true }
+                    .onEach { _isLoading.value = false }
                     .collect { estadisticas -> _puntosPorPeriodoSeleccionado.value = estadisticas }
             } catch (e: Exception){
                 _error.value = e.message
+            } finally{
+                _isLoading.value = false
             }
         }
 

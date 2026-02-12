@@ -12,14 +12,45 @@ import com.example.estacion_residuos.data.exception.BeneficioException
 import com.example.estacion_residuos.data.local.entities.Beneficio
 import com.example.estacion_residuos.repository.CanjeRepository
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class BeneficioViewModel(private val userId: Int, private val repository: BeneficioRepository, private val canjeRepository: CanjeRepository): ViewModel(){
-    val listaBeneficios: LiveData<List<Beneficio>> = repository.getBeneficiosDisponibles().asLiveData()
+    //val listaBeneficios: LiveData<List<Beneficio>> = repository.getBeneficiosDisponibles().asLiveData()
+
+    private val _listaBeneficios = MutableLiveData<List<Beneficio>>()
+    val listaBeneficios: LiveData<List<Beneficio>> = _listaBeneficios
+
+    private val _isLoading = MutableLiveData<Boolean>()
+    val isLoading: LiveData<Boolean> = _isLoading
     private val _estadoCanje = MutableLiveData<Result<Unit>>()
     val estadoCanje: LiveData<Result<Unit>> = _estadoCanje
+
+    val _error = MutableLiveData<String>()
+    val error: LiveData<String> = _error
+
+    init{
+        obtenerBeneficios()
+    }
+
+    fun obtenerBeneficios(){
+        viewModelScope.launch {
+            try{
+                repository.getBeneficiosDisponibles()
+                    .onStart { _isLoading.value = true }
+                    .onEach { _isLoading.value = false }
+                    .collect { listaBeneficios -> _listaBeneficios.value = listaBeneficios }
+            } catch (e: Exception){
+                _error.value = e.message
+            } finally {
+                _isLoading.value = false
+            }
+        }
+    }
     fun realizarCanje(beneficio: Beneficio, email: String){
+        _isLoading.value = true
         viewModelScope.launch {
             try{
                 val result = withContext(Dispatchers.IO){
@@ -28,6 +59,8 @@ class BeneficioViewModel(private val userId: Int, private val repository: Benefi
                 _estadoCanje.value = result
             } catch (e: BeneficioException){
                 _estadoCanje.value = Result.failure(e)
+            } finally {
+                _isLoading.value = false
             }
 
         }

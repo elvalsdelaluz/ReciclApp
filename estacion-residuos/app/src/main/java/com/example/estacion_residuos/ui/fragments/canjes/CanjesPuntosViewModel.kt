@@ -13,10 +13,14 @@ import com.example.estacion_residuos.ui.utils.DateTimeHelper
 import com.example.estacion_residuos.ui.utils.Periodo
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flatMapLatest
-@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
-class CanjesPuntosViewModel (private val userId: Int, private val repository: CanjeRepository) : ViewModel() {
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.onStart
 
-    private val filtroPeriodo = MutableStateFlow<Periodo>(Periodo.SEMANA)
+class CanjesPuntosViewModel (private val userId: Int, private val repository: CanjeRepository) : ViewModel() {
+    private val _isLoading = MutableLiveData<Boolean>()
+    val isLoading: LiveData<Boolean> = _isLoading
+
+    private val filtroPeriodo = MutableStateFlow<Periodo>(Periodo.SEMANA) //StateFlow para solicitudes rápidas del usuario, si pide varias sólo toma la última
     val canjes: LiveData<List<CanjeConBeneficio>> = filtroPeriodo.flatMapLatest { periodo ->
         when (periodo){
             Periodo.MES_PASADO -> {
@@ -31,8 +35,9 @@ class CanjesPuntosViewModel (private val userId: Int, private val repository: Ca
                 DateTimeHelper.ahora())
             Periodo.HISTORICO -> repository.getCanjesHistorico(userId)
         }
+            .onStart { _isLoading.postValue(true) }
+            .onEach { _isLoading.postValue(false) }
     }.asLiveData()
-
     fun cargarCanjesPorPeriodo(periodo: Periodo){
         filtroPeriodo.value = periodo
     }

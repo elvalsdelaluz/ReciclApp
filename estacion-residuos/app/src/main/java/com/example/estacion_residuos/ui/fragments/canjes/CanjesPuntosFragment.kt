@@ -17,9 +17,11 @@ import com.example.estacion_residuos.R
 import com.example.estacion_residuos.data.session.SessionManager
 import com.example.estacion_residuos.ui.utils.Periodo
 import com.example.estacion_residuos.ui.utils.formatDate
+import com.example.estacion_residuos.ui.utils.setupLoading
 import com.example.estacion_residuos.ui.utils.showGreenOkayDialog
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
+import com.google.android.material.progressindicator.CircularProgressIndicator
 
 class CanjesPuntosFragment: Fragment(R.layout.fragment_canjes) {
     private val viewModel: CanjesPuntosViewModel by viewModels {
@@ -54,6 +56,9 @@ class CanjesPuntosFragment: Fragment(R.layout.fragment_canjes) {
         val listaVaciaView = view.findViewById<View>(R.id.listaVaciaCanjes)
 
         val recycler = view.findViewById<RecyclerView>(R.id.rvCanjes)
+
+        val loadingIndicatorCanje = view.findViewById<CircularProgressIndicator>(R.id.loadingCanje)
+        setupLoading(viewModel.isLoading, loadingIndicatorCanje, recycler)
 
         viewModel.canjes.observe(viewLifecycleOwner){ canjes ->
             if (canjes.isNullOrEmpty()){
