@@ -52,7 +52,8 @@ class QuizViewModel(
             guardarResultado(p, estado)
 
             if (estado == EstadoJuego.CORRECTA) {
-                bosqueRepository.avanzarBosque(userId)
+                //Cambio de estado del bosque
+                bosqueRepository.actualizarNivelBosque(userId)
             }
             _juegoFinalizado.postValue(true)
         }
