@@ -45,6 +45,10 @@ class HomeViewModel(
 
             // 4. Lógica de animación secuencial
             if (nivelDestino < estadoActual) {
+                // Actualizamos la fecha de escaneo a "ahora" inmediatamente.
+                // Esto es para que cuando vuelve a entrar a la app no se vuelva a degradar de nuevo
+                usuarioRepo.updateFechaEscaneo(userId, System.currentTimeMillis())
+
                 delay(1200)
 
                 var nivelAnimado = estadoActual
