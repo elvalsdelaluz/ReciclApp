@@ -27,31 +27,14 @@ class QuizRepository(
     }
     suspend fun obtenerEstadoJuego(scan: ResiduoEscaneado): EstadoJuego {
         val ahora = System.currentTimeMillis()
-        //val unDia = 24 * 60 * 60 * 1000
-        val unDia = 2 * 60 * 1000   //se vence en 2min
+        val unDia = 24 * 60 * 60 * 1000
         val estado = quizDao.estadoJuegoPorScan(scan.id)
-
         // Nunca se jugó y ya venció
         if (estado == null && ahora > scan.fecha + unDia) {
             return EstadoJuego.VENCIDA
         }
-
         // Si hay estado guardado, lo devuelvo
         return estado ?: EstadoJuego.PENDIENTE
-        /*
-
-        if (ahora > scan.fecha + unDia) {
-            val estado = quizDao.estadoJuegoPorScan(scan.id)
-            if (estado == null) {
-                return EstadoJuego.VENCIDA
-            }
-        }
-        return when (quizDao.estadoJuegoPorScan(scan.id)) {
-            true -> EstadoJuego.CORRECTA
-            false -> EstadoJuego.INCORRECTA
-            null -> EstadoJuego.PENDIENTE
-        }
-         */
     }
 
 
@@ -61,12 +44,10 @@ class QuizRepository(
 
     suspend fun obtenerScanPendiente(userId: Int): ScanPendiente? {
         val ahora = System.currentTimeMillis()
-        //val unDia = 24 * 60 * 60 * 1000
-        val unDia = 2 * 60 * 1000   //se vence en 2min
-
+        //Se hace el calculo de si la pregunta vencio
+        val unDia = 24 * 60 * 60 * 1000
         //Retorno el la pregunta más vieja
         val escaneos = residuoDao.getEscaneosUsuarioOnce(userId).sortedBy { it.fecha }
-
         for (scan in escaneos) {
             val yaJugado = quizDao.estadoJuegoPorScan(scan.id) != null
             val vencido = ahora > scan.fecha + unDia
@@ -76,11 +57,8 @@ class QuizRepository(
                     scanId =scan.id,
                     tipoResiduo=scan.tipo
                 )
-
-
             }
         }
         return null
     }
-
 }
