@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.Flow
 interface UsuarioDao {
 
     @Query("SELECT * FROM usuarios WHERE userId = :userId")
-    fun getUsuarioById(userId: Int): Usuario?
+    suspend fun getUsuarioById(userId: Int): Usuario?
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertUser(Usuario: Usuario)
@@ -23,7 +23,7 @@ interface UsuarioDao {
     suspend fun getPuntosById(userId: Int): Int
 
     @Query("SELECT username FROM usuarios WHERE userId = :userId")
-    fun getUsernameById(userId: Int): String?
+    suspend fun getUsernameById(userId: Int): String?
 
     @Insert
     fun insertAll(vararg usuarios: Usuario)
