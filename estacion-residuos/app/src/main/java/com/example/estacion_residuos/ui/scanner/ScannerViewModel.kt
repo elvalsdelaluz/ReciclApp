@@ -61,7 +61,10 @@ class ScannerViewModel(
                         tipo = tipo,
                         puntos = puntos
                     )
+                    //Sumamos los puntos
                     usuarioRepo.addPoints(userId, puntos)
+                    // Actualizamos la fecha para que el bosque sepa que hoy reciclamos.
+                    usuarioRepo.updateFechaEscaneo(userId, System.currentTimeMillis())
                 }
                 _reclamoExitoso.postValue(true)
             } catch (e: Exception) {
