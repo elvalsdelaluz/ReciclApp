@@ -37,7 +37,7 @@ class QuizRepository(
         }
 
         // Si hay estado guardado, lo devuelvo
-        return estado ?: EstadoJuego.PENDIENTE
+        return (estado ?: EstadoJuego.PENDIENTE) as EstadoJuego
         /*
 
         if (ahora > scan.fecha + unDia) {

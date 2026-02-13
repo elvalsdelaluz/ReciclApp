@@ -2,7 +2,6 @@ package com.example.estacion_residuos
 
 import android.app.Application
 import com.example.estacion_residuos.data.local.db.DatabaseProvider
-import com.example.estacion_residuos.data.local.db.seed.DatabaseSeed
 import com.example.estacion_residuos.data.remote.OsmdroidInitializer
 import com.example.estacion_residuos.data.remote.RetrofitClient
 import com.example.estacion_residuos.data.remote.ServicioMailBeneficiosRetrofit
@@ -43,6 +42,5 @@ class EstacionReciclajeApplication : Application() {
         OsmdroidInitializer.init(this)
         RetrofitClient.init(this)
         ServicioMailBeneficiosRetrofit.init(this)
-        DatabaseSeed.seedPreguntasIfNeeded(this)
     }
 }
