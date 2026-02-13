@@ -13,10 +13,8 @@ object DatabaseProvider {
                 context.applicationContext,
                 AppDatabase::class.java,
                 "estacion_reciclaje_database"
-            )
-                .createFromAsset("databases/estacion_reciclaje_database.db")
-                .fallbackToDestructiveMigration()
-                .build()
+            ).createFromAsset("estacion_reciclaje_database")
+             .build()
             INSTANCE = instance
             instance
         }
