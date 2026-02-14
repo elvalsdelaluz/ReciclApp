@@ -23,7 +23,7 @@ import androidx.fragment.app.Fragment
 import org.osmdroid.events.MapEventsReceiver
 import org.osmdroid.views.overlay.MapEventsOverlay
 
-class RecyclingMapFragment : Fragment(R.layout.fragment_recycling_map_dialog) {
+class RecyclingMapFragment : Fragment(R.layout.fragment_recycling_map) {
 
     private lateinit var mapView: MapView
     private lateinit var locationManager: LocationManager
