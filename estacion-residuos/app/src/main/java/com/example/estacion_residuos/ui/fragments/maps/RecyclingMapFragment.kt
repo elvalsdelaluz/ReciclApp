@@ -6,11 +6,9 @@ import android.content.Context
 import android.location.LocationManager
 import android.os.Bundle
 import android.view.View
-import android.view.ViewGroup
 import android.widget.TextView
 import android.widget.Toast
 import androidx.annotation.RequiresPermission
-import androidx.fragment.app.DialogFragment
 import com.example.estacion_residuos.R
 import com.example.estacion_residuos.data.remote.model.maps.RecyclingPoint
 import com.example.estacion_residuos.data.remote.model.maps.RouteInfo
@@ -21,11 +19,11 @@ import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.Marker
 import java.util.Locale
 import androidx.core.view.isVisible
+import androidx.fragment.app.Fragment
 import org.osmdroid.events.MapEventsReceiver
 import org.osmdroid.views.overlay.MapEventsOverlay
 
-class RecyclingMapDialogFragment :
-    DialogFragment(R.layout.fragment_recycling_map_dialog) {
+class RecyclingMapFragment : Fragment(R.layout.fragment_recycling_map_dialog) {
 
     private lateinit var mapView: MapView
     private lateinit var locationManager: LocationManager
@@ -52,7 +50,7 @@ class RecyclingMapDialogFragment :
         permissionHelper.checkAndRequest()
         addRecyclingMarkers()
         view.findViewById<View>(R.id.btnBack).setOnClickListener {
-            dismiss()
+            requireActivity().onBackPressedDispatcher.onBackPressed()
         }
     }
 
@@ -60,14 +58,6 @@ class RecyclingMapDialogFragment :
     // ────────────────────────────────
     // MAP
     // ────────────────────────────────
-    override fun onStart() {
-        super.onStart()
-        dialog?.window?.setLayout(
-            ViewGroup.LayoutParams.MATCH_PARENT,
-            ViewGroup.LayoutParams.MATCH_PARENT
-        )
-    }
-
     override fun onResume() {
         super.onResume()
         mapView.onResume()
