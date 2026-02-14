@@ -23,10 +23,9 @@
     <!-- ICONO INFO A LA DERECHA -->
     <ImageView
         android:id="@+id/ivInfo"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
         android:layout_marginEnd="16dp"
-        android:background="@drawable/bg_info_fade"
         android:padding="6dp"
         android:src="@drawable/ic_info"
         android:clickable="true"
