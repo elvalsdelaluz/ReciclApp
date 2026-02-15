@@ -153,6 +153,15 @@
                     layout="@layout/loading_indicator"
                     android:id="@+id/loadingIndicatorRanking"/>
 
+                <include
+                    layout="@layout/layout_empty_state"
+                    android:id="@+id/listaVaciaRanking"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:visibility="gone"/>
+
+
                 <!-- Listado de Usuarios -->
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/rvRanking"

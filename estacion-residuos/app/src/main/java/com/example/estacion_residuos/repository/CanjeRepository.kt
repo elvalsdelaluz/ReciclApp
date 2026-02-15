@@ -8,6 +8,7 @@ import com.example.estacion_residuos.data.local.entities.Beneficio
 import com.example.estacion_residuos.data.local.relations.Canje
 import com.example.estacion_residuos.data.remote.RetrofitClient
 import com.example.estacion_residuos.data.remote.model.canje.CanjeRequest
+import com.example.estacion_residuos.data.remote.model.canje.CanjeResponse
 import kotlinx.coroutines.flow.Flow
 import java.util.Date
 
@@ -27,7 +28,12 @@ class CanjeRepository (
             throw BeneficioException.PuntosInsuficientes
         }
 
-        val response = canjeApiRepository.reclamarBeneficioPuntos(email) //Enviamos el email y una vez eso se registra el canje
+        var response: CanjeResponse? = null
+        try {
+            response = canjeApiRepository.reclamarBeneficioPuntos(email) //Enviamos el email y una vez eso se registra el canje
+        } catch (e: Exception){
+            throw BeneficioException.ServerError
+        }
 
         if (!response.success) throw BeneficioException.ServerError
 
