@@ -1,15 +1,12 @@
 package com.example.estacion_residuos.data.local.db.seed
 
-import com.example.estacion_residuos.EstacionReciclajeApplication
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
+import com.example.estacion_residuos.data.local.db.AppDatabase
 
 object DatabaseSeed {
-    fun seedPreguntasIfNeeded(application: EstacionReciclajeApplication) {
-        val preguntaRepository = application.preguntaRepository
-        CoroutineScope(Dispatchers.IO).launch {
-            preguntaRepository.seedPreguntasIfNeeded(PreguntasSeed.getPreguntas())
+     suspend fun seedDatabase(database: AppDatabase) {
+        val dao = database.preguntaDao()
+        if (dao.count() == 0) {
+            dao.insertAll(PreguntasSeed.getPreguntas())
         }
     }
 }

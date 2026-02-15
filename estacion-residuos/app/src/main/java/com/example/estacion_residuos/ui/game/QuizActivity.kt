@@ -5,17 +5,9 @@ import android.widget.Button
 import android.widget.TextView
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import com.example.estacion_residuos.EstacionReciclajeApplication
 import com.example.estacion_residuos.R
 import com.example.estacion_residuos.data.session.SessionManager
-import com.example.estacion_residuos.repository.BosqueRepository
-import com.example.estacion_residuos.repository.PreguntaRepository
-import com.example.estacion_residuos.repository.QuizRepository
-import com.example.estacion_residuos.repository.UsuarioRepository
-
-
 
 class QuizActivity : AppCompatActivity(R.layout.activity_quiz) {
 

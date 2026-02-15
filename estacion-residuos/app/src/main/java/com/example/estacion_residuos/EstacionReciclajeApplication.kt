@@ -43,6 +43,5 @@ class EstacionReciclajeApplication : Application() {
         OsmdroidInitializer.init(this)
         RetrofitClient.init(this)
         ServicioMailBeneficiosRetrofit.init(this)
-        DatabaseSeed.seedPreguntasIfNeeded(this)
     }
 }
