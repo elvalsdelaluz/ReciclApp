@@ -17,7 +17,7 @@ import androidx.core.widget.doAfterTextChanged
 import com.example.estacion_residuos.EstacionReciclajeApplication
 import com.example.estacion_residuos.databinding.ActivityLoginBinding
 import com.example.estacion_residuos.repository.AuthRepository
-import com.example.estacion_residuos.ui.fragments.maps.RecyclingMapFragment
+import com.example.estacion_residuos.ui.fragments.maps.RecyclingMapActivity
 import com.example.estacion_residuos.ui.signup.UserDataViewModelFactory
 
 class LoginActivity : AppCompatActivity() {
@@ -84,12 +84,8 @@ class LoginActivity : AppCompatActivity() {
             binding.etPassword.setSelection(binding.etPassword.text.length)
         }
         // Mapa con puntos de reciclaje
-        binding.ivRecyclingPoints.setOnClickListener { // Asegúrate que el ID coincida con el nuevo XML (ivRecyclingPoints o el contenedor)
-            val fragment = RecyclingMapFragment()
-            supportFragmentManager.beginTransaction()
-                .replace(android.R.id.content, fragment) // Usamos android.R.id.content para que cubra TODA la pantalla
-                .addToBackStack(null)
-                .commit()
+        binding.ivRecyclingPoints.setOnClickListener {
+            startActivity(Intent(this, RecyclingMapActivity::class.java))
         }
     }
 

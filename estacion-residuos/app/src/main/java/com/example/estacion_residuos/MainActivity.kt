@@ -73,11 +73,22 @@ class MainActivity : AppCompatActivity() {
 
         navController = navHost.navController
 
-        binding.bottomNavView.setupWithNavController(navController)
+        binding.bottomNavView.setOnItemSelectedListener { item ->
+            if (item.itemId == binding.bottomNavView.selectedItemId) {
+                // Si tocás el tab que ya está activo, no hacés nada
+                return@setOnItemSelectedListener false
+            }
+            navController.navigate(
+                item.itemId,
+                null,
+                androidx.navigation.NavOptions.Builder()
+                    .setPopUpTo(navController.graph.startDestinationId, false)
+                    .setLaunchSingleTop(true)
+                    .build()
+            )
+            true
+        }
 
-        //binding.fabScanner.setOnClickListener {
-        //    startActivity(Intent(this, ScannerActivity::class.java))
-        //}
         binding.fabScanner.setOnClickListener {
             scannerLauncher.launch(Intent(this, ScannerActivity::class.java))
         }

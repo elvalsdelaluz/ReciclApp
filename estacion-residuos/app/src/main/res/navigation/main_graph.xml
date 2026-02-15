@@ -10,7 +10,9 @@
         android:label="BenefitFragment">
         <action
             android:id="@+id/action_benefitFragment_to_canjesPuntosFragment"
-            app:destination="@id/canjesPuntosFragment" />
+            app:destination="@id/canjesPuntosFragment"
+            app:popUpTo="@id/benefitFragment"
+            app:popUpToInclusive="false"/>
     </fragment>
 
     <fragment
@@ -25,15 +27,16 @@
         android:label="MoreOptionsFragment" >
         <action
             android:id="@+id/action_moreOptionsFragment_to_rankingFragment"
-            app:destination="@id/rankingFragment" />
+            app:destination="@id/rankingFragment"
+            app:popUpTo="@id/moreOptionsFragment"
+            app:popUpToInclusive="false"/>
 
         <action
             android:id="@+id/action_moreOptionsFragment_to_StatsFragment"
-            app:destination="@id/StatsFragment" />
+            app:destination="@id/StatsFragment"
+            app:popUpTo="@id/moreOptionsFragment"
+            app:popUpToInclusive="false"/>
 
-        <action
-            android:id="@+id/action_moreOptionsFragment_to_recyclingMapFragment"
-            app:destination="@id/recyclingMapFragment" />
     </fragment>
 
     <fragment
@@ -60,10 +63,5 @@
         android:id="@+id/StatsFragment"
         android:name="com.example.estacion_residuos.ui.fragments.stats.StatsFragment"
         android:label="StatsFragment"/>
-
-    <fragment
-        android:id="@+id/recyclingMapFragment"
-        android:name="com.example.estacion_residuos.ui.fragments.maps.RecyclingMapFragment"
-        android:label="RecyclingMapFragment" />
 
 </navigation>
