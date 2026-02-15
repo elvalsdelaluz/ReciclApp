@@ -1,17 +1,20 @@
 package com.example.estacion_residuos.ui.utils
 
 import android.Manifest
+import android.content.Context
 import android.content.pm.PackageManager
+import androidx.activity.result.ActivityResultCaller
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 
 class LocationPermissionHelper(
-    private val fragment: Fragment,
+    private val caller: ActivityResultCaller,       // Fragment y AppCompatActivity implementan esto
+    private val contextProvider: () -> Context,
     private val onPermissionGranted: () -> Unit,
     private val onPermissionDenied: () -> Unit
 ) {
-    private val launcher = fragment.registerForActivityResult(
+    private val launcher = caller.registerForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { granted ->
         if (granted) onPermissionGranted()
@@ -19,14 +22,12 @@ class LocationPermissionHelper(
     }
 
     fun checkAndRequest() {
-        when {
-            ContextCompat.checkSelfPermission(
-                fragment.requireContext(),
-                Manifest.permission.ACCESS_FINE_LOCATION
-            ) == PackageManager.PERMISSION_GRANTED -> {
-                onPermissionGranted()
-            }
-            else -> launcher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
-        }
+        val hasPermission = ContextCompat.checkSelfPermission(
+            contextProvider(),
+            Manifest.permission.ACCESS_FINE_LOCATION
+        ) == PackageManager.PERMISSION_GRANTED
+
+        if (hasPermission) onPermissionGranted()
+        else launcher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
     }
 }

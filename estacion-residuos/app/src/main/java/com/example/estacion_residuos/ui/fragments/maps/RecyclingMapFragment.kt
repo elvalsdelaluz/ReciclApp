@@ -6,9 +6,11 @@ import android.content.Context
 import android.location.LocationManager
 import android.os.Bundle
 import android.view.View
+import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.annotation.RequiresPermission
+import androidx.appcompat.app.AppCompatActivity
 import com.example.estacion_residuos.R
 import com.example.estacion_residuos.data.remote.model.maps.RecyclingPoint
 import com.example.estacion_residuos.data.remote.model.maps.RouteInfo
@@ -19,44 +21,40 @@ import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.Marker
 import java.util.Locale
 import androidx.core.view.isVisible
-import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import org.osmdroid.events.MapEventsReceiver
 import org.osmdroid.views.overlay.MapEventsOverlay
 
-class RecyclingMapFragment : Fragment(R.layout.fragment_recycling_map) {
+class RecyclingMapActivity : AppCompatActivity() {
 
     private lateinit var mapView: MapView
     private lateinit var locationManager: LocationManager
     private lateinit var permissionHelper: LocationPermissionHelper
 
-    private val dataLoader by lazy {RecyclingMapDataLoader(viewLifecycleOwner) }
+    private val dataLoader by lazy {RecyclingMapDataLoader(this) }
     private var userLocation: GeoPoint? = null
     private lateinit var routeInfoContainer: View
     private var selectedPoint: RecyclingPoint? = null
     private lateinit var tvRouteInfo: TextView
 
     @RequiresPermission(allOf = [Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION])
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.fragment_recycling_map)
 
-        setupMap(view)
+        routeInfoContainer = findViewById(R.id.routeInfoContainer)
+        tvRouteInfo = findViewById(R.id.tvRouteInfo)
 
-        routeInfoContainer = view.findViewById(R.id.routeInfoContainer)
-        tvRouteInfo = view.findViewById(R.id.tvRouteInfo)
-
+        setupMap()
         setupLocationManager()
         setupPermissionHelper()
 
         permissionHelper.checkAndRequest()
         addRecyclingMarkers()
-        view.findViewById<View>(R.id.btnBack).setOnClickListener {
-            // Intenta usar el NavController primero, si falla, usa el dispatcher de la actividad
-            try {
-                findNavController().popBackStack()
-            } catch (e: Exception) {
-                requireActivity().onBackPressedDispatcher.onBackPressed()
-            }
+
+        // Botón volver: siempre hace finish(), sin importar desde dónde se llegó
+        findViewById<ImageView>(R.id.btnBack).setOnClickListener {
+            finish()
         }
     }
 
@@ -74,8 +72,8 @@ class RecyclingMapFragment : Fragment(R.layout.fragment_recycling_map) {
         mapView.onPause()
     }
 
-    private fun setupMap(view: View) {
-        mapView = view.findViewById(R.id.map)
+    private fun setupMap() {
+        mapView = findViewById(R.id.map)
         mapView.apply {
             setTileSource(TileSourceFactory.MAPNIK)
             setMultiTouchControls(true)
@@ -186,13 +184,14 @@ class RecyclingMapFragment : Fragment(R.layout.fragment_recycling_map) {
 
     private fun setupLocationManager() {
         locationManager =
-            requireContext().getSystemService(Context.LOCATION_SERVICE) as LocationManager
+            getSystemService(Context.LOCATION_SERVICE) as LocationManager
     }
     @RequiresPermission(allOf = [Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION])
     private fun setupPermissionHelper() {
         permissionHelper = LocationPermissionHelper(
-            fragment = this,
-            onPermissionGranted =  { showUserLocation() },
+            caller = this,
+            contextProvider = { this },
+            onPermissionGranted = { showUserLocation() },
             onPermissionDenied = { showPermissionDeniedMessage() }
         )
     }
@@ -215,7 +214,7 @@ class RecyclingMapFragment : Fragment(R.layout.fragment_recycling_map) {
 
     private fun showPermissionDeniedMessage() {
         Toast.makeText(
-            requireContext(),
+            this,
             "Activá la ubicación para calcular rutas",
             Toast.LENGTH_SHORT
         ).show()
