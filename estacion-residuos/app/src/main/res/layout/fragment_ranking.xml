@@ -12,32 +12,21 @@
         android:id="@+id/headerContainer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingHorizontal="16dp"
-        android:paddingTop="24dp"
-        app:layout_constraintTop_toTopOf="parent">
+        android:padding="8dp">
 
-        <!-- Botón Volver (Flecha Atrás) -->
-        <ImageButton
+        <ImageView
             android:id="@+id/ivBack"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            style="@style/HeaderIcon"
             android:contentDescription="Volver"
             android:src="@drawable/ic_arrow_back"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:tint="#000000" />
+            app:layout_constraintTop_toTopOf="parent"/>
 
-        <!-- Título Centrado -->
         <TextView
             android:id="@+id/tvHeader"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            style="@style/HeaderTitle"
             android:text="Ranking"
-            android:textColor="#000000"
-            android:textSize="24dp"
-            android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
