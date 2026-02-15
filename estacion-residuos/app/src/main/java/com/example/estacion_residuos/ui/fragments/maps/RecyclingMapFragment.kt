@@ -20,6 +20,7 @@ import org.osmdroid.views.overlay.Marker
 import java.util.Locale
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import org.osmdroid.events.MapEventsReceiver
 import org.osmdroid.views.overlay.MapEventsOverlay
 
@@ -50,7 +51,12 @@ class RecyclingMapFragment : Fragment(R.layout.fragment_recycling_map) {
         permissionHelper.checkAndRequest()
         addRecyclingMarkers()
         view.findViewById<View>(R.id.btnBack).setOnClickListener {
-            requireActivity().onBackPressedDispatcher.onBackPressed()
+            // Intenta usar el NavController primero, si falla, usa el dispatcher de la actividad
+            try {
+                findNavController().popBackStack()
+            } catch (e: Exception) {
+                requireActivity().onBackPressedDispatcher.onBackPressed()
+            }
         }
     }
 

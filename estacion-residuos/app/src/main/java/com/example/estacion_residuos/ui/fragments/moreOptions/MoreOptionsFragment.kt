@@ -8,8 +8,6 @@ import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.example.estacion_residuos.R
 import com.example.estacion_residuos.databinding.FragmentMoreOptionsBinding
-import com.example.estacion_residuos.ui.fragments.maps.RecyclingMapDialogFragment
-
 class MoreOptionsFragment : Fragment() {
 
     private var _binding: FragmentMoreOptionsBinding? = null
@@ -31,7 +29,9 @@ class MoreOptionsFragment : Fragment() {
 
         binding.btnEstadisticas.setOnClickListener { findNavController().navigate(R.id.action_moreOptionsFragment_to_StatsFragment) }
 
-        binding.btnPuntosDeReciclaje.setOnClickListener { RecyclingMapDialogFragment().show(parentFragmentManager, "recyclingMapDialog") }
+        binding.btnPuntosDeReciclaje.setOnClickListener {
+            findNavController().navigate(R.id.action_moreOptionsFragment_to_recyclingMapFragment)
+        }
     }
 
     override fun onDestroyView() {
