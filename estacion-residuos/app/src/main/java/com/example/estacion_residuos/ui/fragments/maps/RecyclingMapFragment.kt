@@ -237,25 +237,15 @@ class RecyclingMapActivity : AppCompatActivity() {
 
         val points = listOf(
             RecyclingPoint(
-                name = "Facultad de Informática",
-                latitude = -34.903597,
-                longitude = -57.935704
+                name = "Estación Informática",
+                latitude = -34.913,
+                longitude = -57.9495
             ),
             RecyclingPoint(
-                name = "Facultad de Odontología",
-                latitude = -34.909215,
-                longitude = -57.943107
+                name = "Estación Ingeniería",
+                latitude = -34.915,
+                longitude = -57.951
             ),
-            RecyclingPoint(
-                name = "Puesto Hipódromo",
-                latitude = -34.900652,
-                longitude = -57.948403
-            ),
-            RecyclingPoint(
-                name = "Plaza San Martín",
-                latitude = -34.914815,
-                longitude = -57.948468
-            )
         )
         fun firstPoint(): GeoPoint = points.first().toGeoPoint()
     }
