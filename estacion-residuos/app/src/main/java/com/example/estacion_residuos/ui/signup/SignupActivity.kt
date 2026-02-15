@@ -213,7 +213,10 @@ class SignupActivity : AppCompatActivity() {
         navigateToHome()
     }
     private fun navigateToHome() {
-        startActivity(Intent(this, MainActivity::class.java))
+        val intent = Intent(this, MainActivity::class.java).apply {
+            putExtra("SHOW_WELCOME", true)
+        }
+        startActivity(intent)
         finish()
     }
     private fun showUserDataError() {

@@ -70,10 +70,17 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         parentFragmentManager.setFragmentResultListener("REFRESH_HOME", viewLifecycleOwner) { _, _ ->
             viewModel.cargarEstado()
         }
-        //Mensaje de bienvenida al usuario (si recién inicia sesión)
-        TapTargetUtils.showWelcomeScanOverlay(
-            activity = requireActivity(),context = requireContext(),targetView = getScanButton()
-        )
+        //Mensaje de bienvenida al usuario que se registro
+        val showWelcome = requireActivity().intent.getBooleanExtra("SHOW_WELCOME", false)
+        if (showWelcome) {
+            TapTargetUtils.showWelcomeScanOverlay(
+                activity = requireActivity(),
+                context = requireContext(),
+                targetView = getScanButton()
+            )
+            // Consumís el flag para que no vuelva a mostrarse si el fragment se recrea
+            requireActivity().intent.removeExtra("SHOW_WELCOME")
+        }
         //Muestro el menu con las opciones de ver insignias y  cerrar sesion
         binding.header.ivProfile.setOnClickListener {
             ProfileMenuDialog().show(
@@ -93,7 +100,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             }
         }
 
-        // 2. Definir las animaciones de fundido (Fade In / Fade Out)
+        // 2. Definir las animaciones de fundido
         binding.ivBosque.setInAnimation(requireContext(), android.R.anim.fade_in)
         binding.ivBosque.setOutAnimation(requireContext(), android.R.anim.fade_out)
 

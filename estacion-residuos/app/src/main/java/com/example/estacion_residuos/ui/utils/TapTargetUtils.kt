@@ -19,7 +19,6 @@ object TapTargetUtils {
         context: Context,
         targetView: View
     ) {
-        if (!SessionManager.recentlyLogged(context)) return
 
         TapTargetView.showFor(
             activity,
@@ -45,7 +44,6 @@ object TapTargetUtils {
                 }
 
                 override fun onTargetCancel(view: TapTargetView?) {
-                    SessionManager.markFirstLoginDone(context)
                     super.onTargetCancel(view)
                 }
             }
