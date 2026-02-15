@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Button
 import android.widget.ImageButton
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.fragment.app.Fragment
@@ -38,7 +39,7 @@ class CanjesPuntosFragment: Fragment(R.layout.fragment_canjes) {
         chipGroup.check(R.id.chipSemana)
         actualizarColoresChips(chipGroup)
 
-        view.findViewById<ImageButton>(R.id.ivBackCanjes).setOnClickListener {
+        view.findViewById<ImageView>(R.id.ivBackCanjes).setOnClickListener {
             findNavController().popBackStack()
         }
 

@@ -49,11 +49,6 @@ class BenefitFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Header
-        binding.btnBack.setOnClickListener {
-            parentFragmentManager.popBackStack()
-        }
-
         binding.btnHistorialCanjes.setOnClickListener {
             findNavController()
                 .navigate(R.id.action_benefitFragment_to_canjesPuntosFragment)
@@ -99,7 +94,6 @@ class BenefitFragment : Fragment() {
             }
         }
     }
-
     private fun mostrarPopupConfirmacion(beneficio: Beneficio) {
         val dialogBinding =
             DialogConfirmacionBeneficioBinding.inflate(layoutInflater)
