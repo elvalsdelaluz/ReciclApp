@@ -11,10 +11,6 @@ object SessionManager {
     private const val KEY_USERNAME = "username"
     private const val FIRST_LOGIN = "first_login"
 
-    // Prefs para la mostrar el mensaje de bienvenida 1 sólo vez
-    private fun persistentPrefs(context: Context) =
-        context.getSharedPreferences("persistent_prefs", Context.MODE_PRIVATE)
-
     private fun prefs(context: Context) =
         context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
 
@@ -67,5 +63,5 @@ object SessionManager {
         fun clearSession(context: Context) {
             prefs(context).edit { clear() }
         }
-    
+
 }
