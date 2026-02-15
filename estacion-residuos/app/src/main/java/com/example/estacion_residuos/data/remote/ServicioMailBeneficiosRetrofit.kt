@@ -9,7 +9,7 @@ import com.example.estacion_residuos.BuildConfig
 
 object ServicioMailBeneficiosRetrofit {
 
-    private const val BASE_URL= BuildConfig.BASE_URL_EMAIL_SERVICE
+    private const val DEFAULT_URL="https://10.0.2.2:3000/"
 
     lateinit var servicioMailBeneficio: Retrofit
     lateinit var canjeApi: CanjeApi
@@ -18,11 +18,20 @@ object ServicioMailBeneficiosRetrofit {
 
     fun init (context: Context){
         servicioMailBeneficio = Retrofit.Builder()
-            .baseUrl(BASE_URL)
+            .baseUrl(getSafeBaseUrl())
             .client(okHttp)
             .addConverterFactory(GsonConverterFactory.create())
             .build()
 
         canjeApi = servicioMailBeneficio.create(CanjeApi::class.java)
+    }
+
+    private fun getSafeBaseUrl(): String {
+        return try {
+            val url = BuildConfig.BASE_URL_EMAIL_SERVICE
+            if (url.isNullOrEmpty()) DEFAULT_URL else url
+        } catch (e: Exception) {
+            DEFAULT_URL
+        }
     }
 }

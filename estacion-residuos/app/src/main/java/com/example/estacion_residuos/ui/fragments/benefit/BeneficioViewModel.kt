@@ -50,7 +50,7 @@ class BeneficioViewModel(private val userId: Int, private val repository: Benefi
         }
     }
     fun realizarCanje(beneficio: Beneficio, email: String){
-        _isLoading.value = true
+        _isLoading.postValue(true)
         viewModelScope.launch {
             try{
                 val result = withContext(Dispatchers.IO){
@@ -60,7 +60,7 @@ class BeneficioViewModel(private val userId: Int, private val repository: Benefi
             } catch (e: BeneficioException){
                 _estadoCanje.value = Result.failure(e)
             } finally {
-                _isLoading.value = false
+                _isLoading.postValue(false)
             }
 
         }
