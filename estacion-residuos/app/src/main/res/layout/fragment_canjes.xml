@@ -62,15 +62,12 @@
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         tools:listitem="@layout/item_canje" />
 
-    <include
-        layout="@layout/layout_empty_state"
-        android:id="@+id/listaVaciaCanjes"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/filtroPeriodo"
-        android:layout_gravity="center"/>
+        <include
+            android:id="@+id/listaVaciaCanjes"
+            layout="@layout/layout_empty_state"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"/>
 
     <include
         layout="@layout/loading_indicator"
