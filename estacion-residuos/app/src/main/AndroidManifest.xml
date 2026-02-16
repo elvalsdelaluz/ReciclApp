@@ -38,7 +38,7 @@
         <activity android:name=".MainActivity" android:screenOrientation="portrait"/>
         <activity android:name=".ui.scanner.ScannerActivity" android:screenOrientation="portrait"/>
         <activity android:name=".ui.scanner.ManualResiduoActivity" android:screenOrientation="portrait"/>
-        <activity android:name=".ui.fragments.maps.RecyclingMapActivity" android:screenOrientation="portrait" />
+        <activity android:name=".ui.maps.RecyclingMapActivity" android:screenOrientation="portrait" />
         <activity android:name=".ui.game.QuizActivity" android:screenOrientation="portrait"/>
         <provider
             android:name="androidx.core.content.FileProvider"

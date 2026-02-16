@@ -84,8 +84,7 @@ class ListScansFragment : Fragment() {
     }
 
     private fun setupEmptyState() {
-        binding.listaVaciaEscaneos.emptyStateTitle.text =
-            "No hay escaneos en este momento"
+        binding.listaVaciaEscaneos.emptyStateTitle.text = "No hay escaneos en este momento"
     }
 
     private fun observeScans() {

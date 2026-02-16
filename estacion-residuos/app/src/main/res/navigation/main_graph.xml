@@ -6,7 +6,7 @@
 
     <fragment
         android:id="@+id/benefitFragment"
-        android:name="com.example.estacion_residuos.ui.fragments.benefit.BenefitFragment"
+        android:name="com.example.estacion_residuos.ui.benefit.BenefitFragment"
         android:label="BenefitFragment">
         <action
             android:id="@+id/action_benefitFragment_to_canjesPuntosFragment"
@@ -17,13 +17,13 @@
 
     <fragment
         android:id="@+id/homeFragment"
-        android:name="com.example.estacion_residuos.ui.fragments.home.HomeFragment"
+        android:name="com.example.estacion_residuos.ui.home.HomeFragment"
         android:label="HomeFragment" >
     </fragment>
 
     <fragment
         android:id="@+id/moreOptionsFragment"
-        android:name="com.example.estacion_residuos.ui.fragments.moreOptions.MoreOptionsFragment"
+        android:name="com.example.estacion_residuos.ui.moreOptions.MoreOptionsFragment"
         android:label="MoreOptionsFragment" >
         <action
             android:id="@+id/action_moreOptionsFragment_to_rankingFragment"
@@ -41,27 +41,27 @@
 
     <fragment
         android:id="@+id/listScansFragment"
-        android:name="com.example.estacion_residuos.ui.fragments.listScans.ListScansFragment"
+        android:name="com.example.estacion_residuos.ui.listScans.ListScansFragment"
         android:label="ListScansFragment" />
 
     <fragment
         android:id="@+id/rankingFragment"
-        android:name="com.example.estacion_residuos.ui.fragments.ranking.RankingFragment"
+        android:name="com.example.estacion_residuos.ui.ranking.RankingFragment"
         android:label="RankingFragment" />
 
     <fragment
         android:id="@+id/residuosStatsFragment"
-        android:name="com.example.estacion_residuos.ui.fragments.stats.ResiduosStatsFragment"
+        android:name="com.example.estacion_residuos.ui.stats.ResiduosStatsFragment"
         android:label="ResiduosStatsFragment" />
 
     <fragment
         android:id="@+id/canjesPuntosFragment"
-        android:name="com.example.estacion_residuos.ui.fragments.canjes.CanjesPuntosFragment"
+        android:name="com.example.estacion_residuos.ui.canjes.CanjesPuntosFragment"
         android:label="CanjesPuntosFragment"/>
 
     <fragment
         android:id="@+id/StatsFragment"
-        android:name="com.example.estacion_residuos.ui.fragments.stats.StatsFragment"
+        android:name="com.example.estacion_residuos.ui.stats.StatsFragment"
         android:label="StatsFragment"/>
 
 </navigation>
