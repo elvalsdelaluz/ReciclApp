@@ -64,7 +64,7 @@ class RecyclingMapActivity : AppCompatActivity() {
 
             // Ocultá el contenedor de info de ruta
             hideRouteInfo()
-            
+
             mapView.invalidate()
         }
     }
@@ -272,53 +272,59 @@ class RecyclingMapActivity : AppCompatActivity() {
     @SuppressLint("MissingPermission")
     private fun showUserLocation() {
         // Intentar obtener la última ubicación conocida de CUALQUIER proveedor
-        val lastKnown = locationManager.getProviders(true).firstNotNullOfOrNull { provider ->
-            locationManager.getLastKnownLocation(provider)
-        }
+       // val lastKnown = locationManager.getProviders(true).firstNotNullOfOrNull { provider ->
+         //   locationManager.getLastKnownLocation(provider)
+        //}
+
+        val lastKnown = locationManager.getLastKnownLocation(LocationManager.GPS_PROVIDER)
+            ?: locationManager.getLastKnownLocation(LocationManager.NETWORK_PROVIDER)
+
 
         if (lastKnown != null) {
             setUserLocation(lastKnown)
+        }else {
+            // Solo mostrá el toast si no encontraste ubicación
+            Toast.makeText(this, "Buscando tu ubicación...", Toast.LENGTH_SHORT).show()
         }
 
         requestLocationUpdates()
-        /*
-        // Pedir actualizaciones frecuentes al principio para fijar posición
-        val providers = listOf(LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER)
-        for (provider in providers) {
-            if (locationManager.isProviderEnabled(provider)) {
-                locationManager.requestLocationUpdates(
-                    provider,
-                    2000L, // Cada 2 segundos al inicio
-                    1f,    // Cada 1 metro
-                    locationListener
-                )
-            }
-        }*/
     }
     @SuppressLint("MissingPermission")
     private fun requestLocationUpdates() {
-        // Pedí actualizaciones de ambos proveedores
+        // Primero limpiá cualquier listener previo para evitar acumulación
         try {
-            locationManager.requestLocationUpdates(
-                LocationManager.NETWORK_PROVIDER,
-                0L,
-                0f,
-                locationListener
-            )
+            locationManager.removeUpdates(locationListener)
+        } catch (e: Exception) {
+            Log.e("RecyclingMap", "Error removing previous updates", e)
+        }
+
+        // Ahora registrá nuevos listeners
+        try {
+            if (locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) {
+                locationManager.requestLocationUpdates(
+                    LocationManager.NETWORK_PROVIDER,
+                    2000L,  //  Cada 2 segundos (no 0L)
+                    5f,     //  Cada 5 metros (no 0f)
+                    locationListener
+                )
+            }
         } catch (e: Exception) {
             Log.e("RecyclingMap", "Error requesting network updates", e)
         }
 
         try {
-            locationManager.requestLocationUpdates(
-                LocationManager.GPS_PROVIDER,
-                0L,
-                0f,
-                locationListener
-            )
+            if (locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
+                locationManager.requestLocationUpdates(
+                    LocationManager.GPS_PROVIDER,
+                    2000L,  // Cada 2 segundos
+                    5f,     // Cada 5 metros
+                    locationListener
+                )
+            }
         } catch (e: Exception) {
             Log.e("RecyclingMap", "Error requesting GPS updates", e)
         }
+
     }
 
     private fun setUserLocation(location: android.location.Location) {
@@ -331,7 +337,7 @@ class RecyclingMapActivity : AppCompatActivity() {
             position = userLocation!!
             title = "Tu ubicación"
             setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
-            // Opcional: icon = ContextCompat.getDrawable(this@RecyclingMapActivity, R.drawable.tu_icono)
+            //icon = ContextCompat.getDrawable(this@RecyclingMapActivity, R.drawable.tu_icono)  //para cambiar de icono
         }
 
         mapView.overlays.add(marker)
