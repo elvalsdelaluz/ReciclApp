@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">estacion-residuos</string>
+    <string name="app_name">ReciclApp</string>
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="login">Iniciar sesión</string>
     <string name="title_login">Inicia sesión</string>
