@@ -47,7 +47,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="bottom"
             android:layout_marginHorizontal="36dp"
-            android:layout_marginBottom="30dp"
+            android:layout_marginBottom="70dp"
             android:background="@drawable/bg_dialog_round"
             android:orientation="horizontal"
             android:padding="16dp"

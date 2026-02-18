@@ -9,17 +9,22 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 
 class LocationPermissionHelper(
-    private val caller: ActivityResultCaller,       // Fragment y AppCompatActivity implementan esto
+    caller: ActivityResultCaller,
     private val contextProvider: () -> Context,
     private val onPermissionGranted: () -> Unit,
     private val onPermissionDenied: () -> Unit
 ) {
-    private val launcher = caller.registerForActivityResult(
-        ActivityResultContracts.RequestPermission()
-    ) { granted ->
-        if (granted) onPermissionGranted()
-        else onPermissionDenied()
-    }
+
+    private val permissionLauncher =
+        caller.registerForActivityResult(
+            ActivityResultContracts.RequestPermission()
+        ) { isGranted ->
+            if (isGranted) {
+                onPermissionGranted()
+            } else {
+                onPermissionDenied()
+            }
+        }
 
     fun checkAndRequest() {
         val hasPermission = ContextCompat.checkSelfPermission(
@@ -27,7 +32,10 @@ class LocationPermissionHelper(
             Manifest.permission.ACCESS_FINE_LOCATION
         ) == PackageManager.PERMISSION_GRANTED
 
-        if (hasPermission) onPermissionGranted()
-        else launcher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
+        if (hasPermission) {
+            onPermissionGranted()
+        } else {
+            permissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
+        }
     }
 }
