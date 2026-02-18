@@ -33,12 +33,12 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".ui.auth.LoginActivity" android:screenOrientation="portrait"/>
+        <activity android:name=".ui.auth.LoginActivity"/>
         <activity android:name=".ui.signup.SignupActivity" android:screenOrientation="portrait" />
         <activity android:name=".MainActivity" android:screenOrientation="portrait"/>
         <activity android:name=".ui.scanner.ScannerActivity" android:screenOrientation="portrait"/>
         <activity android:name=".ui.scanner.ManualResiduoActivity" android:screenOrientation="portrait"/>
-        <activity android:name=".ui.maps.RecyclingMapActivity" android:screenOrientation="portrait" />
+        <activity android:name=".ui.maps.RecyclingMapActivity" />
         <activity android:name=".ui.game.QuizActivity" android:screenOrientation="portrait"/>
         <provider
             android:name="androidx.core.content.FileProvider"
