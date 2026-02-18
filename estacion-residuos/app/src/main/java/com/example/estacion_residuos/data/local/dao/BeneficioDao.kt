@@ -16,5 +16,8 @@ interface BeneficioDao {
     fun insert(beneficio: Beneficio): Long
 
     @Insert
-    fun insertAll(vararg beneficios: Beneficio)
+    fun insertAll(beneficios: List<Beneficio>)
+
+    @Query("SELECT COUNT(*) FROM beneficios")
+    fun count(): Int
 }

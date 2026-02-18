@@ -8,8 +8,11 @@ import kotlinx.coroutines.launch
 object DatabaseSeed {
     fun seedPreguntasIfNeeded(application: EstacionReciclajeApplication) {
         val preguntaRepository = application.preguntaRepository
+        val beneficioRepository = application.beneficioRepository
+
         CoroutineScope(Dispatchers.IO).launch {
             preguntaRepository.seedPreguntasIfNeeded(PreguntasSeed.getPreguntas())
+            beneficioRepository.seedPreguntasIfNeeded(BeneficiosSeed.getBeneficios())
         }
     }
 }
