@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main_graph"
     app:startDestination="@id/homeFragment">
 
@@ -63,5 +64,9 @@
         android:id="@+id/StatsFragment"
         android:name="com.example.estacion_residuos.ui.stats.StatsFragment"
         android:label="StatsFragment"/>
-
+    <fragment
+        android:id="@+id/recyclingMapFragment"
+        android:name="com.example.estacion_residuos.ui.maps.RecyclingMapFragment"
+        android:label="RecyclingMapFragment"
+        tools:layout="@layout/fragment_recycling_map"/>
 </navigation>

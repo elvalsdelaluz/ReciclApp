@@ -18,6 +18,7 @@ import com.example.estacion_residuos.EstacionReciclajeApplication
 import com.example.estacion_residuos.databinding.ActivityLoginBinding
 import com.example.estacion_residuos.repository.AuthRepository
 import com.example.estacion_residuos.ui.maps.RecyclingMapActivity
+import com.example.estacion_residuos.ui.maps.RecyclingMapFragment
 import com.example.estacion_residuos.ui.signup.UserDataViewModelFactory
 
 class LoginActivity : AppCompatActivity() {

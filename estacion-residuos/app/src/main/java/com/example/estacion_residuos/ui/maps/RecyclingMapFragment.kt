@@ -8,7 +8,6 @@ import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.annotation.RequiresPermission
-import androidx.appcompat.app.AppCompatActivity
 import com.example.estacion_residuos.R
 import com.example.estacion_residuos.data.remote.model.maps.RecyclingPoint
 import com.example.estacion_residuos.data.remote.model.maps.RouteInfo
@@ -18,46 +17,62 @@ import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.Marker
 import java.util.Locale
 import androidx.core.view.isVisible
+import androidx.fragment.app.Fragment
+import com.example.estacion_residuos.data.remote.model.maps.RecyclingPointsProvider
 import org.osmdroid.events.MapEventsReceiver
 import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.overlay.MapEventsOverlay
 import org.osmdroid.views.overlay.mylocation.GpsMyLocationProvider
 import org.osmdroid.views.overlay.mylocation.MyLocationNewOverlay
 
-class RecyclingMapActivity : AppCompatActivity() {
+class RecyclingMapFragment : Fragment(R.layout.fragment_recycling_map) {
 
     private lateinit var mapView: MapView
     private lateinit var myLocationOverlay: MyLocationNewOverlay
     private lateinit var permissionHelper: LocationPermissionHelper
 
-    private val dataLoader by lazy { RecyclingMapDataLoader(this) }
+    private lateinit var viewModel: MapsViewModel
+    private lateinit var dataLoader: RecyclingMapDataLoader
+
     private lateinit var routeInfoContainer: View
-    private var selectedPoint: RecyclingPoint? = null
     private lateinit var tvRouteInfo: TextView
+    private var selectedPoint: RecyclingPoint? = null
 
-    @RequiresPermission(allOf = [Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION])
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContentView(R.layout.fragment_recycling_map)
+    @RequiresPermission(
+        allOf = [
+            Manifest.permission.ACCESS_FINE_LOCATION,
+            Manifest.permission.ACCESS_COARSE_LOCATION
+        ]
+    )
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
 
-        routeInfoContainer = findViewById(R.id.routeInfoContainer)
-        tvRouteInfo = findViewById(R.id.tvRouteInfo)
+        mapView = view.findViewById(R.id.map)
+        routeInfoContainer = view.findViewById(R.id.routeInfoContainer)
+        tvRouteInfo = view.findViewById(R.id.tvRouteInfo)
+
+        dataLoader = RecyclingMapDataLoader(viewLifecycleOwner)
+
+        val remoteDataSource = RouteInMaps(requireContext())
+        viewModel = MapsViewModel(remoteDataSource)
+
+        dataLoader.observeRoute(
+            mapView = mapView,
+            routeFlow = viewModel.routeState
+        ) { routeInfo ->
+            showRouteInfo(routeInfo)
+        }
 
         setupMap()
         setupPermissionHelper()
-
         permissionHelper.checkAndRequest()
         addRecyclingMarkers()
-        // Botón volver: siempre hace finish(), sin importar desde dónde se llegó
-        findViewById<ImageView>(R.id.btnBack).setOnClickListener {
-            finish()
+
+        view.findViewById<ImageView>(R.id.btnBack).setOnClickListener {
+            requireActivity().onBackPressedDispatcher.onBackPressed()
         }
     }
 
-
-    // ────────────────────────────────
-    // MAP
-    // ────────────────────────────────
     override fun onResume() {
         super.onResume()
         mapView.onResume()
@@ -69,15 +84,15 @@ class RecyclingMapActivity : AppCompatActivity() {
     }
 
     private fun setupMap() {
-        mapView = findViewById(R.id.map)
         mapView.apply {
             setTileSource(TileSourceFactory.MAPNIK)
             setMultiTouchControls(true)
             controller.setZoom(15.0)
             controller.setCenter(RecyclingPointsProvider.firstPoint())
         }
+
         myLocationOverlay = MyLocationNewOverlay(
-            GpsMyLocationProvider(this),
+            GpsMyLocationProvider(requireContext()),
             mapView
         )
 
@@ -89,34 +104,40 @@ class RecyclingMapActivity : AppCompatActivity() {
 
     @SuppressLint("ClickableViewAccessibility")
     private fun addRecyclingMarkers() {
+
         RecyclingPointsProvider.points.forEach { recyclingPoint ->
 
             val marker = Marker(mapView).apply {
                 position = recyclingPoint.toGeoPoint()
                 title = recyclingPoint.name
                 setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
-
                 relatedObject = recyclingPoint
             }
+
             marker.setOnMarkerClickListener { m, _ ->
                 hideRouteInfo()
 
                 val selected = m.relatedObject as? RecyclingPoint
                     ?: return@setOnMarkerClickListener true
+
                 if (selectedPoint?.name == selected.name) {
                     return@setOnMarkerClickListener true
                 }
 
                 selectedPoint = selected
+
                 mapView.overlays
                     .filterIsInstance<Marker>()
                     .forEach { it.closeInfoWindow() }
+
                 m.showInfoWindow()
                 drawRouteTo(selected)
                 true
             }
+
             mapView.overlays.add(marker)
         }
+
         val mapEventsOverlay = MapEventsOverlay(object : MapEventsReceiver {
             override fun singleTapConfirmedHelper(p: GeoPoint?): Boolean {
                 hideRouteInfo()
@@ -134,105 +155,64 @@ class RecyclingMapActivity : AppCompatActivity() {
     }
 
     private fun drawRouteTo(destination: RecyclingPoint) {
-        val location = myLocationOverlay.myLocation ?: return
 
+        val location = myLocationOverlay.myLocation ?: return
         val origin = GeoPoint(location.latitude, location.longitude)
 
-        dataLoader.drawWalkingRoute(
-            mapView = mapView,
+        viewModel.loadRoute(
             from = origin,
             to = destination.toGeoPoint()
-        ) { routeInfo ->
-            showRouteInfo(routeInfo)
-        }
+        )
     }
+
     private fun setupPermissionHelper() {
         permissionHelper = LocationPermissionHelper(
-            caller = this, // 👈 importante
-            contextProvider = { this },
+            caller = this,
+            contextProvider = { requireContext() },
             onPermissionGranted = { enableUserLocation() },
             onPermissionDenied = { showPermissionDeniedMessage() }
         )
     }
+
     private fun enableUserLocation() {
         myLocationOverlay.enableMyLocation()
         myLocationOverlay.enableFollowLocation()
     }
-        // ────────────────────────────────
-        // UI
-        // ────────────────────────────────
-        private fun showRouteInfo(routeInfo: RouteInfo) {
-            val distance =
-                if (routeInfo.distanceKm < 1)
-                    "${(routeInfo.distanceKm * 1000).toInt()} m"
-                else
-                    String.format(Locale.US, "%.1f km", routeInfo.distanceKm)
 
-            val minutes = routeInfo.durationMinutes
-            val time =
-                if (minutes >= 60) {
-                    val h = minutes / 60
-                    val m = minutes % 60
-                    if (m > 0) "${h} h ${m} min" else "${h} h"
-                } else {
-                    "$minutes min"
-                }
+    private fun showRouteInfo(routeInfo: RouteInfo) {
 
-            tvRouteInfo.text = "🚶‍♂️ A pie · $distance · ⌛ $time"
+        val distance =
+            if (routeInfo.distanceKm < 1)
+                "${(routeInfo.distanceKm * 1000).toInt()} m"
+            else
+                String.format(Locale.US, "%.1f km", routeInfo.distanceKm)
 
-            if (routeInfoContainer.visibility != View.VISIBLE) {
-                routeInfoContainer.apply {
-                    visibility = View.VISIBLE
-                    alpha = 0f
-                    translationY = height.toFloat()
-                    animate()
-                        .alpha(1f)
-                        .translationY(0f)
-                        .setDuration(250)
-                        .start()
-                }
+        val minutes = routeInfo.durationMinutes
+        val time =
+            if (minutes >= 60) {
+                val h = minutes / 60
+                val m = minutes % 60
+                if (m > 0) "${h} h ${m} min" else "${h} h"
+            } else {
+                "$minutes min"
             }
+
+        tvRouteInfo.text = "🚶‍♂️ A pie · $distance · ⌛ $time"
+
+        if (!routeInfoContainer.isVisible) {
+            routeInfoContainer.visibility = View.VISIBLE
         }
+    }
+
+    private fun hideRouteInfo() {
+        routeInfoContainer.visibility = View.GONE
+    }
+
     private fun showPermissionDeniedMessage() {
         Toast.makeText(
-            this,
+            requireContext(),
             "Activá la ubicación para calcular rutas",
             Toast.LENGTH_SHORT
         ).show()
     }
-
-        // ────────────────────────────────
-        // LOCATION
-        // ────────────────────────────────
-        private fun hideRouteInfo() {
-            if (routeInfoContainer.isVisible) {
-                routeInfoContainer.animate()
-                    .alpha(0f)
-                    .translationY(routeInfoContainer.height.toFloat())
-                    .setDuration(200)
-                    .withEndAction {
-                        routeInfoContainer.visibility = View.GONE
-                    }
-                    .start()
-            }
-        }
-
-        private object RecyclingPointsProvider {
-
-            val points = listOf(
-                RecyclingPoint(
-                    name = "Estación Informática",
-                    latitude = -34.913,
-                    longitude = -57.9495
-                ),
-                RecyclingPoint(
-                    name = "Estación Ingeniería",
-                    latitude = -34.915,
-                    longitude = -57.951
-                ),
-            )
-
-            fun firstPoint(): GeoPoint = points.first().toGeoPoint()
-        }
-
-    }
+}
