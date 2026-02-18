@@ -7,6 +7,7 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.viewModels
 import androidx.annotation.RequiresPermission
 import androidx.appcompat.app.AppCompatActivity
 import com.example.estacion_residuos.R
@@ -18,6 +19,10 @@ import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.Marker
 import java.util.Locale
 import androidx.core.view.isVisible
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.launch
 import org.osmdroid.events.MapEventsReceiver
 import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.overlay.MapEventsOverlay
@@ -31,14 +36,15 @@ class RecyclingMapActivity : AppCompatActivity() {
     private lateinit var permissionHelper: LocationPermissionHelper
 
     private val dataLoader by lazy { RecyclingMapDataLoader(this) }
+    private val viewModel: RecyclingMapViewModel by viewModels()
     private lateinit var routeInfoContainer: View
-    private var selectedPoint: RecyclingPoint? = null
     private lateinit var tvRouteInfo: TextView
 
     @RequiresPermission(allOf = [Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION])
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.fragment_recycling_map)
+        observeViewModel()
 
         routeInfoContainer = findViewById(R.id.routeInfoContainer)
         tvRouteInfo = findViewById(R.id.tvRouteInfo)
@@ -67,14 +73,63 @@ class RecyclingMapActivity : AppCompatActivity() {
         super.onPause()
         mapView.onPause()
     }
+    private fun observeViewModel() {
+        // Observamos selectedPoint
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.selectedPoint.collect { point ->
+                    point?.let { restoreSelectedMarker(it) }
+                }
+            }
+        }
+
+        // Observamos routeInfo
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.routeInfo.collect { routeInfo ->
+                    if (routeInfo != null) showRouteInfo(routeInfo)
+                    else hideRouteInfo()
+                }
+            }
+        }
+    }
+
+    private fun restoreSelectedMarker(point: RecyclingPoint) {
+        // Cerrar todos los info windows
+        mapView.overlays.filterIsInstance<Marker>().forEach { it.closeInfoWindow() }
+
+        // Mostrar info window del marker seleccionado
+        mapView.overlays
+            .filterIsInstance<Marker>()
+            .find { (it.relatedObject as? RecyclingPoint)?.name == point.name }
+            ?.showInfoWindow()
+
+        // Redibujar la ruta si existe y si tenemos origen
+        val origin = viewModel.originPoint.value
+        val routeInfo = viewModel.routeInfo.value
+
+        if (origin != null && routeInfo != null) {
+            // Recalcular ruta sobre el mismo origen y destino
+            dataLoader.drawWalkingRoute(
+                mapView = mapView,
+                from = origin,
+                to = point.toGeoPoint()
+            ) { /* actualiza el overlay, pero no necesitamos cambiar el ViewModel */ }
+        }
+    }
+
+
 
     private fun setupMap() {
         mapView = findViewById(R.id.map)
+        val centerPoint = viewModel.selectedPoint.value?.toGeoPoint()
+            ?: RecyclingPointsProvider.firstPoint()
+
         mapView.apply {
             setTileSource(TileSourceFactory.MAPNIK)
             setMultiTouchControls(true)
             controller.setZoom(15.0)
-            controller.setCenter(RecyclingPointsProvider.firstPoint())
+            controller.setCenter(centerPoint)
         }
         myLocationOverlay = MyLocationNewOverlay(
             GpsMyLocationProvider(this),
@@ -103,11 +158,12 @@ class RecyclingMapActivity : AppCompatActivity() {
 
                 val selected = m.relatedObject as? RecyclingPoint
                     ?: return@setOnMarkerClickListener true
-                if (selectedPoint?.name == selected.name) {
+                if (viewModel.selectedPoint.value?.name == selected.name) {
                     return@setOnMarkerClickListener true
                 }
 
-                selectedPoint = selected
+                viewModel.selectPoint(selected)
+
                 mapView.overlays
                     .filterIsInstance<Marker>()
                     .forEach { it.closeInfoWindow() }
@@ -135,20 +191,23 @@ class RecyclingMapActivity : AppCompatActivity() {
 
     private fun drawRouteTo(destination: RecyclingPoint) {
         val location = myLocationOverlay.myLocation ?: return
-
         val origin = GeoPoint(location.latitude, location.longitude)
+
+        // Guardamos el punto de origen
+        viewModel.setOriginPoint(origin)
 
         dataLoader.drawWalkingRoute(
             mapView = mapView,
             from = origin,
             to = destination.toGeoPoint()
         ) { routeInfo ->
-            showRouteInfo(routeInfo)
+            viewModel.setRouteInfo(routeInfo)
         }
     }
+
     private fun setupPermissionHelper() {
         permissionHelper = LocationPermissionHelper(
-            caller = this, // 👈 importante
+            caller = this,
             contextProvider = { this },
             onPermissionGranted = { enableUserLocation() },
             onPermissionDenied = { showPermissionDeniedMessage() }
